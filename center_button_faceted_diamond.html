@@ -1,0 +1,32 @@
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">A faceted diamond center button with nested diamond outlines that rotates to an upright square while its label stays level.</h2>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Playfair+Display:wght@600&display=swap');
+.gm-stage{min-height:220px;background:radial-gradient(circle at 50% 40%,#fcf9f1,#f0e8d5);border:1px solid #e3d6b8;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.gem{position:relative;width:120px;height:120px;cursor:pointer;border:none;background:transparent;padding:0}
+.gem-ring{position:absolute;inset:8px;border:1px solid #c5a35a;border-radius:8px;transform:rotate(45deg);transition:transform .45s cubic-bezier(.34,1.1,.5,1)}
+.gem-ring.b{inset:18px;border-color:rgba(197,163,90,.55)}
+.gem-shape{position:absolute;inset:26px;border-radius:8px;transform:rotate(45deg);background:radial-gradient(circle at 34% 28%,#3a4f78,#1d2c4a 58%,#15223a);box-shadow:0 0 0 1.5px #c5a35a,0 0 0 2.5px #8a6a3a,0 6px 14px rgba(20,20,30,.4),inset 0 2px 4px rgba(255,255,255,.2),inset 0 -3px 6px rgba(0,0,0,.5);transition:transform .45s cubic-bezier(.34,1.1,.5,1)}
+.gem.open .gem-ring,.gem.open .gem-shape{transform:rotate(0deg)}
+.gem-content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e7d3a1;transform:rotate(-45deg);transition:transform .45s cubic-bezier(.34,1.1,.5,1)}
+.gem.open .gem-content{transform:rotate(0deg)}
+.gem-content i{font-size:20px}
+.gem-content b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:10px;letter-spacing:3px;text-transform:uppercase;margin-top:2px}
+.gem .c-open{opacity:1;transition:opacity .3s}
+.gem .c-close{position:absolute;opacity:0;transition:opacity .3s}
+.gem.open .c-open{opacity:0}
+.gem.open .c-close{opacity:1}
+</style>
+<div class="gm-stage">
+  <button class="gem" id="gem" aria-label="Toggle navigation">
+    <div class="gem-ring"></div>
+    <div class="gem-ring b"></div>
+    <div class="gem-shape"></div>
+    <div class="gem-content">
+      <span class="c-open"><i class="ti ti-compass" aria-hidden="true"></i><br><b>Menu</b></span>
+      <span class="c-close"><i class="ti ti-x" aria-hidden="true"></i><br><b>Close</b></span>
+    </div>
+  </button>
+</div>
+<script>
+(function(){var g=document.getElementById('gem');g.addEventListener('click',function(){g.classList.toggle('open');});})();
+</script>

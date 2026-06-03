@@ -1,0 +1,37 @@
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">An edge navigation: a pearlescent half-disc tab on the left edge that fans five discs through a 180-degree semicircle.</h2>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Playfair+Display:ital,wght@0,600;1,500&display=swap');
+.eg-pg{position:relative;min-height:340px;background:#faf7f0;border:1px solid #ece5d6;border-radius:18px;overflow:hidden;font-family:'Cormorant Garamond',serif}
+.eg-pg .ph{position:absolute;top:30px;right:34px;left:200px;color:#cdbfa6}
+.eg-pg .ph h3{font-family:'Playfair Display',serif;font-weight:600;font-size:22px;color:#d8cab0;margin:0}
+.eg-pg .ph p{font-style:italic;font-size:14px;margin:6px 0 0}
+.eg-core{position:absolute;left:0;top:50%;transform:translateY(-50%);width:46px;height:96px;border:none;background:transparent;padding:0;cursor:pointer;z-index:5}
+.eg-shape{position:absolute;inset:0;border-radius:0 48px 48px 0;background:radial-gradient(circle at 20% 38%,#fefefe,#efece6 38%,#dbd6cd 72%,#c4bfb5);box-shadow:4px 0 14px rgba(120,110,95,.3),inset 0 2px 3px rgba(255,255,255,.9),inset -4px 0 8px rgba(150,143,130,.45),0 0 0 1px rgba(168,106,68,.4)}
+.eg-shape::after{content:"";position:absolute;inset:0;border-radius:0 48px 48px 0;background:linear-gradient(120deg,rgba(255,255,255,.55),rgba(255,255,255,0) 50%);pointer-events:none}
+.eg-ico{position:absolute;left:4px;top:0;width:40px;height:96px;display:flex;align-items:center;justify-content:center;color:#a86a44;z-index:1;font-size:20px;transition:opacity .3s}
+.eg-close{opacity:0}
+.eg-pg.open .eg-open{opacity:0}
+.eg-pg.open .eg-close{opacity:1}
+.eg-item{position:absolute;left:0;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;text-decoration:none;display:flex;align-items:center;justify-content:center;transform:translate(0,0) scale(.3);opacity:0;transition:transform .5s cubic-bezier(.34,1.4,.5,1),opacity .3s,color .2s;background:radial-gradient(circle at 36% 28%,#fefefe,#efece6 34%,#dad5cc 66%,#c3beb4);box-shadow:0 6px 14px rgba(120,110,95,.28),inset 0 2px 3px rgba(255,255,255,.9),inset 0 -5px 9px rgba(150,143,130,.45);color:#3a342a;font-size:21px}
+.eg-item::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,0) 46%);pointer-events:none}
+.eg-item i{position:relative;z-index:1}
+.eg-pg.open .eg-item{opacity:1;transform:translate(var(--x),var(--y)) scale(1)}
+.eg-item:hover{color:#a86a44}
+.eg-item .lbl{position:absolute;left:64px;top:50%;transform:translateY(-50%);font-family:'Cormorant Garamond',serif;font-weight:600;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#a86a44;white-space:nowrap;z-index:1}
+</style>
+<div class="eg-pg" id="egPg">
+  <div class="ph"><h3>Phase I Papers</h3><p>joint population statistics</p></div>
+  <a class="eg-item" style="--x:37px;--y:-114px" href="index.html"><i class="ti ti-home" aria-hidden="true"></i><span class="lbl">Home</span></a>
+  <a class="eg-item" style="--x:97px;--y:-71px" href="najd-roadmap.html"><i class="ti ti-route" aria-hidden="true"></i><span class="lbl">Roadmap</span></a>
+  <a class="eg-item" style="--x:120px;--y:0px" href="phase-1-papers.html"><i class="ti ti-files" aria-hidden="true"></i><span class="lbl">Papers</span></a>
+  <a class="eg-item" style="--x:97px;--y:71px" href="research-ideas.html"><i class="ti ti-bulb" aria-hidden="true"></i><span class="lbl">Ideas</span></a>
+  <a class="eg-item" style="--x:37px;--y:114px" href="Sabtan Knowledge Base/index.html"><i class="ti ti-books" aria-hidden="true"></i><span class="lbl">Hub</span></a>
+  <button class="eg-core" id="egCore" aria-label="Toggle navigation">
+    <div class="eg-shape"></div>
+    <span class="eg-ico eg-open"><i class="ti ti-chevron-right" aria-hidden="true"></i></span>
+    <span class="eg-ico eg-close"><i class="ti ti-x" aria-hidden="true"></i></span>
+  </button>
+</div>
+<script>
+(function(){var p=document.getElementById('egPg'),c=document.getElementById('egCore');c.addEventListener('click',function(){p.classList.toggle('open');});})();
+</script>

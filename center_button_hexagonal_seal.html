@@ -1,0 +1,28 @@
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">A hexagonal seal center button that does not rotate; the icon cross-fades between compass and close.</h2>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Playfair+Display:wght@600&display=swap');
+.hx-stage{min-height:220px;background:radial-gradient(circle at 50% 40%,#fcf9f1,#f0e8d5);border:1px solid #e3d6b8;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.hex{position:relative;width:96px;height:96px;cursor:pointer;border:none;background:transparent;padding:0;filter:drop-shadow(0 6px 12px rgba(20,20,30,.38))}
+.hex-clip{position:absolute;inset:0;clip-path:polygon(50% 1%,93% 25%,93% 75%,50% 99%,7% 75%,7% 25%);background:radial-gradient(circle at 32% 26%,#fcf2d7,#e7ce98 30%,#caa960 60%,#a9863f 90%)}
+.hex-inner{position:absolute;inset:6px;clip-path:polygon(50% 1%,93% 25%,93% 75%,50% 99%,7% 75%,7% 25%);background:radial-gradient(circle at 34% 28%,#3a4f78,#1d2c4a 58%,#15223a)}
+.hex-content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e7d3a1}
+.hex-content i{font-size:21px}
+.hex-content b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-top:2px}
+.hex .h-open{transition:opacity .3s}
+.hex .h-close{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;color:#e7d3a1;transition:opacity .3s}
+.hex .h-close i{font-size:21px}
+.hex .h-close b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-top:2px}
+.hex.open .h-open{opacity:0}
+.hex.open .h-close{opacity:1}
+</style>
+<div class="hx-stage">
+  <button class="hex" id="hex" aria-label="Toggle navigation">
+    <div class="hex-clip"></div>
+    <div class="hex-inner"></div>
+    <div class="hex-content h-open"><i class="ti ti-compass" aria-hidden="true"></i><b>Menu</b></div>
+    <div class="h-close"><i class="ti ti-x" aria-hidden="true"></i><b>Close</b></div>
+  </button>
+</div>
+<script>
+(function(){var h=document.getElementById('hex');h.addEventListener('click',function(){h.classList.toggle('open');});})();
+</script>

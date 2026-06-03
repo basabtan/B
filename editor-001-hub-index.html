@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style Tile — Najd Fault System Research Programme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    /* surfaces */
+    --paper:#f9f7f3;        /* page */
+    --bg:#ffffff;           /* card */
+    --bg2:#f5f3ee;          /* secondary surface */
+    /* borders */
+    --border:#e0ddd5;
+    --border-mid:#c8c5bc;
+    /* ink */
+    --text:#1a1a18;
+    --muted:#6b6860;
+    --hint:#9e9b93;
+    /* author / phase accents */
+    --teal:#0F6E56;  --teal-lt:#E1F5EE;  --teal-dk:#085041;
+    --amber:#854F0B; --amber-lt:#FAEEDA; --amber-dk:#633806;
+    --purple:#533AB7;--purple-lt:#EEEDFE;--purple-dk:#3C3489;
+    /* radii */
+    --r-card:14px; --r-sm:10px; --r-pill:30px;
+    --shadow:0 2px 10px rgba(26,26,24,.06);
+    --shadow-tip:0 2px 8px rgba(26,26,24,.08);
+  }
+  body{background:var(--paper);font-family:'Lora',serif;color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+
+  /* paper grain + faint ruled texture */
+  body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:radial-gradient(var(--border) .5px,transparent .5px);background-size:22px 22px}
+
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:56px 32px 120px}
+
+  /* ── small-caps label ── */
+  .label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--hint);font-weight:600}
+
+  /* ════════ HEADER ════════ */
+  .st-head{text-align:center;border-bottom:1px solid var(--border);padding-bottom:40px;margin-bottom:48px}
+  .st-kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--hint);margin-bottom:18px}
+  .st-title{font-family:'Playfair Display',serif;font-weight:600;font-size:42px;line-height:1.25;margin-bottom:14px}
+  .st-title em{font-style:italic;color:var(--teal)}
+  .st-sub{font-style:italic;color:var(--muted);font-size:16px;max-width:560px;margin:0 auto}
+  .st-rule{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:26px}
+  .st-rule .dash{height:1px;width:60px;background:var(--border-mid)}
+  .st-rule .diamond{width:7px;height:7px;background:var(--teal);transform:rotate(45deg)}
+  .st-rule .diamond.a{background:var(--amber)}
+  .st-rule .diamond.p{background:var(--purple)}
+
+  /* ════════ SECTION SCAFFOLD ════════ */
+  section{margin-bottom:56px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px}
+  .sec-num{font-family:'Playfair Display',serif;font-style:italic;font-size:15px;color:var(--hint)}
+  .sec-name{font-family:'Playfair Display',serif;font-weight:600;font-size:22px}
+  .sec-line{flex:1;height:1px;background:var(--border);align-self:center}
+
+  /* ════════ MOOD / KEYWORDS ════════ */
+  .mood-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+  .mood-statement{background:var(--bg);border:1px solid var(--border);border-left:5px solid var(--teal);border-radius:var(--r-card);padding:28px 30px;box-shadow:var(--shadow)}
+  .mood-statement p{font-family:'Playfair Display',serif;font-style:italic;font-size:18px;line-height:1.65;color:var(--text)}
+  .mood-statement p::first-letter{font-size:40px;float:left;line-height:.8;padding:6px 10px 0 0;color:var(--teal)}
+  .keywords{display:flex;flex-wrap:wrap;gap:9px;align-content:flex-start}
+  .kw{font-style:italic;font-size:13px;color:var(--muted);background:var(--bg2);border:1px solid var(--border);border-radius:var(--r-pill);padding:7px 15px}
+  .kw.t{background:var(--teal-lt);border-color:var(--teal);color:var(--teal-dk)}
+  .kw.a{background:var(--amber-lt);border-color:var(--amber);color:var(--amber-dk)}
+  .kw.p{background:var(--purple-lt);border-color:var(--purple);color:var(--purple-dk)}
+
+  /* ════════ COLOR PALETTE ════════ */
+  .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .sw{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-card);overflow:hidden;box-shadow:var(--shadow)}
+  .sw-chip{height:96px;position:relative}
+  .sw-chip .tone{position:absolute;bottom:0;left:0;right:0;display:flex}
+  .sw-chip .tone span{flex:1;height:18px}
+  .sw-body{padding:14px 16px}
+  .sw-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;margin-bottom:3px}
+  .sw-role{font-style:italic;font-size:11.5px;color:var(--hint);margin-bottom:9px;line-height:1.4}
+  .sw-hex{font-family:'Lora',serif;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:7px}
+  .sw-hex span{letter-spacing:.02em}
+  .neutrals{display:flex;gap:0;margin-top:18px;border:1px solid var(--border);border-radius:var(--r-card);overflow:hidden}
+  .neutrals div{flex:1;height:58px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-size:9.5px;letter-spacing:.04em}
+
+  /* ════════ TYPOGRAPHY ════════ */
+  .type-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-card);padding:32px 34px;box-shadow:var(--shadow)}
+  .type-row{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:16px 0;border-bottom:1px solid var(--border)}
+  .type-row:last-child{border-bottom:none}
+  .type-spec{flex-shrink:0;text-align:right;min-width:160px}
+  .type-spec .tn{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--hint);margin-bottom:3px}
+  .type-spec .td{font-style:italic;font-size:11px;color:var(--muted)}
+  .t-display{font-family:'Playfair Display',serif;font-weight:600;font-size:34px;line-height:1.2}
+  .t-h2{font-family:'Playfair Display',serif;font-weight:600;font-size:22px}
+  .t-lead{font-family:'Lora',serif;font-style:italic;font-size:18px;color:var(--muted)}
+  .t-body{font-family:'Lora',serif;font-size:15px;line-height:1.8}
+  .t-cap{font-family:'Lora',serif;font-style:italic;font-size:12px;color:var(--hint)}
+  .t-mono{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:600}
+
+  /* ════════ BUTTONS & LINKS ════════ */
+  .btn-grid{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .btn{font-family:'Lora',serif;font-style:italic;font-size:14px;border-radius:var(--r-pill);padding:9px 20px;cursor:pointer;border:1px solid;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+  .btn .arr{font-style:normal;transition:transform .2s}
+  .btn-primary{background:var(--teal-lt);border-color:var(--teal);color:var(--teal-dk)}
+  .btn-primary:hover{background:var(--teal);color:#fff}
+  .btn-primary:hover .arr{transform:translateX(3px)}
+  .btn-secondary{background:transparent;border-color:var(--border-mid);color:var(--muted)}
+  .btn-secondary:hover{background:var(--bg2);color:var(--text)}
+  .btn-amber{background:var(--amber-lt);border-color:var(--amber);color:var(--amber-dk)}
+  .btn-amber:hover{background:var(--amber);color:#fff}
+  .btn-disabled{background:var(--bg2);border-color:var(--border);color:var(--hint);cursor:default}
+  .links{margin-top:22px;font-size:15px;line-height:2.1}
+  .links a{color:var(--teal-dk);text-decoration:none;border-bottom:1px dashed var(--border-mid);padding-bottom:1px;transition:border-color .2s,color .2s}
+  .links a:hover{color:var(--teal);border-color:var(--teal)}
+  .links a.ext::after{content:' ↗';font-size:11px;color:var(--hint)}
+  .links .inline-sep{color:var(--border-mid);margin:0 14px}
+
+  /* ════════ FORM ════════ */
+  .form-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-card);padding:34px 36px;box-shadow:var(--shadow);max-width:560px}
+  .form-card .fc-title{font-family:'Playfair Display',serif;font-weight:600;font-size:18px;margin-bottom:4px}
+  .form-card .fc-sub{font-style:italic;font-size:13px;color:var(--hint);margin-bottom:26px}
+  .field{margin-bottom:20px}
+  .field label{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--hint);margin-bottom:7px}
+  .field input,.field select,.field textarea{width:100%;font-family:'Lora',serif;font-size:14px;color:var(--text);background:var(--bg2);border:1px solid var(--border);border-radius:var(--r-sm);padding:11px 14px;transition:border-color .2s,background .2s,box-shadow .2s}
+  .field input::placeholder,.field textarea::placeholder{color:var(--hint);font-style:italic}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--teal);background:#fff;box-shadow:0 0 0 3px var(--teal-lt)}
+  .field textarea{resize:vertical;min-height:78px}
+  .field-row{display:flex;gap:16px}
+  .field-row .field{flex:1}
+  .checkrow{display:flex;align-items:center;gap:10px;margin-bottom:24px;font-size:13px;color:var(--muted);font-style:italic}
+  .checkrow input{width:16px;height:16px;accent-color:var(--teal)}
+  .form-actions{display:flex;gap:12px;align-items:center}
+  .field-hint{font-style:italic;font-size:11px;color:var(--hint);margin-top:5px}
+
+  /* ════════ CARD ════════ */
+  .demo-card{background:var(--bg);border:1px solid var(--border);border-left:5px solid var(--teal);border-radius:var(--r-card);overflow:hidden;box-shadow:var(--shadow);max-width:520px}
+  .dc-inner{padding:24px 28px}
+  .dc-num{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--teal);margin-bottom:8px}
+  .dc-title{font-family:'Playfair Display',serif;font-size:18px;line-height:1.4;margin-bottom:10px}
+  .dc-desc{font-style:italic;font-size:13.5px;color:var(--muted);line-height:1.7;margin-bottom:16px}
+  .dc-tags{display:flex;flex-wrap:wrap;gap:7px}
+  .dc-tag{font-style:italic;font-size:12px;color:var(--muted);background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:4px 12px;display:inline-flex;align-items:center;gap:6px}
+  .dc-tag .ini-sm{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;font-style:normal}
+  .ini-amber{background:var(--amber-lt);color:var(--amber-dk);border:1.5px solid var(--amber)}
+  .ini-teal{background:var(--teal-lt);color:var(--teal-dk);border:1.5px solid var(--teal)}
+  .dc-foot{border-top:1px solid var(--border);padding:14px 28px;display:flex;justify-content:space-between;align-items:center;background:var(--bg2)}
+  .dc-meta{font-style:italic;font-size:12px;color:var(--hint)}
+
+  /* ════════ SURFACES / ORNAMENTS ════════ */
+  .orn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .orn{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-card);padding:22px;box-shadow:var(--shadow)}
+  .orn .label{margin-bottom:14px;display:block}
+  .pill-row{display:flex;flex-wrap:wrap;gap:7px}
+  .pill{font-size:11px;font-style:italic;padding:4px 11px;border-radius:20px;border:1px solid}
+  .pill.t{background:var(--teal-lt);border-color:var(--teal);color:var(--teal-dk)}
+  .pill.a{background:var(--amber-lt);border-color:var(--amber);color:var(--amber-dk)}
+  .pill.p{background:var(--purple-lt);border-color:var(--purple);color:var(--purple-dk)}
+  .pill.n{background:var(--bg2);border-color:var(--border);color:var(--muted)}
+  .avatars{display:flex;align-items:center;gap:-6px}
+  .av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-right:-8px;border:2px solid}
+  .av.t{background:var(--teal-lt);color:var(--teal-dk);border-color:var(--teal)}
+  .av.a{background:var(--amber-lt);color:var(--amber-dk);border-color:var(--amber)}
+  .connector{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 0}
+  .conn-line{width:2px;height:18px;background:var(--border-mid)}
+  .conn-dot{width:9px;height:9px;border-radius:50%;background:var(--bg2);border:2px solid var(--border-mid)}
+  .tooltip-demo{position:relative;display:inline-block;font-size:13px;font-style:italic;color:var(--text);border-bottom:1px dashed var(--border-mid);cursor:help}
+  .tooltip-box{position:absolute;bottom:calc(100% + 8px);left:0;background:#fff;border:1px solid var(--border-mid);border-radius:8px;padding:9px 12px;width:200px;font-size:11px;color:var(--text);line-height:1.55;box-shadow:var(--shadow-tip);display:none}
+  .tooltip-demo:hover .tooltip-box{display:block}
+  .dropcap-demo{font-style:italic;font-size:13.5px;color:var(--muted);line-height:1.7}
+  .badge-soft{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:3px 10px;color:var(--hint);font-style:italic}
+
+  /* ════════ DATA VISUALIZATION ════════ */
+  .viz-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .viz-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-card);padding:24px 26px;box-shadow:var(--shadow)}
+  .viz-card.span{grid-column:1 / -1}
+  .viz-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;margin-bottom:2px}
+  .viz-sub{font-style:italic;font-size:12px;color:var(--hint);margin-bottom:18px}
+  .viz-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:12px;color:var(--muted)}
+  .viz-legend span{display:inline-flex;align-items:center;gap:7px}
+  .lg-dot{width:11px;height:11px;border-radius:3px;flex-shrink:0}
+  .donut-wrap{display:flex;align-items:center;gap:26px}
+  .donut-center{font-family:'Playfair Display',serif}
+  .anomaly-note{margin-top:14px;font-style:italic;font-size:11.5px;color:var(--amber-dk);background:var(--amber-lt);border:1px solid var(--amber);border-radius:var(--r-sm);padding:9px 13px;line-height:1.55}
+
+  .footer-note{text-align:center;font-style:italic;font-size:12px;color:var(--hint);border-top:1px solid var(--border);padding-top:26px;margin-top:8px}
+
+  @media(max-width:780px){
+    .mood-grid,.viz-grid,.swatches{grid-template-columns:1fr}
+    .orn-grid{grid-template-columns:1fr}
+    .st-title{font-size:32px}
+    .type-row{flex-direction:column;gap:8px}
+    .type-spec{text-align:left;min-width:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ═══════════ HEADER ═══════════ -->
+  <header class="st-head">
+    <div class="st-kicker">Style Tile &middot; Visual Language</div>
+    <h1 class="st-title">Najd Fault System<br><em>&amp; Infrastructure Risk</em></h1>
+    <p class="st-sub">The design system for a five-paper engineering-geology research programme — Makkah Region, Western Saudi Arabia.</p>
+    <div class="st-rule">
+      <div class="dash"></div>
+      <div class="diamond"></div><div class="diamond a"></div><div class="diamond p"></div>
+      <div class="dash"></div>
+    </div>
+  </header>
+
+  <!-- ═══════════ 01 · MOOD / KEYWORDS ═══════════ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><span class="sec-name">Mood &amp; Direction</span><span class="sec-line"></span></div>
+    <div class="mood-grid">
+      <div class="mood-statement">
+        <p>Reads like a journal, behaves like an instrument. The voice is scholarly and unhurried — warm paper stock, considered serifs, quiet authority — yet every element earns its place around measured data.</p>
+      </div>
+      <div class="keywords">
+        <span class="kw t">editorial</span>
+        <span class="kw">scholarly</span>
+        <span class="kw a">field-derived</span>
+        <span class="kw">refined</span>
+        <span class="kw p">quantitative</span>
+        <span class="kw">archival</span>
+        <span class="kw t">geological</span>
+        <span class="kw">precise</span>
+        <span class="kw a">tactile paper</span>
+        <span class="kw">restrained</span>
+        <span class="kw p">authored</span>
+        <span class="kw">unhurried</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 02 · COLOR PALETTE ═══════════ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><span class="sec-name">Colour Palette</span><span class="sec-line"></span></div>
+    <div class="swatches">
+      <div class="sw">
+        <div class="sw-chip" style="background:#0F6E56">
+          <div class="tone"><span style="background:#085041"></span><span style="background:#E1F5EE"></span></div>
+        </div>
+        <div class="sw-body">
+          <div class="sw-name">Teal</div>
+          <div class="sw-role">Primary &middot; Prof. A. Sabtan &middot; Phase 1 / geological</div>
+          <div class="sw-hex"><span>#0F6E56</span><span>085041 · E1F5EE</span></div>
+        </div>
+      </div>
+      <div class="sw">
+        <div class="sw-chip" style="background:#854F0B">
+          <div class="tone"><span style="background:#633806"></span><span style="background:#FAEEDA"></span></div>
+        </div>
+        <div class="sw-body">
+          <div class="sw-name">Amber</div>
+          <div class="sw-role">Secondary &middot; Dr. B. Sabtan &middot; Phase 2 / engineering</div>
+          <div class="sw-hex"><span>#854F0B</span><span>633806 · FAEEDA</span></div>
+        </div>
+      </div>
+      <div class="sw">
+        <div class="sw-chip" style="background:#533AB7">
+          <div class="tone"><span style="background:#3C3489"></span><span style="background:#EEEDFE"></span></div>
+        </div>
+        <div class="sw-body">
+          <div class="sw-name">Purple</div>
+          <div class="sw-role">Tertiary &middot; Phase 3 &middot; synthesis / unclassified</div>
+          <div class="sw-hex"><span>#533AB7</span><span>3C3489 · EEEDFE</span></div>
+        </div>
+      </div>
+      <div class="sw">
+        <div class="sw-chip" style="background:#f9f7f3;border-bottom:1px solid var(--border)">
+          <div class="tone"><span style="background:#ffffff;border-right:1px solid #eee"></span><span style="background:#f5f3ee"></span></div>
+        </div>
+        <div class="sw-body">
+          <div class="sw-name">Paper</div>
+          <div class="sw-role">Ground &middot; warm off-white page &amp; surfaces</div>
+          <div class="sw-hex"><span>#F9F7F3</span><span>FFFFFF · F5F3EE</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="neutrals">
+      <div style="background:#1a1a18;color:#f9f7f3">Ink · 1A1A18</div>
+      <div style="background:#6b6860;color:#fff">Muted · 6B6860</div>
+      <div style="background:#9e9b93;color:#fff">Hint · 9E9B93</div>
+      <div style="background:#c8c5bc;color:#1a1a18">Border-mid · C8C5BC</div>
+      <div style="background:#e0ddd5;color:#1a1a18">Border · E0DDD5</div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 03 · TYPOGRAPHY ═══════════ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><span class="sec-name">Typography</span><span class="sec-line"></span></div>
+    <div class="type-card">
+      <div class="type-row">
+        <div class="t-display">Bimodal Joint Fabric</div>
+        <div class="type-spec"><div class="tn">Display</div><div class="td">Playfair Display · 600 · 34–42px</div></div>
+      </div>
+      <div class="type-row">
+        <div class="t-h2">Field Characterisation</div>
+        <div class="type-spec"><div class="tn">Heading</div><div class="td">Playfair Display · 600 · 18–24px</div></div>
+      </div>
+      <div class="type-row">
+        <div class="t-lead">A quantitative framework for Najd-controlled slope hazard.</div>
+        <div class="type-spec"><div class="tn">Lead / standfirst</div><div class="td">Lora · italic · 16–18px</div></div>
+      </div>
+      <div class="type-row">
+        <div class="t-body" style="max-width:440px">Structural mapping and statistical decomposition of joint families at five road-cut outcrops in granodiorite, separating the Najd NW–SE and Red Sea NE–SW populations.</div>
+        <div class="type-spec"><div class="tn">Body</div><div class="td">Lora · 400 · 15px · 1.8 lh</div></div>
+      </div>
+      <div class="type-row">
+        <div class="t-cap">Figure 1 — Rayleigh test on pooled joint orientations, n = 330.</div>
+        <div class="type-spec"><div class="tn">Caption</div><div class="td">Lora · italic · 12px</div></div>
+      </div>
+      <div class="type-row">
+        <div class="t-mono">Phase 1 · Months 0–6</div>
+        <div class="type-spec"><div class="tn">Label / eyebrow</div><div class="td">Lora · 600 · 10–11px · .12em tracking · UPPERCASE</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 04 · BUTTONS & LINKS ═══════════ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><span class="sec-name">Buttons &amp; Links</span><span class="sec-line"></span></div>
+    <div class="btn-grid">
+      <button class="btn btn-primary">Explore Phase 1 <span class="arr">&#8594;</span></button>
+      <button class="btn btn-amber">View NII model <span class="arr">&#8594;</span></button>
+      <button class="btn btn-secondary">Back to overview</button>
+      <button class="btn btn-disabled">In development</button>
+    </div>
+    <div class="links">
+      <a href="#">Najd Intensity Index methodology</a>
+      <span class="inline-sep">·</span>
+      <a href="#" class="ext">Engineering Geology — target journal</a>
+      <span class="inline-sep">·</span>
+      <a href="#" class="ext">ResearchGate profile</a>
+    </div>
+  </section>
+
+  <!-- ═══════════ 05 · FORM ═══════════ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><span class="sec-name">Form</span><span class="sec-line"></span></div>
+    <div class="form-card">
+      <div class="fc-title">Log a field measurement</div>
+      <div class="fc-sub">Joint orientation entry — appended to the site dataset.</div>
+      <div class="field-row">
+        <div class="field">
+          <label>Site</label>
+          <select>
+            <option>Site 1 — Najd dominant</option>
+            <option>Site 2 — Red Sea reversal</option>
+            <option>Site 3</option>
+            <option>Site 4</option>
+            <option>Site 5 — three-way mixture</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Family</label>
+          <select>
+            <option>Najd (NW–SE)</option>
+            <option>Red Sea (NE–SW)</option>
+            <option>Unclassified</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Dip direction (°)</label>
+          <input type="text" placeholder="e.g. 312">
+        </div>
+        <div class="field">
+          <label>Dip angle (°)</label>
+          <input type="text" placeholder="e.g. 68">
+          <div class="field-hint">0–90° from horizontal</div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Field note</label>
+        <textarea placeholder="Surface roughness, infill, weathering grade…"></textarea>
+      </div>
+      <div class="checkrow">
+        <input type="checkbox" id="schmidt" checked>
+        <label for="schmidt" style="text-transform:none;letter-spacing:0;margin:0;color:var(--muted);font-size:13px;font-style:italic">Paired with Schmidt hammer rebound reading</label>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary">Add measurement <span class="arr">&#8594;</span></button>
+        <button class="btn btn-secondary">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 06 · CARD ═══════════ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">06</span><span class="sec-name">Card</span><span class="sec-line"></span></div>
+    <div class="demo-card">
+      <div class="dc-inner">
+        <div class="dc-num">Paper 02 · Phase 1</div>
+        <div class="dc-title">Najd Intensity Index (NII): a composite quantitative index linking structural fabric to rock-mass quality</div>
+        <div class="dc-desc">Defines the NII as a weighted composite of mean orientation strength, %Najd joints, joint frequency, Schmidt rebound, and weathering grade — calibrated against GSI/RMR across five sites.</div>
+        <div class="dc-tags">
+          <span class="dc-tag"><span class="ini-sm ini-amber">BS</span>NII formula</span>
+          <span class="dc-tag"><span class="ini-sm ini-amber">BS</span>Schmidt → UCS</span>
+          <span class="dc-tag"><span class="ini-sm ini-teal">AS</span>Weight optimisation</span>
+        </div>
+      </div>
+      <div class="dc-foot">
+        <span class="dc-meta">Target: Engineering Geology</span>
+        <span class="dc-meta">4–6 months</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 07 · SURFACES & ORNAMENTS ═══════════ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">07</span><span class="sec-name">Surfaces &amp; Ornaments</span><span class="sec-line"></span></div>
+    <div class="orn-grid">
+      <div class="orn">
+        <span class="label">Pills &amp; tags</span>
+        <div class="pill-row">
+          <span class="pill t">Rayleigh test</span>
+          <span class="pill a">Monte Carlo</span>
+          <span class="pill p">von Mises</span>
+          <span class="pill n">GSI / RMR</span>
+          <span class="pill n">circular stats</span>
+        </div>
+      </div>
+      <div class="orn">
+        <span class="label">Author avatars</span>
+        <div class="avatars">
+          <div class="av t">AS</div>
+          <div class="av a">BS</div>
+        </div>
+        <div style="margin-top:14px"><span class="badge-soft">Co-authored</span></div>
+      </div>
+      <div class="orn">
+        <span class="label">Phase connector</span>
+        <div class="connector">
+          <div class="conn-dot"></div><div class="conn-line"></div><div class="conn-dot"></div>
+        </div>
+      </div>
+      <div class="orn">
+        <span class="label">Help tooltip</span>
+        <span class="tooltip-demo">Δθ zonation
+          <span class="tooltip-box"><strong>Delta-theta</strong> — Red / Amber / Green road-alignment risk bands from joint-to-slope angle.</span>
+        </span>
+        <div class="dropcap-demo" style="margin-top:12px">Hover the dashed term ↑</div>
+      </div>
+      <div class="orn">
+        <span class="label">Dashed underline</span>
+        <div class="dropcap-demo">A <span style="border-bottom:1px dashed var(--border-mid);cursor:help">defined term</span> carries a dashed rule, signalling an inline definition on hover.</div>
+      </div>
+      <div class="orn">
+        <span class="label">Drop cap</span>
+        <div class="dropcap-demo" style="color:var(--text)"><span style="font-family:'Playfair Display',serif;font-size:34px;float:left;line-height:.8;padding:4px 8px 0 0;color:var(--teal)">N</span>ajd-controlled fabric sets the editorial opening for each paper section.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 08 · DATA VISUALIZATION ═══════════ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">08</span><span class="sec-name">Data Visualisation</span><span class="sec-line"></span></div>
+    <div class="viz-grid">
+
+      <!-- DONUT -->
+      <div class="viz-card">
+        <div class="viz-title">Joint family distribution</div>
+        <div class="viz-sub">Pooled across 5 sites · n = 330</div>
+        <div class="donut-wrap">
+          <svg width="150" height="150" viewBox="0 0 42 42">
+            <circle cx="21" cy="21" r="15.915" fill="none" stroke="var(--bg2)" stroke-width="6"></circle>
+            <!-- Najd 54% --><circle cx="21" cy="21" r="15.915" fill="none" stroke="#0F6E56" stroke-width="6" stroke-dasharray="54 46" stroke-dashoffset="25"></circle>
+            <!-- Red Sea 34% --><circle cx="21" cy="21" r="15.915" fill="none" stroke="#854F0B" stroke-width="6" stroke-dasharray="34 66" stroke-dashoffset="-29"></circle>
+            <!-- Unclassified 12% --><circle cx="21" cy="21" r="15.915" fill="none" stroke="#533AB7" stroke-width="6" stroke-dasharray="12 88" stroke-dashoffset="-63"></circle>
+            <text x="21" y="20" text-anchor="middle" class="donut-center" style="font-size:7px;font-weight:600;fill:var(--text)">330</text>
+            <text x="21" y="26" text-anchor="middle" style="font-size:2.6px;fill:var(--hint);font-style:italic">joints</text>
+          </svg>
+          <div class="viz-legend" style="flex-direction:column;gap:9px">
+            <span><span class="lg-dot" style="background:#0F6E56"></span>Najd (NW–SE) · 54%</span>
+            <span><span class="lg-dot" style="background:#854F0B"></span>Red Sea (NE–SW) · 34%</span>
+            <span><span class="lg-dot" style="background:#533AB7"></span>Unclassified · 12%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BAR -->
+      <div class="viz-card">
+        <div class="viz-title">Najd Intensity Index by site</div>
+        <div class="viz-sub">NII on a 0–100 scale · anomalies flagged amber</div>
+        <svg width="100%" height="180" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet">
+          <!-- gridlines -->
+          <line x1="34" y1="20" x2="34" y2="150" stroke="var(--border)" stroke-width="1"/>
+          <line x1="34" y1="150" x2="312" y2="150" stroke="var(--border-mid)" stroke-width="1"/>
+          <g style="font-size:8px;fill:var(--hint)" font-family="Lora">
+            <text x="28" y="23" text-anchor="end">100</text>
+            <text x="28" y="88" text-anchor="end">50</text>
+            <text x="28" y="153" text-anchor="end">0</text>
+          </g>
+          <line x1="34" y1="85" x2="312" y2="85" stroke="var(--border)" stroke-dasharray="3 3"/>
+          <!-- bars: scale 100 -> 130px (y from 150) -->
+          <!-- S1 72 --><rect x="52"  y="56.4" width="34" height="93.6"  rx="3" fill="#0F6E56"/>
+          <!-- S2 38 anomaly --><rect x="104" y="100.6" width="34" height="49.4" rx="3" fill="#854F0B"/>
+          <!-- S3 81 --><rect x="156" y="44.7" width="34" height="105.3" rx="3" fill="#0F6E56"/>
+          <!-- S4 76 --><rect x="208" y="51.2" width="34" height="98.8"  rx="3" fill="#0F6E56"/>
+          <!-- S5 54 anomaly --><rect x="260" y="79.8" width="34" height="70.2" rx="3" fill="#854F0B"/>
+          <g style="font-size:8px;fill:var(--muted)" font-family="Lora" text-anchor="middle">
+            <text x="69" y="162">S1</text><text x="121" y="162">S2</text><text x="173" y="162">S3</text><text x="225" y="162">S4</text><text x="277" y="162">S5</text>
+          </g>
+          <g style="font-size:8px;fill:var(--text);font-weight:600" font-family="Lora" text-anchor="middle">
+            <text x="69" y="51">72</text><text x="121" y="95">38</text><text x="173" y="39">81</text><text x="225" y="46">76</text><text x="277" y="74">54</text>
+          </g>
+        </svg>
+        <div class="viz-legend">
+          <span><span class="lg-dot" style="background:#0F6E56"></span>Najd-dominant</span>
+          <span><span class="lg-dot" style="background:#854F0B"></span>Anomalous site</span>
+        </div>
+      </div>
+
+      <!-- SCATTER (full width) -->
+      <div class="viz-card span">
+        <div class="viz-title">Joint orientations — dip direction vs. dip angle</div>
+        <div class="viz-sub">Each point a measured joint, coloured by classified family · the two clusters give the bimodal signature</div>
+        <svg width="100%" height="240" viewBox="0 0 620 240" preserveAspectRatio="xMidYMid meet">
+          <!-- axes -->
+          <line x1="46" y1="14" x2="46" y2="200" stroke="var(--border-mid)"/>
+          <line x1="46" y1="200" x2="600" y2="200" stroke="var(--border-mid)"/>
+          <!-- y grid -->
+          <g stroke="var(--border)" stroke-dasharray="2 3">
+            <line x1="46" y1="153.5" x2="600" y2="153.5"/><line x1="46" y1="107" x2="600" y2="107"/><line x1="46" y1="60.5" x2="600" y2="60.5"/>
+          </g>
+          <!-- y labels: 0..90 over 186px (y200->y14) -->
+          <g style="font-size:9px;fill:var(--hint)" font-family="Lora" text-anchor="end">
+            <text x="40" y="203">0</text><text x="40" y="156.5">22</text><text x="40" y="110">45</text><text x="40" y="63.5">68</text><text x="40" y="18">90</text>
+          </g>
+          <text x="16" y="110" transform="rotate(-90 16 110)" text-anchor="middle" style="font-size:10px;fill:var(--muted);font-style:italic" font-family="Lora">Dip angle (°)</text>
+          <!-- x labels: 0..360 over 554px (x46->x600) -->
+          <g style="font-size:9px;fill:var(--hint)" font-family="Lora" text-anchor="middle">
+            <text x="46" y="214">0</text><text x="184" y="214">90</text><text x="323" y="214">180</text><text x="461" y="214">270</text><text x="600" y="214">360</text>
+          </g>
+          <text x="323" y="232" text-anchor="middle" style="font-size:10px;fill:var(--muted);font-style:italic" font-family="Lora">Dip direction (°)</text>
+
+          <!-- Najd cluster (dip dir ~ 200-250, steep dips), teal -->
+          <g fill="#0F6E56" fill-opacity="0.78">
+            <circle cx="350" cy="46" r="4"/><circle cx="362" cy="58" r="4"/><circle cx="338" cy="62" r="4"/><circle cx="356" cy="70" r="4"/>
+            <circle cx="372" cy="52" r="4"/><circle cx="345" cy="78" r="4"/><circle cx="330" cy="74" r="4"/><circle cx="368" cy="82" r="4"/>
+            <circle cx="358" cy="40" r="4"/><circle cx="342" cy="52" r="4"/><circle cx="376" cy="68" r="4"/><circle cx="352" cy="88" r="4"/>
+            <circle cx="334" cy="48" r="4"/><circle cx="364" cy="74" r="4"/><circle cx="348" cy="60" r="4"/>
+          </g>
+          <!-- Red Sea cluster (dip dir ~ 120-150, moderate-steep), amber -->
+          <g fill="#854F0B" fill-opacity="0.78">
+            <circle cx="220" cy="84" r="4"/><circle cx="232" cy="96" r="4"/><circle cx="210" cy="92" r="4"/><circle cx="226" cy="104" r="4"/>
+            <circle cx="240" cy="88" r="4"/><circle cx="216" cy="110" r="4"/><circle cx="204" cy="100" r="4"/><circle cx="236" cy="116" r="4"/>
+            <circle cx="228" cy="78" r="4"/><circle cx="212" cy="118" r="4"/><circle cx="244" cy="106" r="4"/><circle cx="222" cy="124" r="4"/>
+          </g>
+          <!-- Unclassified scatter, purple -->
+          <g fill="#533AB7" fill-opacity="0.7">
+            <circle cx="120" cy="140" r="3.5"/><circle cx="470" cy="120" r="3.5"/><circle cx="290" cy="150" r="3.5"/><circle cx="510" cy="100" r="3.5"/><circle cx="150" cy="110" r="3.5"/>
+          </g>
+        </svg>
+        <div class="viz-legend">
+          <span><span class="lg-dot" style="background:#0F6E56"></span>Najd family (NW–SE strike)</span>
+          <span><span class="lg-dot" style="background:#854F0B"></span>Red Sea family (NE–SW strike)</span>
+          <span><span class="lg-dot" style="background:#533AB7"></span>Unclassified</span>
+        </div>
+        <div class="anomaly-note">Note — Site 2 shows a Red Sea dominance reversal and Site 5 a three-way mixture (~42% unclassified), the two anomalies the Phase 1 paper sets out to explain.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 09 · DESIGN TOKENS ═══════════ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">09</span><span class="sec-name">Design Tokens</span><span class="sec-line"></span></div>
+    <div class="type-card" style="font-size:13px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 40px;font-family:'Lora',serif">
+        <div><span class="t-mono" style="color:var(--hint)">Surfaces</span></div>
+        <div><span class="t-mono" style="color:var(--hint)">Radii &amp; Shadow</span></div>
+        <div style="color:var(--muted)">--paper <span style="float:right;color:var(--text)">#F9F7F3</span></div>
+        <div style="color:var(--muted)">--r-card <span style="float:right;color:var(--text)">14px</span></div>
+        <div style="color:var(--muted)">--bg <span style="float:right;color:var(--text)">#FFFFFF</span></div>
+        <div style="color:var(--muted)">--r-sm <span style="float:right;color:var(--text)">10px</span></div>
+        <div style="color:var(--muted)">--bg2 <span style="float:right;color:var(--text)">#F5F3EE</span></div>
+        <div style="color:var(--muted)">--r-pill <span style="float:right;color:var(--text)">30px</span></div>
+        <div style="color:var(--muted)">--border <span style="float:right;color:var(--text)">#E0DDD5</span></div>
+        <div style="color:var(--muted)">--shadow <span style="float:right;color:var(--text)">0 2px 10px /.06</span></div>
+        <div style="grid-column:1/-1;height:1px;background:var(--border);margin:8px 0"></div>
+        <div><span class="t-mono" style="color:var(--hint)">Accents</span></div>
+        <div><span class="t-mono" style="color:var(--hint)">Type</span></div>
+        <div style="color:var(--muted)">--teal <span style="float:right;color:var(--teal-dk)">#0F6E56</span></div>
+        <div style="color:var(--muted)">display <span style="float:right;color:var(--text)">Playfair Display</span></div>
+        <div style="color:var(--muted)">--amber <span style="float:right;color:var(--amber-dk)">#854F0B</span></div>
+        <div style="color:var(--muted)">body <span style="float:right;color:var(--text)">Lora</span></div>
+        <div style="color:var(--muted)">--purple <span style="float:right;color:var(--purple-dk)">#533AB7</span></div>
+        <div style="color:var(--muted)">base <span style="float:right;color:var(--text)">15px / 1.8</span></div>
+        <div style="color:var(--muted)">--text <span style="float:right;color:var(--text)">#1A1A18</span></div>
+        <div style="color:var(--muted)">tracking <span style="float:right;color:var(--text)">.12em caps</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-note">Sabtan Research Programme · Najd Fault System &amp; Infrastructure Risk · visual language v1</div>
+
+</div>
+</body>
+</html>

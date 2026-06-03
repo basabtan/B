@@ -1,0 +1,30 @@
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">A radial dial navigation tool: a central navy coin that blooms five skeuomorphic brass disc buttons linking to Home, Roadmap, Papers, Ideas and Hub.</h2>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Playfair+Display:wght@600&display=swap');
+.rd-stage{min-height:440px;background:radial-gradient(circle at 50% 40%,#fcf9f1,#f0e8d5);border:1px solid #e3d6b8;border-radius:14px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.rd-stage::before{content:"";position:absolute;top:24px;left:50%;transform:translateX(-50%);width:140px;height:1px;background:linear-gradient(90deg,transparent,#c5a35a,transparent)}
+.rd-cap{position:absolute;top:30px;left:50%;transform:translateX(-50%);font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:5px;text-transform:uppercase;color:#9a824f}
+.rd-wrap{position:relative;width:300px;height:300px}
+.rd-core{position:absolute;top:50%;left:50%;width:86px;height:86px;margin:-43px;border-radius:50%;cursor:pointer;z-index:5;border:none;background:radial-gradient(circle at 34% 28%,#3a4f78,#1d2c4a 58%,#15223a);box-shadow:0 0 0 3px #c5a35a,0 0 0 4px #8a6a3a,0 7px 16px rgba(20,20,30,.4),inset 0 2px 4px rgba(255,255,255,.2),inset 0 -4px 7px rgba(0,0,0,.5);color:#e7d3a1;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .35s}
+.rd-core span{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-top:1px}
+.rd-core i{font-size:21px}
+.rd-core.open{transform:rotate(135deg)}
+.rd-item{position:absolute;top:50%;left:50%;width:58px;height:58px;margin:-29px;border-radius:50%;text-decoration:none;display:flex;align-items:center;justify-content:center;transform:translate(0,0) scale(.3);opacity:0;transition:transform .5s cubic-bezier(.34,1.4,.5,1),opacity .3s,color .2s;background:radial-gradient(circle at 32% 26%,#fcf2d7,#e7ce98 26%,#caa960 52%,#a9863f 80%,#c3a569);box-shadow:0 0 0 2px #8a6a3a,0 4px 10px rgba(40,30,10,.32),inset 0 2px 3px rgba(255,255,255,.65),inset 0 -3px 5px rgba(120,90,40,.5);color:#3a2c12;font-size:22px}
+.rd-wrap.open .rd-item{opacity:1;transform:translate(var(--x),var(--y)) scale(1)}
+.rd-item:hover{color:#1d2c4a}
+.rd-item .lbl{position:absolute;top:62px;left:50%;transform:translateX(-50%);font-family:'Cormorant Garamond',serif;font-weight:600;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#5a4a2a;white-space:nowrap}
+</style>
+<div class="rd-stage">
+  <span class="rd-cap">Navigate</span>
+  <div class="rd-wrap" id="rdWrap">
+    <button class="rd-core" id="rdCore" aria-label="Toggle navigation"><i class="ti ti-compass" aria-hidden="true"></i><span>Menu</span></button>
+    <a class="rd-item" style="--x:0px;--y:-118px" href="index.html"><i class="ti ti-home" aria-hidden="true"></i><span class="lbl">Home</span></a>
+    <a class="rd-item" style="--x:112px;--y:-37px" href="najd-roadmap.html"><i class="ti ti-route" aria-hidden="true"></i><span class="lbl">Roadmap</span></a>
+    <a class="rd-item" style="--x:69px;--y:96px" href="phase-1-papers.html"><i class="ti ti-files" aria-hidden="true"></i><span class="lbl">Papers</span></a>
+    <a class="rd-item" style="--x:-69px;--y:96px" href="research-ideas.html"><i class="ti ti-bulb" aria-hidden="true"></i><span class="lbl">Ideas</span></a>
+    <a class="rd-item" style="--x:-112px;--y:-37px" href="Sabtan Knowledge Base/index.html"><i class="ti ti-books" aria-hidden="true"></i><span class="lbl">Hub</span></a>
+  </div>
+</div>
+<script>
+(function(){var w=document.getElementById('rdWrap'),c=document.getElementById('rdCore');c.addEventListener('click',function(){w.classList.toggle('open');c.classList.toggle('open');});})();
+</script>

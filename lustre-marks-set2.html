@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lustre — NJ Diamonds & S Letterforms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Hanken+Grotesk:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Italianno&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --vellum:#FBFAF5; --paper:#FCFBF7;
+    --pearl-mid:#DAD9D4;
+    --ink:#221608; --ink-soft:#5a4c3b; --ink-faint:#8a7d6c;
+    --clay:#A3684A; --clay-deep:#85513a; --sand:#CDA278;
+    --line:rgba(34,22,8,.10); --line-soft:rgba(34,22,8,.06);
+    --serif:'Newsreader', Georgia, serif;
+    --sans:'Hanken Grotesk', system-ui, sans-serif;
+    --pearl:linear-gradient(140deg,#f7f6f3 0%,#ecebe6 30%,#d4d3ce 58%,#dedcd7 78%,#c6c5bf 100%);
+    --pearl-radial:radial-gradient(circle at 37% 29%,#f8f7f4 0%,#e6e5e0 42%,#cfcec8 74%,#c2c1bc 100%);
+    --shadow-lift:0 22px 48px -16px rgba(34,22,8,.22), 0 4px 12px -4px rgba(34,22,8,.10), inset 0 1px 0 rgba(255,255,255,.95);
+    --shadow-soft:0 14px 30px -14px rgba(34,22,8,.16), 0 2px 6px rgba(34,22,8,.05);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--vellum);color:var(--ink);font-family:var(--sans);
+    line-height:1.6;-webkit-font-smoothing:antialiased;position:relative;overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+    background:radial-gradient(ellipse 80% 50% at 50% -10%, rgba(205,162,120,.10), transparent 70%);
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 40px}
+
+  header{padding:80px 0 44px}
+  .kicker{font-size:11px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--clay);
+    display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .kicker::after{content:"";flex:1;height:1px;background:var(--line);max-width:200px}
+  h1.title{font-family:var(--serif);font-weight:300;font-size:clamp(52px,9vw,104px);line-height:.92;letter-spacing:-.02em;
+    background:linear-gradient(135deg,var(--ink) 0%, #4a3a26 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  h1.title em{font-style:italic;color:var(--clay);-webkit-text-fill-color:var(--clay)}
+  .lede{max-width:560px;margin-top:22px;font-size:17px;line-height:1.55;color:var(--ink-soft);font-weight:300}
+
+  section{padding:46px 0;border-top:1px solid var(--line-soft)}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:32px}
+  .sec-num{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--sand)}
+  .sec-title{font-family:var(--serif);font-weight:400;font-size:29px;letter-spacing:-.01em}
+  .sec-note{margin-left:auto;font-size:12px;color:var(--ink-faint);letter-spacing:.04em;max-width:320px;text-align:right;font-weight:300}
+
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .cell{border-radius:24px;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;overflow:hidden;position:relative;
+    transition:transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease}
+  .cell:hover{transform:translateY(-4px);box-shadow:var(--shadow-lift)}
+  .surf-paper{background:var(--paper)} .surf-vellum{background:var(--vellum)}
+  .surf-pearl{background:var(--pearl)}
+  .surf-ink{background:radial-gradient(circle at 38% 30%, #34250f, #1c1206 80%)}
+  .canvas{flex:1;min-height:200px;display:flex;align-items:center;justify-content:center;padding:30px;position:relative}
+  .surf-pearl .canvas::before{content:"";position:absolute;top:0;left:0;right:0;height:46%;
+    background:linear-gradient(180deg,rgba(255,255,255,.45),transparent);pointer-events:none}
+  .canvas svg{width:138px;height:138px;display:block;position:relative;z-index:2}
+  .cap{padding:14px 20px 18px;border-top:1px solid var(--line-soft);display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
+    background:rgba(252,251,247,.6)}
+  .surf-ink .cap{background:rgba(20,12,4,.3);border-top:1px solid rgba(255,255,255,.08)}
+  .surf-ink .cap-name{color:#fbf6ef} .surf-ink .cap-sub{color:rgba(251,246,239,.6)}
+  .cap-name{font-family:var(--serif);font-size:16px;font-weight:400;color:var(--ink);letter-spacing:-.01em}
+  .cap-sub{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;margin-top:3px}
+  .cap-idx{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--sand);flex:none}
+
+  footer{padding:42px 0 80px;border-top:1px solid var(--line-soft);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px}
+  .sig{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--ink)}
+  .sig em{color:var(--clay)}
+  .legend{display:flex;gap:18px;flex-wrap:wrap}
+  .legend span{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--ink-faint)}
+  .dot{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line)}
+
+  .reveal{opacity:0;transform:translateY(20px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .r1{animation-delay:.06s}.r2{animation-delay:.12s}.r3{animation-delay:.18s}.r4{animation-delay:.24s}
+
+  @media(max-width:880px){.wrap{padding:0 22px}.grid{grid-template-columns:repeat(2,1fr)}.sec-note{display:none}header{padding:56px 0 36px}}
+  @media(max-width:480px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gPearl" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f8f7f4"/><stop offset=".42" stop-color="#e3e1dc"/>
+    <stop offset=".74" stop-color="#cccbc5"/><stop offset="1" stop-color="#bdbcb6"/>
+  </linearGradient>
+  <linearGradient id="gPearlV" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fbfaf8"/><stop offset=".5" stop-color="#dcdbd6"/><stop offset="1" stop-color="#c0bfb9"/>
+  </linearGradient>
+  <linearGradient id="gClay" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#c08a68"/><stop offset=".5" stop-color="#A3684A"/><stop offset="1" stop-color="#774631"/>
+  </linearGradient>
+  <linearGradient id="gClayStroke" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#caa078"/><stop offset=".5" stop-color="#A3684A"/><stop offset="1" stop-color="#7e4d37"/>
+  </linearGradient>
+  <linearGradient id="gInk" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#3a2913"/><stop offset="1" stop-color="#221608"/>
+  </linearGradient>
+  <linearGradient id="gSand" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#e2c3a3"/><stop offset="1" stop-color="#c1925f"/>
+  </linearGradient>
+  <filter id="emboss" x="-30%" y="-30%" width="160%" height="160%">
+    <feDropShadow dx="0" dy="1.3" stdDeviation="0" flood-color="#ffffff" flood-opacity=".85"/>
+    <feDropShadow dx="0" dy="-1.1" stdDeviation="0" flood-color="#000000" flood-opacity=".22"/>
+  </filter>
+  <filter id="lift" x="-40%" y="-40%" width="180%" height="180%">
+    <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#221608" flood-opacity=".24"/>
+  </filter>
+</defs></svg>
+
+<div class="wrap">
+
+  <header>
+    <div class="kicker reveal">Logo Marks · Round II · NJ Diamonds + S</div>
+    <h1 class="title reveal r1">Set II<em>.</em></h1>
+    <p class="lede reveal r2">Four variations on the nested-diamond NJ you picked — hairline, solid pearl, clay-filled and dark — plus four pure letterform studies for S, each in a distinctive serif or signature face that suits the Lustre palette. No framing on the S; the typeface is the mark.</p>
+  </header>
+
+  <!-- NJ DIAMONDS -->
+  <section>
+    <div class="sec-head reveal">
+      <span class="sec-num">01</span><h2 class="sec-title">NJ — Diamond Variations</h2>
+      <span class="sec-note">Same DNA as your pick: clay frame · pearl panel · serif NJ. Four treatments.</span>
+    </div>
+    <div class="grid">
+
+      <!-- NJ-1 · hairline double diamond -->
+      <div class="cell surf-vellum reveal r1">
+        <div class="canvas">
+          <svg viewBox="0 0 148 148">
+            <rect x="29" y="29" width="90" height="90" rx="14" transform="rotate(45 74 74)" fill="none" stroke="url(#gClayStroke)" stroke-width="1.6"/>
+            <rect x="38" y="38" width="72" height="72" rx="11" transform="rotate(45 74 74)" fill="none" stroke="rgba(163,104,74,.35)" stroke-width="1"/>
+            <rect x="49" y="49" width="50" height="50" rx="9" fill="url(#gPearlV)" stroke="rgba(34,22,8,.1)" stroke-width="1"/>
+            <text x="74" y="85" text-anchor="middle" font-family="Newsreader, serif" font-weight="400" font-size="30" fill="url(#gInk)">NJ</text>
+          </svg>
+        </div>
+        <div class="cap"><div><div class="cap-name">Hairline Double</div><div class="cap-sub">Delicate · vellum</div></div><div class="cap-idx">i</div></div>
+      </div>
+
+      <!-- NJ-2 · solid pearl diamond medallion -->
+      <div class="cell surf-paper reveal r2">
+        <div class="canvas">
+          <svg viewBox="0 0 148 148">
+            <rect x="28" y="28" width="92" height="92" rx="18" transform="rotate(45 74 74)" fill="url(#gPearl)" filter="url(#lift)"/>
+            <rect x="28" y="28" width="92" height="92" rx="18" transform="rotate(45 74 74)" fill="none" stroke="url(#gClayStroke)" stroke-width="1.4"/>
+            <text x="74" y="86" text-anchor="middle" font-family="Newsreader, serif" font-weight="400" font-size="34" fill="url(#gInk)" filter="url(#emboss)">NJ</text>
+          </svg>
+        </div>
+        <div class="cap"><div><div class="cap-name">Pearl Medallion</div><div class="cap-sub">Solid · embossed</div></div><div class="cap-idx">ii</div></div>
+      </div>
+
+      <!-- NJ-3 · clay-filled diamond, pearl inner -->
+      <div class="cell surf-vellum reveal r3">
+        <div class="canvas">
+          <svg viewBox="0 0 148 148">
+            <rect x="28" y="28" width="92" height="92" rx="18" transform="rotate(45 74 74)" fill="url(#gClay)" filter="url(#lift)"/>
+            <rect x="28" y="28" width="92" height="92" rx="18" transform="rotate(45 74 74)" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
+            <rect x="49" y="49" width="50" height="50" rx="9" fill="url(#gPearlV)"/>
+            <text x="74" y="85" text-anchor="middle" font-family="Newsreader, serif" font-weight="400" font-size="30" fill="url(#gInk)">NJ</text>
+          </svg>
+        </div>
+        <div class="cap"><div><div class="cap-name">Clay-Filled</div><div class="cap-sub">Bold · saturated</div></div><div class="cap-idx">iii</div></div>
+      </div>
+
+      <!-- NJ-4 · dark / ink ground -->
+      <div class="cell surf-ink reveal r4">
+        <div class="canvas">
+          <svg viewBox="0 0 148 148">
+            <rect x="29" y="29" width="90" height="90" rx="14" transform="rotate(45 74 74)" fill="none" stroke="url(#gSand)" stroke-width="1.6"/>
+            <rect x="49" y="49" width="50" height="50" rx="9" fill="url(#gPearlV)" opacity=".95"/>
+            <text x="74" y="85" text-anchor="middle" font-family="Newsreader, serif" font-weight="400" font-size="30" fill="url(#gInk)">NJ</text>
+          </svg>
+        </div>
+        <div class="cap"><div><div class="cap-name">Night Edition</div><div class="cap-sub">Sand frame · ink</div></div><div class="cap-idx">iv</div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- S LETTERFORMS -->
+  <section>
+    <div class="sec-head reveal">
+      <span class="sec-num">02</span><h2 class="sec-title">S — Letterform Only</h2>
+      <span class="sec-note">No frame. The typeface is the logo — four signature faces for the Lustre voice.</span>
+    </div>
+    <div class="grid">
+
+      <!-- S-1 · Cormorant Garamond italic -->
+      <div class="cell surf-vellum reveal r1">
+        <div class="canvas">
+          <svg viewBox="0 0 148 148">
+            <text x="76" y="112" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-style="italic" font-weight="500" font-size="118" fill="url(#gClay)">S</text>
+          </svg>
+        </div>
+        <div class="cap"><div><div class="cap-name">Cormorant</div><div class="cap-sub">High-contrast italic</div></div><div class="cap-idx">i</div></div>
+      </div>
+
+      <!-- S-2 · Playfair Display -->
+      <div class="cell surf-paper reveal r2">
+        <div class="canvas">
+          <svg viewBox="0 0 148 148">
+            <text x="74" y="110" text-anchor="middle" font-family="'Playfair Display', serif" font-weight="600" font-size="116" fill="url(#gInk)">S</text>
+          </svg>
+        </div>
+        <div class="cap"><div><div class="cap-name">Playfair</div><div class="cap-sub">Editorial · upright</div></div><div class="cap-idx">ii</div></div>
+      </div>
+
+      <!-- S-3 · Fraunces italic -->
+      <div class="cell surf-pearl reveal r3">
+        <div class="canvas">
+          <svg viewBox="0 0 148 148">
+            <text x="74" y="112" text-anchor="middle" font-family="'Fraunces', serif" font-style="italic" font-weight="500" font-size="116" fill="url(#gInk)">S</text>
+          </svg>
+        </div>
+        <div class="cap"><div><div class="cap-name">Fraunces</div><div class="cap-sub">Soft modern serif</div></div><div class="cap-idx">iii</div></div>
+      </div>
+
+      <!-- S-4 · Italianno signature script -->
+      <div class="cell surf-vellum reveal r4">
+        <div class="canvas">
+          <svg viewBox="0 0 148 148">
+            <text x="74" y="106" text-anchor="middle" font-family="'Italianno', cursive" font-weight="400" font-size="150" fill="url(#gClay)">S</text>
+          </svg>
+        </div>
+        <div class="cap"><div><div class="cap-name">Italianno</div><div class="cap-sub">Signature script</div></div><div class="cap-idx">iv</div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="sig reveal">Lustre — <em>pearl, clay &amp; ink.</em></div>
+    <div class="legend reveal r1">
+      <span><span class="dot" style="background:var(--vellum)"></span>Vellum</span>
+      <span><span class="dot" style="background:var(--pearl-mid)"></span>Pearl</span>
+      <span><span class="dot" style="background:var(--clay)"></span>Clay</span>
+      <span><span class="dot" style="background:var(--sand)"></span>Sand</span>
+      <span><span class="dot" style="background:var(--ink)"></span>Ink</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

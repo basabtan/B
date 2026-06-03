@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Najd Vault — Brass Rail</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Playfair+Display:wght@500;600;700&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:radial-gradient(circle at 60% 40%,#fcf9f1,#f0e8d5);
+  font-family:'Cormorant Garamond',serif;
+  color:#2a2412;
+}
+.bs-stage{min-height:100vh;display:flex;overflow:hidden}
+
+/* ---------- BRASS RAIL ---------- */
+.bs-rail{
+  width:188px;flex:none;
+  background:linear-gradient(100deg,#c8aa6e,#b89764 30%,#9a7d4a 70%,#b89764);
+  box-shadow:inset -2px 0 5px rgba(80,60,25,.5),inset 2px 0 4px rgba(255,255,255,.4),3px 0 12px rgba(40,30,10,.25);
+  border-right:1px solid #8a6a3a;
+  display:flex;flex-direction:column;padding:26px 0;
+  position:sticky;top:0;height:100vh;
+}
+.bs-brand{text-align:center;font-family:'Playfair Display',serif;font-weight:700;font-size:30px;color:#2a2412;line-height:1;padding:4px 0 6px;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.bs-brand small{display:block;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:10px;letter-spacing:4px;color:#5e4d2a;margin-top:6px}
+.bs-rule{height:1px;margin:16px 22px;background:linear-gradient(90deg,transparent,#6e5728,transparent)}
+.bs-link{display:flex;align-items:center;gap:12px;padding:13px 22px;text-decoration:none;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:#3a2f17;border-left:3px solid transparent;transition:all .2s}
+.bs-link i{font-size:18px;color:#6e5728}
+.bs-link:hover{color:#15223a;background:rgba(255,255,255,.22)}
+.bs-link.active{color:#15223a;background:linear-gradient(90deg,rgba(29,44,74,.16),transparent);border-left:3px solid #1d2c4a}
+.bs-link.active i{color:#1d2c4a}
+.bs-foot{margin-top:auto;text-align:center;font-style:italic;font-size:12px;color:#5e4d2a;padding:0 16px;line-height:1.4}
+
+/* ---------- BODY ---------- */
+.bs-body{flex:1;background:radial-gradient(circle at 50% 0%,#fdfbf5,#f3ecdb);overflow-y:auto;height:100vh}
+.wrap{max-width:920px;margin:0 auto;padding:46px 54px 80px}
+
+.page-head{border-bottom:2px solid #c8aa6e;padding-bottom:18px;margin-bottom:8px}
+.eyebrow{font-size:12px;letter-spacing:5px;text-transform:uppercase;color:#9a7d4a;font-weight:600}
+.page-title{font-family:'Playfair Display',serif;font-weight:700;font-size:42px;color:#15223a;line-height:1.05;margin-top:6px}
+.page-sub{font-style:italic;font-size:18px;color:#6e5728;margin-top:10px;max-width:640px}
+
+.sec-title{font-family:'Playfair Display',serif;font-weight:600;font-size:24px;color:#1d2c4a;margin:46px 0 4px;display:flex;align-items:center;gap:10px}
+.sec-title i{font-size:20px;color:#b89764}
+.sec-line{height:1px;background:linear-gradient(90deg,#c8aa6e,transparent);margin-bottom:20px}
+
+/* roadmap table */
+table{width:100%;border-collapse:collapse;font-size:16px}
+thead th{text-align:left;font-family:'Playfair Display',serif;font-weight:600;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#9a7d4a;padding:0 14px 10px;border-bottom:1px solid #d8c79c}
+tbody td{padding:14px;border-bottom:1px solid #ece0c4;vertical-align:top}
+tbody tr:hover{background:rgba(200,170,110,.10)}
+.pno{font-family:'Playfair Display',serif;font-weight:700;color:#1d2c4a;font-size:18px;white-space:nowrap}
+.ptitle{font-weight:600;color:#2a2412}
+.pout{font-style:italic;color:#6e5728}
+.tag{display:inline-block;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:600;padding:2px 8px;border-radius:3px;margin-top:6px}
+.t-done{background:#dfe9d8;color:#3c5a2a}
+.t-active{background:#dde3ee;color:#1d2c4a}
+.t-todo{background:#ece0c4;color:#7a5f30}
+
+/* NII card */
+.nii{background:linear-gradient(135deg,#fff,#f6efdd);border:1px solid #d8c79c;border-left:4px solid #1d2c4a;border-radius:8px;padding:24px 28px;margin-top:8px;box-shadow:0 2px 10px rgba(120,95,40,.1)}
+.formula{font-family:'Playfair Display',serif;font-size:24px;color:#1d2c4a;text-align:center;padding:14px 0;letter-spacing:1px}
+.formula em{color:#9a7d4a;font-style:normal}
+.nii p{font-size:16px;line-height:1.55;color:#3a2f17}
+
+/* zonation cards */
+.zgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
+.zcard{border-radius:8px;padding:20px;border:1px solid #d8c79c;background:#fff;position:relative;overflow:hidden}
+.zcard:before{content:"";position:absolute;top:0;left:0;right:0;height:5px}
+.z-red:before{background:#b3402e}.z-amber:before{background:#c8923a}.z-green:before{background:#5a8a3c}
+.zname{font-family:'Playfair Display',serif;font-weight:700;font-size:20px;margin-bottom:4px}
+.z-red .zname{color:#b3402e}.z-amber .zname{color:#a8741f}.z-green .zname{color:#4a7530}
+.zd{font-size:14px;letter-spacing:2px;text-transform:uppercase;color:#9a7d4a;font-weight:600;margin-bottom:10px}
+.zcard p{font-size:15px;line-height:1.5;color:#3a2f17;font-style:italic}
+
+/* monte carlo chain */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.cstep{background:#fff;border:1px solid #d8c79c;border-radius:6px;padding:10px 16px;font-family:'Playfair Display',serif;font-weight:600;font-size:15px;color:#1d2c4a}
+.carrow{color:#b89764;font-size:20px;font-weight:700}
+.cstep.final{background:#1d2c4a;color:#f3ecdb;border-color:#1d2c4a}
+
+/* anomaly notes */
+.anom{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+.note{background:#fff;border:1px solid #d8c79c;border-radius:8px;padding:18px 22px}
+.note h4{font-family:'Playfair Display',serif;color:#1d2c4a;font-size:18px;margin-bottom:6px}
+.note p{font-size:15px;line-height:1.5;color:#3a2f17}
+.note .pct{font-weight:700;color:#b3402e}
+
+@media(max-width:760px){
+  .bs-rail{width:62px}
+  .bs-brand small,.bs-link span,.bs-foot{display:none}
+  .bs-link{justify-content:center;padding:14px 0;gap:0}
+  .wrap{padding:30px 22px 60px}
+  .page-title{font-size:32px}
+  .zgrid,.anom{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="bs-stage">
+
+  <nav class="bs-rail">
+    <div class="bs-brand">N<small>NAJD VAULT</small></div>
+    <div class="bs-rule"></div>
+    <a class="bs-link" href="index.html"><i class="ti ti-home"></i><span>Home</span></a>
+    <a class="bs-link" href="najd-roadmap.html"><i class="ti ti-route"></i><span>Roadmap</span></a>
+    <a class="bs-link active" href="phase-1-papers.html"><i class="ti ti-files"></i><span>Papers</span></a>
+    <a class="bs-link" href="research-ideas.html"><i class="ti ti-bulb"></i><span>Ideas</span></a>
+    <a class="bs-link" href="Sabtan Knowledge Base/index.html"><i class="ti ti-books"></i><span>Hub</span></a>
+    <div class="bs-foot">Najd Fault System<br>Research Programme</div>
+  </nav>
+
+  <main class="bs-body">
+    <div class="wrap">
+
+      <header class="page-head">
+        <div class="eyebrow">Phase 1 · Five-Paper Programme</div>
+        <h1 class="page-title">The Papers</h1>
+        <p class="page-sub">Bimodal joint populations, the Najd Intensity Index, and probabilistic slope stability across granodiorite road cuts of the Makkah region.</p>
+      </header>
+
+      <h2 class="sec-title"><i class="ti ti-route"></i>The Five-Paper Roadmap</h2>
+      <div class="sec-line"></div>
+      <table>
+        <thead><tr><th>Paper</th><th>Focus</th><th>Key Output</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="pno">I</td>
+            <td><div class="ptitle">Bimodal joint population characterisation</div><span class="tag t-active">In Draft</span></td>
+            <td class="pout">Family-resolved orientation parameters (μ, κ, R̄) per site</td>
+          </tr>
+          <tr>
+            <td class="pno">II</td>
+            <td><div class="ptitle">Najd Intensity Index (NII)</div><span class="tag t-todo">Planned</span></td>
+            <td class="pout">Weighted composite index, calibrated to GSI / RMR</td>
+          </tr>
+          <tr>
+            <td class="pno">III</td>
+            <td><div class="ptitle">Δθ Zonation System</div><span class="tag t-todo">Planned</span></td>
+            <td class="pout">Red / Amber / Green site classification</td>
+          </tr>
+          <tr>
+            <td class="pno">IV</td>
+            <td><div class="ptitle">Monte Carlo Slope Stability</div><span class="tag t-todo">Planned</span></td>
+            <td class="pout">Full probabilistic failure model → P(failure)</td>
+          </tr>
+          <tr>
+            <td class="pno">V</td>
+            <td><div class="ptitle">Regional KSA Infrastructure Framework</div><span class="tag t-todo">Planned</span></td>
+            <td class="pout">Policy synthesis for Saudi engineering standards</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 class="sec-title"><i class="ti ti-math-function"></i>The Najd Intensity Index</h2>
+      <div class="sec-line"></div>
+      <div class="nii">
+        <div class="formula">NII = w<em>₁</em>·R̄ + w<em>₂</em>·p<sub>Najd</sub> + w<em>₃</em>·C<sub>site</sub></div>
+        <p>A weighted composite quantifying how strongly each site is governed by the Najd fabric — combining directional concentration (R̄), the Najd family proportion, and site-level structural complexity, then calibrated against established rock-mass measures.</p>
+      </div>
+
+      <h2 class="sec-title"><i class="ti ti-traffic-lights"></i>Δθ Zonation</h2>
+      <div class="sec-line"></div>
+      <div class="zgrid">
+        <div class="zcard z-red"><div class="zname">Red</div><div class="zd">Δθ ≤ 20°</div><p>Dominant family nearly parallel to the critical failure plane. Treat as a hazard corridor — cross fast and perpendicular.</p></div>
+        <div class="zcard z-amber"><div class="zname">Amber</div><div class="zd">20° – 45°</div><p>Intermediate alignment. Requires site-specific stability checks before any cut design is approved.</p></div>
+        <div class="zcard z-green"><div class="zname">Green</div><div class="zd">Δθ &gt; 45°</div><p>Dominant family oblique to failure. Lowest structural risk; standard slope treatment is sufficient.</p></div>
+      </div>
+
+      <h2 class="sec-title"><i class="ti ti-dice"></i>Monte Carlo Stability Chain</h2>
+      <div class="sec-line"></div>
+      <div class="chain">
+        <span class="cstep">Schmidt</span><span class="carrow">→</span>
+        <span class="cstep">UCS</span><span class="carrow">→</span>
+        <span class="cstep">GSI</span><span class="carrow">→</span>
+        <span class="cstep">Hoek–Brown</span><span class="carrow">→</span>
+        <span class="cstep">Factor of Safety</span><span class="carrow">→</span>
+        <span class="cstep final">P(failure)</span>
+      </div>
+
+      <h2 class="sec-title"><i class="ti ti-alert-triangle"></i>Site Anomalies</h2>
+      <div class="sec-line"></div>
+      <div class="anom">
+        <div class="note"><h4>Site 2 — Dominance Reversal</h4><p>The Red Sea family overprints and suppresses the Najd family — an unusual reversal of the regional pattern that warrants its own structural explanation.</p></div>
+        <div class="note"><h4>Site 5 — Three-Way Mixture</h4><p>Najd 39%, Red Sea 18%, and an anomalous <span class="pct">42% unclassified</span> joints — a structurally complex site that resists clean bimodal separation.</p></div>
+      </div>
+
+    </div>
+  </main>
+</div>
+</body>
+</html>

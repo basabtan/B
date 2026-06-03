@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Najd Fault System — Two Logos · Light &amp; Dark</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiNGQkY3RUYiLz48cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSIxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjREVENEMxIiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIxNiIgeT0iMTYiIHdpZHRoPSI4IiBoZWlnaHQ9IjMyIiByeD0iMyIgZmlsbD0iIzJGNTM2NyIvPjxyZWN0IHg9IjI4IiB5PSIxNiIgd2lkdGg9IjgiIGhlaWdodD0iMzIiIHJ4PSIzIiBmaWxsPSIjQTU2NDNBIi8+PHJlY3QgeD0iNDAiIHk9IjE2IiB3aWR0aD0iOCIgaGVpZ2h0PSIzMiIgcng9IjMiIGZpbGw9IiNCODkzNDQiLz48cGF0aCBkPSJNMTAgMjIgTDU0IDQyIiBzdHJva2U9IiNBNTY0M0EiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjU1Ii8+PC9zdmc+Cg==" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ivory:#fbf7ef; --paper:#fffdf8; --ink:#232421; --muted:#4a453c; --soft:#bdb3a0; --line:#ded4c1;
+    --blue:#2f5367; --copper:#a5643a; --gold:#b89344;
+    --radius:20px; --shadow:0 18px 45px rgba(55,45,30,0.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Lora',serif;color:var(--ink);line-height:1.6;padding:56px 24px 90px;
+    background:radial-gradient(circle at top left,rgba(199,167,106,0.22),transparent 32%),
+      linear-gradient(135deg,#fffaf0 0%,var(--ivory) 46%,#f1eadb 100%);}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.13;mix-blend-mode:multiply;
+    background-image:repeating-linear-gradient(145deg,transparent 0 18px,rgba(47,83,103,.10) 19px,transparent 20px),
+      radial-gradient(circle at 78% 12%,rgba(165,100,58,.18),transparent 24%);}
+  .sheet{max-width:980px;margin:0 auto;position:relative;z-index:1}
+
+  .head{text-align:center;margin-bottom:46px}
+  .head .kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--copper);font-weight:600;margin-bottom:12px}
+  .head h1{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(28px,4.2vw,42px)}
+  .head .meta{font-size:12px;font-style:italic;color:var(--muted);margin-top:8px}
+
+  /* card layout — identical to the concepts page */
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:34px 40px;margin-bottom:22px;display:flex;align-items:center;gap:38px}
+  .mark{flex-shrink:0;width:104px;height:104px}
+  .mark line,.mark polyline{stroke-linecap:round;stroke-linejoin:round}
+  .right{flex:1;min-width:0}
+  .wm .t{font-family:'Playfair Display',serif;font-weight:700;font-size:40px;line-height:.92;letter-spacing:.02em}
+  .wm .s{font-family:'Lora',serif;font-weight:500;font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--blue);margin-top:7px}
+  .wm .rule{height:2px;width:50px;border-radius:2px;background:linear-gradient(90deg,var(--copper),var(--gold));margin-top:12px}
+  .concept{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+  .concept .name{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);font-weight:600}
+  .concept .why{font-size:13px;color:var(--muted);margin-top:5px}
+
+  /* dark theme — deep blue ground */
+  .card.dark{background:linear-gradient(135deg,#2f5367,#1e3a4a);border-color:#1e3a4a}
+  .card.dark .wm .t{color:#fbf7ef}
+  .card.dark .wm .s{color:#cdbf9f}
+  .card.dark .wm .rule{background:#cda568}
+  .card.dark .concept{border-top-color:rgba(255,250,240,.16)}
+  .card.dark .concept .name{color:#cda568}
+  .card.dark .concept .why{color:#cdbf9f}
+
+  @media(max-width:680px){
+    .card{flex-direction:column;text-align:center;gap:22px}
+    .wm .rule{margin-left:auto;margin-right:auto}
+    .concept{text-align:left}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="head">
+    <div class="kicker">Najd Fault System</div>
+    <h1>Two Logos · Light &amp; Dark</h1>
+    <div class="meta">Offset Strata &amp; Directional Rose, each on paper and deep blue</div>
+  </header>
+
+  <!-- ============ OFFSET STRATA — LIGHT ============ -->
+  <div class="card">
+    <svg class="mark" viewBox="0 0 240 240" aria-label="Offset strata mark, light">
+      <clipPath id="oL"><circle cx="120" cy="120" r="99"/></clipPath>
+      <circle cx="120" cy="120" r="112" fill="none" stroke="#a5643a" stroke-width="3"/>
+      <circle cx="120" cy="120" r="103" fill="none" stroke="#b89344" stroke-width="1.2" opacity="0.7"/>
+      <g clip-path="url(#oL)">
+        <line x1="38" y1="96" x2="116" y2="96" stroke="#b89344" stroke-width="7"/>
+        <line x1="124" y1="114" x2="202" y2="114" stroke="#b89344" stroke-width="7"/>
+        <g stroke="#2f5367" stroke-width="7"><line x1="38" y1="120" x2="112" y2="120"/><line x1="38" y1="144" x2="108" y2="144"/><line x1="128" y1="138" x2="202" y2="138"/><line x1="132" y1="162" x2="202" y2="162"/></g>
+        <line x1="138" y1="40" x2="102" y2="200" stroke="#a5643a" stroke-width="6"/>
+      </g>
+    </svg>
+    <div class="right">
+      <div class="wm"><div class="t">Najd</div><div class="s">Fault System</div><div class="rule"></div></div>
+      <div class="concept"><div class="name">Offset Strata · Light</div>
+        <div class="why">Parallel rock strata displaced across a diagonal NW–SE fault — the strike-slip signature, on paper.</div></div>
+    </div>
+  </div>
+
+  <!-- ============ OFFSET STRATA — DARK ============ -->
+  <div class="card dark">
+    <svg class="mark" viewBox="0 0 240 240" aria-label="Offset strata mark, dark">
+      <clipPath id="oD"><circle cx="120" cy="120" r="99"/></clipPath>
+      <circle cx="120" cy="120" r="112" fill="none" stroke="#cda568" stroke-width="3"/>
+      <circle cx="120" cy="120" r="103" fill="none" stroke="#cda568" stroke-width="1.2" opacity="0.5"/>
+      <g clip-path="url(#oD)">
+        <line x1="38" y1="96" x2="116" y2="96" stroke="#cda568" stroke-width="7"/>
+        <line x1="124" y1="114" x2="202" y2="114" stroke="#cda568" stroke-width="7"/>
+        <g stroke="#fbf7ef" stroke-width="7"><line x1="38" y1="120" x2="112" y2="120"/><line x1="38" y1="144" x2="108" y2="144"/><line x1="128" y1="138" x2="202" y2="138"/><line x1="132" y1="162" x2="202" y2="162"/></g>
+        <line x1="138" y1="40" x2="102" y2="200" stroke="#cda568" stroke-width="6"/>
+      </g>
+    </svg>
+    <div class="right">
+      <div class="wm"><div class="t">Najd</div><div class="s">Fault System</div><div class="rule"></div></div>
+      <div class="concept"><div class="name">Offset Strata · Dark</div>
+        <div class="why">The same mark reversed in gold and cream on deep blue — for headers, covers, and dark backgrounds.</div></div>
+    </div>
+  </div>
+
+  <!-- ============ DIRECTIONAL ROSE — LIGHT ============ -->
+  <div class="card">
+    <svg class="mark" viewBox="0 0 240 240" aria-label="Directional rose mark, light">
+      <circle cx="120" cy="120" r="100" fill="none" stroke="#b89344" stroke-width="2" opacity="0.85"/>
+      <circle cx="120" cy="120" r="64" fill="none" stroke="#bdb3a0" stroke-width="1" opacity="0.5"/>
+      <g opacity="0.92">
+        <path d="M120 120 L131 11 L120 11 Z" fill="#a5643a"/>
+        <path d="M120 120 L109 229 L120 229 Z" fill="#a5643a"/>
+        <path d="M120 120 L196 78 L188 70 Z" fill="#b89344"/>
+        <path d="M120 120 L44 162 L52 170 Z" fill="#b89344"/>
+        <path d="M120 120 L168 168 L176 160 Z" fill="#2f5367"/>
+        <path d="M120 120 L72 72 L64 80 Z" fill="#2f5367"/>
+        <path d="M120 120 L150 64 L142 60 Z" fill="#2f5367" opacity="0.7"/>
+        <path d="M120 120 L90 176 L98 180 Z" fill="#2f5367" opacity="0.7"/>
+      </g>
+      <line x1="120" y1="12" x2="120" y2="26" stroke="#b89344" stroke-width="3.5"/>
+      <circle cx="120" cy="120" r="3" fill="#232421"/>
+    </svg>
+    <div class="right">
+      <div class="wm"><div class="t">Najd</div><div class="s">Fault System</div><div class="rule"></div></div>
+      <div class="concept"><div class="name">Directional Rose · Light</div>
+        <div class="why">Two dominant opposing axes — the directional fingerprint of the fault system, on paper.</div></div>
+    </div>
+  </div>
+
+  <!-- ============ DIRECTIONAL ROSE — DARK ============ -->
+  <div class="card dark">
+    <svg class="mark" viewBox="0 0 240 240" aria-label="Directional rose mark, dark">
+      <circle cx="120" cy="120" r="100" fill="none" stroke="#cda568" stroke-width="2" opacity="0.9"/>
+      <circle cx="120" cy="120" r="64" fill="none" stroke="#e9dcc4" stroke-width="1" opacity="0.25"/>
+      <g>
+        <path d="M120 120 L131 11 L120 11 Z" fill="#cda568"/>
+        <path d="M120 120 L109 229 L120 229 Z" fill="#cda568"/>
+        <path d="M120 120 L196 78 L188 70 Z" fill="#c8804a"/>
+        <path d="M120 120 L44 162 L52 170 Z" fill="#c8804a"/>
+        <path d="M120 120 L168 168 L176 160 Z" fill="#efe7d3"/>
+        <path d="M120 120 L72 72 L64 80 Z" fill="#efe7d3"/>
+        <path d="M120 120 L150 64 L142 60 Z" fill="#efe7d3" opacity="0.6"/>
+        <path d="M120 120 L90 176 L98 180 Z" fill="#efe7d3" opacity="0.6"/>
+      </g>
+      <line x1="120" y1="12" x2="120" y2="26" stroke="#cda568" stroke-width="3.5"/>
+      <circle cx="120" cy="120" r="3" fill="#fbf7ef"/>
+    </svg>
+    <div class="right">
+      <div class="wm"><div class="t">Najd</div><div class="s">Fault System</div><div class="rule"></div></div>
+      <div class="concept"><div class="name">Directional Rose · Dark</div>
+        <div class="why">The rose recoloured in gold, copper and cream on deep blue — keeping the warmth against a dark ground.</div></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

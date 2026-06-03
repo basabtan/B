@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Style Tile — Sabtan Knowledge Base</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    /* surfaces */
+    --ivory:#fbf7ef; --paper:#fffdf8; --paper-2:#f5ecdb;
+    /* ink */
+    --ink:#1f201d; --muted:#6b6456; --soft:#9a9082;
+    /* lines */
+    --line:#d9cdb8; --line-soft:#e7ddca;
+    /* accents */
+    --copper:#a5643a; --copper-dk:#854a26; --gold:#b89344; --navy:#2f5367; --navy-dk:#1e3a4a; --green:#496f61;
+    /* radii + shadow */
+    --r:14px; --r-sm:9px;
+    --sh:0 14px 36px rgba(55,45,30,.1); --sh-sm:0 6px 18px rgba(55,45,30,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    color:var(--ink);font-family:"Lora",serif;line-height:1.6;-webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(circle at 82% 6%, rgba(199,167,106,.13), transparent 44%),
+      radial-gradient(circle at 12% 96%, rgba(47,83,103,.08), transparent 42%),
+      linear-gradient(168deg,#fffaf0 0%, var(--ivory) 58%, #f2ebdb 100%);
+  }
+  .sheet{max-width:1080px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,4vw,48px) 90px}
+
+  /* ===== masthead ===== */
+  .mast{border-bottom:2px solid var(--ink);padding-bottom:26px;margin-bottom:46px}
+  .mast .kicker{font-style:italic;font-size:14px;color:var(--muted);letter-spacing:.02em;margin-bottom:10px}
+  .mast h1{font-family:"Playfair Display",serif;font-weight:800;font-size:clamp(38px,6.5vw,62px);line-height:.98;letter-spacing:-.02em}
+  .mast .sub{margin-top:14px;font-size:16px;color:var(--muted);font-style:italic;max-width:60ch}
+  .mast .meta{margin-top:20px;display:flex;gap:22px;flex-wrap:wrap;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+
+  /* ===== section scaffolding ===== */
+  section{margin-bottom:52px}
+  .sec-label{display:flex;align-items:baseline;gap:14px;margin-bottom:22px}
+  .sec-label .idx{font-family:"Playfair Display",serif;font-size:15px;color:var(--copper);font-variant-numeric:tabular-nums}
+  .sec-label .t{font-family:"Lora",serif;font-style:italic;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+  .sec-label .ln{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+  /* ===== mood ===== */
+  .mood{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
+  @media(max-width:720px){.mood{grid-template-columns:1fr}}
+  .mood-statement{font-family:"Playfair Display",serif;font-size:clamp(20px,3vw,27px);font-style:italic;font-weight:500;line-height:1.4;color:#26261f}
+  .mood-statement b{font-style:normal;font-weight:600;color:var(--copper)}
+  .keywords{display:flex;flex-wrap:wrap;gap:9px;align-content:flex-start}
+  .kw{font-size:13px;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:6px 15px;background:rgba(255,253,248,.7)}
+  .kw.solid{background:var(--navy);color:#f4ede0;border-color:var(--navy)}
+  .kw.copper{background:rgba(165,100,58,.1);color:var(--copper-dk);border-color:rgba(165,100,58,.4)}
+
+  /* ===== palette ===== */
+  .palette{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  @media(max-width:720px){.palette{grid-template-columns:repeat(2,1fr)}}
+  .swatch{border-radius:var(--r-sm);overflow:hidden;border:1px solid var(--line-soft);background:var(--paper);box-shadow:var(--sh-sm)}
+  .swatch .chip{height:84px}
+  .swatch .info{padding:10px 12px}
+  .swatch .nm{font-family:"Playfair Display",serif;font-size:14px;font-weight:600}
+  .swatch .hex{font-size:11.5px;color:var(--soft);letter-spacing:.05em;text-transform:uppercase;font-variant-numeric:tabular-nums;margin-top:2px}
+
+  /* ===== typography ===== */
+  .type-card{background:var(--paper);border:1px solid var(--line-soft);border-radius:var(--r);padding:30px 32px;box-shadow:var(--sh-sm)}
+  .specimen{border-bottom:1px solid var(--line-soft);padding:16px 0}
+  .specimen:last-child{border-bottom:none;padding-bottom:0}
+  .specimen:first-child{padding-top:0}
+  .specimen .role{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+  .d-xl{font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(34px,5.5vw,52px);line-height:1;letter-spacing:-.02em}
+  .d-lg{font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(24px,3.6vw,33px);line-height:1.1}
+  .d-it{font-family:"Playfair Display",serif;font-style:italic;font-weight:500;font-size:22px;color:var(--muted)}
+  .b-body{font-family:"Lora",serif;font-size:16px;line-height:1.7;color:#34322b;max-width:62ch}
+  .b-it{font-family:"Lora",serif;font-style:italic;font-size:15px;color:var(--muted)}
+  .b-small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+
+  /* ===== buttons & links ===== */
+  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .btn{font-family:"Lora",serif;font-size:15px;cursor:pointer;border:none;border-radius:10px;padding:12px 24px;transition:transform .2s,box-shadow .3s,background .3s,color .3s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:linear-gradient(160deg,var(--copper),var(--copper-dk));color:#fdf6ec;box-shadow:0 8px 20px rgba(133,74,38,.28)}
+  .btn-secondary{background:linear-gradient(160deg,var(--navy),var(--navy-dk));color:#eef4f6;box-shadow:0 8px 20px rgba(30,58,74,.26)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+  .btn-ghost:hover{border-color:var(--copper);color:var(--copper)}
+  .lnk{font-style:italic;color:var(--copper);text-decoration:none;border-bottom:1px solid rgba(165,100,58,.35);padding-bottom:1px;transition:border-color .3s}
+  .lnk:hover{border-color:var(--copper)}
+  .lnk-arrow{font-family:"Lora",serif;color:var(--navy);text-decoration:none;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+  .lnk-arrow svg{width:16px;height:16px;transition:transform .3s}
+  .lnk-arrow:hover svg{transform:translateX(4px)}
+
+  /* ===== form ===== */
+  .form-card{background:var(--paper);border:1px solid var(--line-soft);border-radius:var(--r);padding:28px 30px;box-shadow:var(--sh-sm);max-width:460px}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .field input,.field select{width:100%;font-family:"Lora",serif;font-size:15px;color:var(--ink);
+    background:var(--ivory);border:1.5px solid var(--line);border-radius:9px;padding:11px 14px;transition:border-color .3s,box-shadow .3s}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(165,100,58,.13)}
+  .field input::placeholder{color:var(--soft);font-style:italic}
+  .check{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+  .check .box{width:19px;height:19px;border:1.5px solid var(--copper);border-radius:5px;display:grid;place-items:center;background:rgba(165,100,58,.1)}
+  .check .box svg{width:12px;height:12px;color:var(--copper)}
+
+  /* ===== card ===== */
+  .demo-card{background:var(--paper);border:1px solid var(--line-soft);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);max-width:440px;position:relative}
+  .demo-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--copper),var(--gold))}
+  .demo-card .ch{padding:24px 26px 0}
+  .demo-card .tagline{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);margin-bottom:8px}
+  .demo-card h3{font-family:"Playfair Display",serif;font-weight:600;font-size:25px;line-height:1.15;margin-bottom:8px}
+  .demo-card p{font-size:14.5px;color:var(--muted);line-height:1.6}
+  .demo-card .cf{display:flex;justify-content:space-between;align-items:center;padding:18px 26px 22px;margin-top:16px;border-top:1px solid var(--line-soft)}
+  .demo-card .stat{font-size:12px;color:var(--soft);letter-spacing:.06em}
+  .demo-card .stat b{font-family:"Playfair Display",serif;color:var(--ink);font-size:17px;display:block}
+
+  /* ===== surfaces / ornaments ===== */
+  .ornaments{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:720px){.ornaments{grid-template-columns:1fr}}
+  .orn{background:var(--paper);border:1px solid var(--line-soft);border-radius:var(--r);padding:22px;box-shadow:var(--sh-sm)}
+  .orn .cap{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:16px}
+  .rule-grad{height:2px;background:linear-gradient(90deg,var(--copper),var(--gold));border-radius:2px;width:56px}
+  .rule-ink{height:1px;background:linear-gradient(90deg,var(--ink),var(--line) 70%,transparent);margin-top:14px}
+  .rule-dot{height:0;border-top:1px dashed var(--line);margin-top:14px}
+  .paper-tex{height:70px;border-radius:9px;border:1px solid var(--line-soft);
+    background:repeating-linear-gradient(145deg,transparent 0 22px,rgba(47,83,103,.05) 23px,transparent 24px),var(--ivory)}
+  .swatch-disc{display:flex;gap:12px;align-items:center}
+  .disc-demo{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+    background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.9),transparent 50%),linear-gradient(145deg,#fff,#e7e3da);box-shadow:var(--sh-sm)}
+  .disc-demo.gold{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.85),transparent 48%),linear-gradient(145deg,#f6e2af,#b89344)}
+
+  /* ===== data viz ===== */
+  .charts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:860px){.charts{grid-template-columns:1fr}}
+  .chart{background:var(--paper);border:1px solid var(--line-soft);border-radius:var(--r);padding:22px 20px 18px;box-shadow:var(--sh-sm)}
+  .chart .ct{font-family:"Playfair Display",serif;font-size:17px;font-weight:600;margin-bottom:2px}
+  .chart .cs{font-size:12px;color:var(--soft);font-style:italic;margin-bottom:16px}
+  .chart svg{width:100%;height:auto;display:block}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .legend span{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+  .legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+
+  /* ===== tokens ===== */
+  .tokens{background:#262521;border-radius:var(--r);padding:26px 28px;box-shadow:var(--sh);overflow-x:auto}
+  .tokens pre{font-family:"Lora",serif;font-size:13px;line-height:1.85;color:#e8dcc6;white-space:pre}
+  .tokens .c-var{color:#d9a878}
+  .tokens .c-val{color:#9fc1cf}
+  .tokens .c-cm{color:#7d756440;color:#857c66;font-style:italic}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- masthead -->
+  <header class="mast">
+    <p class="kicker">Visual Design System</p>
+    <h1>Knowledge Base</h1>
+    <p class="sub">The design language for Professor Abdullah A. Sabtan's research archive — an editorial, journal-grade system built on warm paper, classical serifs, and quiet metallic accents.</p>
+    <div class="meta"><span>Style Tile</span><span>Academic · Editorial</span><span>v1.0</span></div>
+  </header>
+
+  <!-- mood -->
+  <section>
+    <div class="sec-label"><span class="idx">01</span><span class="t">Mood &amp; Keywords</span><span class="ln"></span></div>
+    <div class="mood">
+      <p class="mood-statement">The feel of a <b>well-set monograph</b> — ivory paper under lamplight, considered margins, and the unhurried authority of a serif that has nothing to prove.</p>
+      <div class="keywords">
+        <span class="kw solid">Scholarly</span><span class="kw copper">Editorial</span><span class="kw">Refined</span>
+        <span class="kw">Minimal</span><span class="kw">Warm paper</span><span class="kw">Classical</span>
+        <span class="kw copper">Archival</span><span class="kw">Quiet luxury</span><span class="kw">Precise</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- palette -->
+  <section>
+    <div class="sec-label"><span class="idx">02</span><span class="t">Color Palette</span><span class="ln"></span></div>
+    <div class="palette">
+      <div class="swatch"><div class="chip" style="background:#1f201d"></div><div class="info"><div class="nm">Ink</div><div class="hex">#1F201D</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#fbf7ef"></div><div class="info"><div class="nm">Ivory</div><div class="hex">#FBF7EF</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#a5643a"></div><div class="info"><div class="nm">Copper</div><div class="hex">#A5643A</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#b89344"></div><div class="info"><div class="nm">Gold</div><div class="hex">#B89344</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#2f5367"></div><div class="info"><div class="nm">Navy</div><div class="hex">#2F5367</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#496f61"></div><div class="info"><div class="nm">Green</div><div class="hex">#496F61</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#6b6456"></div><div class="info"><div class="nm">Muted</div><div class="hex">#6B6456</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#9a9082"></div><div class="info"><div class="nm">Soft</div><div class="hex">#9A9082</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#d9cdb8"></div><div class="info"><div class="nm">Line</div><div class="hex">#D9CDB8</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#fffdf8"></div><div class="info"><div class="nm">Paper</div><div class="hex">#FFFDF8</div></div></div>
+    </div>
+  </section>
+
+  <!-- typography -->
+  <section>
+    <div class="sec-label"><span class="idx">03</span><span class="t">Typography</span><span class="ln"></span></div>
+    <div class="type-card">
+      <div class="specimen"><div class="role">Display — Playfair Display 700</div><div class="d-xl">Knowledge Base</div></div>
+      <div class="specimen"><div class="role">Heading — Playfair Display 600</div><div class="d-lg">The Najd Fault System</div></div>
+      <div class="specimen"><div class="role">Display Italic — Playfair Display 500 italic</div><div class="d-it">Research programmes &amp; applied tools</div></div>
+      <div class="specimen"><div class="role">Body — Lora 400</div><p class="b-body">Circular statistics separate the bimodal joint populations into the Najd NW–SE family and the Red Sea NE–SW family, tested with the Rayleigh and V-tests and fitted to a von Mises distribution.</p></div>
+      <div class="specimen"><div class="role">Body Italic — Lora 400 italic</div><p class="b-it">A working archive of the scholarly record behind the programme.</p></div>
+      <div class="specimen"><div class="role">Caption / Label — Lora tracked uppercase</div><p class="b-small">King Abdulaziz University · Jeddah</p></div>
+    </div>
+  </section>
+
+  <!-- buttons & links -->
+  <section>
+    <div class="sec-label"><span class="idx">04</span><span class="t">Buttons &amp; Links</span><span class="ln"></span></div>
+    <div class="row" style="margin-bottom:22px">
+      <button class="btn btn-primary">Open Roadmap</button>
+      <button class="btn btn-secondary">View Profile</button>
+      <button class="btn btn-ghost">Browse Archive</button>
+    </div>
+    <div class="row">
+      <a href="#" class="lnk">an inline citation link</a>
+      <a href="#" class="lnk-arrow">Continue to dashboard <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <!-- form -->
+  <section>
+    <div class="sec-label"><span class="idx">05</span><span class="t">Form Elements</span><span class="ln"></span></div>
+    <div class="form-card">
+      <div class="field"><label>Site name</label><input type="text" placeholder="e.g. Road-cut Site 2" /></div>
+      <div class="field"><label>Joint family</label><select><option>Najd (NW–SE)</option><option>Red Sea (NE–SW)</option><option>Unclassified</option></select></div>
+      <div class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Include Monte Carlo stability chain</div>
+    </div>
+  </section>
+
+  <!-- card -->
+  <section>
+    <div class="sec-label"><span class="idx">06</span><span class="t">Card</span><span class="ln"></span></div>
+    <div class="demo-card">
+      <div class="ch">
+        <p class="tagline">Programme · Paper 1</p>
+        <h3>Separating Bimodal Joint Populations</h3>
+        <p>Circular-statistics workflow distinguishing the Najd and Red Sea fracture families across six road-cut sites in Makkah-region granodiorite.</p>
+      </div>
+      <div class="cf">
+        <span class="stat">Sites<b>6</b></span>
+        <span class="stat">Measurements<b>330</b></span>
+        <a href="#" class="lnk-arrow" style="font-size:14px">Read <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- surfaces / ornaments -->
+  <section>
+    <div class="sec-label"><span class="idx">07</span><span class="t">Surfaces &amp; Ornaments</span><span class="ln"></span></div>
+    <div class="ornaments">
+      <div class="orn"><div class="cap">Dividers</div><div class="rule-grad"></div><div class="rule-ink"></div><div class="rule-dot"></div></div>
+      <div class="orn"><div class="cap">Paper texture</div><div class="paper-tex"></div></div>
+      <div class="orn"><div class="cap">Discs (pearl / gold)</div><div class="swatch-disc"><span class="disc-demo"></span><span class="disc-demo gold"></span><span class="disc-demo"></span></div></div>
+    </div>
+  </section>
+
+  <!-- data viz -->
+  <section>
+    <div class="sec-label"><span class="idx">08</span><span class="t">Data Visualization</span><span class="ln"></span></div>
+    <div class="charts">
+
+      <!-- DONUT -->
+      <div class="chart">
+        <div class="ct">Joint families</div>
+        <div class="cs">Share of measured discontinuities</div>
+        <svg viewBox="0 0 200 200" role="img">
+          <circle cx="100" cy="100" r="62" fill="none" stroke="#ece3d4" stroke-width="26"/>
+          <!-- segments: 48% navy, 32% copper, 20% gold -->
+          <circle cx="100" cy="100" r="62" fill="none" stroke="#2f5367" stroke-width="26" stroke-dasharray="187 390" transform="rotate(-90 100 100)"/>
+          <circle cx="100" cy="100" r="62" fill="none" stroke="#a5643a" stroke-width="26" stroke-dasharray="125 390" stroke-dashoffset="-187" transform="rotate(-90 100 100)"/>
+          <circle cx="100" cy="100" r="62" fill="none" stroke="#b89344" stroke-width="26" stroke-dasharray="78 390" stroke-dashoffset="-312" transform="rotate(-90 100 100)"/>
+          <text x="100" y="95" text-anchor="middle" font-family="Playfair Display" font-size="30" font-weight="700" fill="#1f201d">330</text>
+          <text x="100" y="116" text-anchor="middle" font-family="Lora" font-size="11" fill="#9a9082">joints</text>
+        </svg>
+        <div class="legend"><span><i style="background:#2f5367"></i>Najd 48%</span><span><i style="background:#a5643a"></i>Red Sea 32%</span><span><i style="background:#b89344"></i>Unclass. 20%</span></div>
+      </div>
+
+      <!-- BAR -->
+      <div class="chart">
+        <div class="ct">Najd Intensity Index</div>
+        <div class="cs">NII by site</div>
+        <svg viewBox="0 0 220 180" role="img">
+          <line x1="32" y1="150" x2="210" y2="150" stroke="#d9cdb8" stroke-width="1"/>
+          <line x1="32" y1="20" x2="32" y2="150" stroke="#d9cdb8" stroke-width="1"/>
+          <g font-family="Lora" font-size="9" fill="#9a9082">
+            <text x="28" y="153" text-anchor="end">0</text>
+            <text x="28" y="108" text-anchor="end">25</text>
+            <text x="28" y="63" text-anchor="end">50</text>
+          </g>
+          <!-- bars -->
+          <rect x="44"  y="74"  width="22" height="76"  rx="2" fill="#a5643a"/>
+          <rect x="76"  y="50"  width="22" height="100" rx="2" fill="#2f5367"/>
+          <rect x="108" y="96"  width="22" height="54"  rx="2" fill="#a5643a"/>
+          <rect x="140" y="38"  width="22" height="112" rx="2" fill="#b89344"/>
+          <rect x="172" y="86"  width="22" height="64"  rx="2" fill="#496f61"/>
+          <g font-family="Lora" font-size="9" fill="#6b6456" text-anchor="middle">
+            <text x="55" y="164">S1</text><text x="87" y="164">S2</text><text x="119" y="164">S3</text><text x="151" y="164">S4</text><text x="183" y="164">S5</text>
+          </g>
+        </svg>
+        <div class="legend"><span><i style="background:#2f5367"></i>Najd-dominant</span><span><i style="background:#b89344"></i>Peak</span></div>
+      </div>
+
+      <!-- SCATTER -->
+      <div class="chart">
+        <div class="ct">Δθ vs. dip</div>
+        <div class="cs">Red / Amber / Green zonation</div>
+        <svg viewBox="0 0 220 180" role="img">
+          <line x1="32" y1="150" x2="210" y2="150" stroke="#d9cdb8" stroke-width="1"/>
+          <line x1="32" y1="20" x2="32" y2="150" stroke="#d9cdb8" stroke-width="1"/>
+          <!-- zonation bands (faint) -->
+          <rect x="32" y="20" width="178" height="44" fill="rgba(165,100,58,.08)"/>
+          <rect x="32" y="64" width="178" height="44" fill="rgba(184,147,68,.08)"/>
+          <rect x="32" y="108" width="178" height="42" fill="rgba(73,111,97,.08)"/>
+          <g>
+            <circle cx="58" cy="124" r="5" fill="#496f61"/><circle cx="74" cy="118" r="5" fill="#496f61"/>
+            <circle cx="92" cy="132" r="5" fill="#496f61"/><circle cx="108" cy="92" r="5" fill="#b89344"/>
+            <circle cx="124" cy="80" r="5" fill="#b89344"/><circle cx="140" cy="100" r="5" fill="#b89344"/>
+            <circle cx="158" cy="46" r="5" fill="#a5643a"/><circle cx="176" cy="38" r="5" fill="#a5643a"/>
+            <circle cx="190" cy="54" r="5" fill="#a5643a"/>
+          </g>
+          <g font-family="Lora" font-size="9" fill="#9a9082">
+            <text x="120" y="172" text-anchor="middle">dip angle →</text>
+          </g>
+        </svg>
+        <div class="legend"><span><i style="background:#496f61"></i>Green</span><span><i style="background:#b89344"></i>Amber</span><span><i style="background:#a5643a"></i>Red</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- tokens -->
+  <section style="margin-bottom:0">
+    <div class="sec-label"><span class="idx">09</span><span class="t">Design Tokens</span><span class="ln"></span></div>
+    <div class="tokens"><pre><span class="c-cm">/* surfaces */</span>
+<span class="c-var">--ivory</span>:   <span class="c-val">#fbf7ef</span>;   <span class="c-var">--paper</span>:    <span class="c-val">#fffdf8</span>;
+<span class="c-cm">/* ink */</span>
+<span class="c-var">--ink</span>:     <span class="c-val">#1f201d</span>;   <span class="c-var">--muted</span>:    <span class="c-val">#6b6456</span>;   <span class="c-var">--soft</span>: <span class="c-val">#9a9082</span>;
+<span class="c-cm">/* accents */</span>
+<span class="c-var">--copper</span>:  <span class="c-val">#a5643a</span>;   <span class="c-var">--gold</span>:     <span class="c-val">#b89344</span>;
+<span class="c-var">--navy</span>:    <span class="c-val">#2f5367</span>;   <span class="c-var">--green</span>:    <span class="c-val">#496f61</span>;
+<span class="c-cm">/* lines */</span>
+<span class="c-var">--line</span>:    <span class="c-val">#d9cdb8</span>;   <span class="c-var">--line-soft</span>:<span class="c-val">#e7ddca</span>;
+<span class="c-cm">/* type */</span>
+<span class="c-var">--font-display</span>: <span class="c-val">"Playfair Display", serif</span>;
+<span class="c-var">--font-body</span>:    <span class="c-val">"Lora", serif</span>;
+<span class="c-cm">/* radii + shadow */</span>
+<span class="c-var">--r</span>: <span class="c-val">14px</span>;  <span class="c-var">--r-sm</span>: <span class="c-val">9px</span>;
+<span class="c-var">--sh</span>: <span class="c-val">0 14px 36px rgba(55,45,30,.10)</span>;</pre></div>
+  </section>
+
+</div>
+</body>
+</html>

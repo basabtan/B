@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style Tile — IE × Hydrogeology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold:        #b5953a;
+    --gold-2:      #c9b274;   /* lighter gold (generated) */
+    --gold-deep:   #8f7327;   /* deep gold (generated) */
+    --gold-light:  rgba(181, 149, 58, 0.11);
+    --gold-border: rgba(181, 149, 58, 0.24);
+    --ink:         #1a2530;   /* text-1 */
+    --text-2:      #4a5568;
+    --text-3:      #718096;
+    --text-4:      #9aabb8;
+    --slate:       #5d7186;   /* steel accent (generated) */
+    --card:        rgba(255, 255, 255, 0.70);
+    --card-hover:  rgba(255, 255, 255, 0.92);
+    --card-border: rgba(255, 255, 255, 0.88);
+    --bg-a:        #edf1f7;
+    --bg-b:        #e3eaf3;
+    --hairline:    rgba(0,0,0,0.08);
+    --radius:      14px;
+    --radius-sm:   8px;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    background: linear-gradient(155deg, var(--bg-a) 0%, var(--bg-b) 100%);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 64px 24px 96px;
+    line-height: 1.6;
+  }
+
+  .wrap { max-width: 1040px; margin: 0 auto; }
+
+  /* ---------- TILE HEADER ---------- */
+  .tile-head { text-align: center; margin-bottom: 12px; animation: rise .7s ease both; }
+  .eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-4); margin-bottom: 16px; }
+  .tile-head h1 { font-family: 'Cinzel', serif; font-size: 26px; font-weight: 600; letter-spacing: 0.07em; line-height: 1.4; text-transform: uppercase; margin-bottom: 16px; }
+  .gold-rule { width: 44px; height: 1px; background: var(--gold); margin: 0 auto 16px; }
+  .tile-head p { font-size: 13px; font-weight: 300; color: var(--text-3); max-width: 560px; margin: 0 auto; line-height: 1.8; }
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  .sec-rule { display: flex; align-items: center; gap: 14px; margin: 56px 0 26px; }
+  .sec-rule span { height: 1px; flex: 1; background: var(--hairline); }
+  .sec-rule h2 { font-family: 'Cinzel', serif; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; }
+  .sec-num { font-family: 'Cinzel', serif; font-size: 11px; font-weight: 700; color: var(--gold); }
+
+  .panel {
+    background: var(--card); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--card-border); border-radius: var(--radius);
+    padding: 28px; animation: rise .7s ease both;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .lbl { font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink); margin-bottom: 8px; }
+  .sub { font-size: 11px; color: var(--text-4); margin-top: 3px; }
+
+  /* ---------- MOOD / KEYWORDS ---------- */
+  .mood { display: flex; flex-wrap: wrap; gap: 9px; }
+  .kw {
+    font-family: 'Cinzel', serif; font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--ink);
+    background: rgba(255,255,255,0.6); border: 1px solid var(--card-border);
+    padding: 9px 15px; border-radius: 999px;
+  }
+  .kw.accent { background: var(--gold-light); border-color: var(--gold-border); color: var(--gold-deep); }
+
+  /* ---------- COLOR PALETTE ---------- */
+  .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .sw { border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--card-border); background: rgba(255,255,255,0.5); }
+  .sw .chip { height: 74px; }
+  .sw .meta { padding: 9px 11px 11px; }
+  .sw .nm { font-size: 10px; font-weight: 600; color: var(--ink); }
+  .sw .hex { font-size: 9.5px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; color: var(--text-3); margin-top: 2px; letter-spacing: 0.02em; }
+  .grad-strip { height: 56px; border-radius: var(--radius-sm); background: linear-gradient(155deg, var(--bg-a), var(--bg-b)); border: 1px solid var(--card-border); }
+
+  /* ---------- TYPOGRAPHY ---------- */
+  .type-row { padding: 18px 0; border-bottom: 1px solid var(--hairline); }
+  .type-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .type-row:first-child { padding-top: 0; }
+  .t-spec { font-size: 9px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-4); margin-bottom: 9px; }
+  .disp-xl { font-family: 'Cinzel', serif; font-size: 30px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; }
+  .disp-md { font-family: 'Cinzel', serif; font-size: 16px; font-weight: 600; letter-spacing: 0.05em; }
+  .body-lg { font-family: 'Inter'; font-weight: 300; font-size: 15px; color: var(--text-2); }
+  .body-sm { font-family: 'Inter'; font-weight: 400; font-size: 12.5px; color: var(--text-2); line-height: 1.7; }
+  .scale-strip { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; color: var(--text-3); font-family: 'Cinzel', serif; }
+  .scale-strip b { color: var(--ink); }
+
+  /* ---------- BUTTONS & LINKS ---------- */
+  .btn-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .btn {
+    font-family: 'Inter'; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 12px 24px; border-radius: var(--radius-sm); cursor: pointer; border: 1px solid transparent;
+    transition: all .24s ease; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary { background: var(--gold); color: #fff; box-shadow: 0 4px 14px rgba(181,149,58,0.28); }
+  .btn-primary:hover { background: var(--gold-deep); box-shadow: 0 6px 20px rgba(181,149,58,0.36); transform: translateY(-1px); }
+  .btn-ghost { background: rgba(255,255,255,0.6); color: var(--ink); border-color: var(--card-border); }
+  .btn-ghost:hover { background: var(--card-hover); box-shadow: 0 6px 18px rgba(100,120,150,0.13); }
+  .btn-outline { background: transparent; color: var(--gold-deep); border-color: var(--gold-border); }
+  .btn-outline:hover { background: var(--gold-light); }
+  .links { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
+  .lnk { font-size: 12px; font-weight: 500; color: var(--gold); text-decoration: none; }
+  .lnk:hover { text-decoration: underline; }
+  .lnk-inline { color: var(--gold-deep); border-bottom: 1px solid var(--gold-border); text-decoration: none; }
+  .lnk-source { font-size: 10.5px; font-weight: 500; color: var(--gold); text-decoration: none; }
+  .lnk-source:hover { text-decoration: underline; }
+
+  /* ---------- FORM ---------- */
+  .field { margin-bottom: 18px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label { display: block; font-size: 8.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink); margin-bottom: 7px; }
+  .field input, .field select, .field textarea {
+    width: 100%; font-family: 'Inter'; font-size: 13px; color: var(--ink);
+    background: rgba(255,255,255,0.7); border: 1px solid var(--card-border);
+    border-radius: var(--radius-sm); padding: 11px 13px; transition: border-color .2s, box-shadow .2s;
+  }
+  .field input::placeholder, .field textarea::placeholder { color: var(--text-4); }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none; border-color: var(--gold-border);
+    box-shadow: 0 0 0 3px var(--gold-light);
+  }
+  .field textarea { resize: vertical; min-height: 76px; line-height: 1.6; }
+  .check { display: flex; align-items: center; gap: 9px; font-size: 12px; color: var(--text-2); }
+  .check input { width: 15px; height: 15px; accent-color: var(--gold); }
+
+  /* ---------- CARD (collapsible — from source) ---------- */
+  .demo-card { background: var(--card); backdrop-filter: blur(16px); border: 1px solid var(--card-border); border-radius: var(--radius); overflow: hidden; transition: background .28s, box-shadow .28s; position: relative; }
+  .demo-card:hover { background: var(--card-hover); box-shadow: 0 6px 24px rgba(100,120,150,0.13); }
+  .demo-card.open { background: var(--card-hover); box-shadow: 0 10px 32px rgba(100,120,150,0.16); }
+  .dc-pin { position: absolute; left: 18px; top: 22px; width: 18px; height: 18px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; color: #fff; }
+  .dc-head { padding: 20px 22px 18px 50px; cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .dc-title { font-family: 'Cinzel', serif; font-size: 13.5px; font-weight: 600; line-height: 1.45; }
+  .chev { color: var(--text-4); font-size: 15px; transition: transform .3s, color .2s; flex-shrink: 0; }
+  .demo-card.open .chev { transform: rotate(180deg); color: var(--gold); }
+  .dc-body { max-height: 0; overflow: hidden; transition: max-height .42s cubic-bezier(.25,.8,.25,1); }
+  .dc-inner { border-top: 1px solid rgba(0,0,0,0.05); padding: 18px 22px 20px 50px; }
+  .blk { margin-bottom: 14px; } .blk:last-child { margin-bottom: 0; }
+  .bt { font-size: 12.5px; line-height: 1.68; color: var(--text-2); }
+  .chips { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .meta-chip { background: var(--gold-light); border: 1px solid var(--gold-border); border-radius: var(--radius-sm); padding: 8px 12px; }
+  .cl { font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-4); margin-bottom: 3px; }
+  .cv { font-size: 11px; font-weight: 600; color: var(--ink); }
+
+  /* ---------- SURFACES / ORNAMENTS ---------- */
+  .orn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .bridge-cell { padding: 18px 22px; border-radius: 10px; }
+  .bridge-cell.left { background: rgba(255,255,255,0.52); border: 1px solid rgba(0,0,0,0.06); }
+  .bridge-cell.right { background: var(--gold-light); border: 1px solid var(--gold-border); }
+  .b-label { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-4); margin-bottom: 5px; }
+  .b-val { font-family: 'Cinzel', serif; font-size: 12px; font-weight: 600; }
+  .b-val.l { color: var(--text-3); } .b-val.r { color: var(--ink); }
+  .pin-demo { display: flex; gap: 14px; align-items: center; }
+  .pin { width: 18px; height: 18px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; color: #fff; }
+  .dashline { flex: 1; height: 0; border-top: 1px dashed rgba(181,149,58,0.5); }
+  .glyph-row { display: flex; gap: 22px; align-items: center; font-size: 22px; color: var(--gold); }
+  .ph-demo { display: flex; align-items: center; gap: 9px; }
+  .ph-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+  .ph-title { font-family: 'Cinzel', serif; font-size: 10.5px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; }
+  .ph-line { flex: 1; height: 1px; background: rgba(0,0,0,0.09); }
+  .pillar { background: rgba(255,255,255,0.6); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 22px 18px; text-align: center; }
+  .p-from { font-size: 10.5px; color: var(--text-4); text-decoration: line-through; }
+  .p-arr { font-size: 14px; color: var(--gold); margin: 4px 0; }
+  .p-to { font-family: 'Cinzel', serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; }
+
+  /* ---------- DATA VIZ ---------- */
+  .charts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .chart-card { background: rgba(255,255,255,0.6); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 20px; }
+  .chart-card h4 { font-family: 'Cinzel', serif; font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; margin-bottom: 14px; }
+  .legend { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+  .lg-item { display: flex; align-items: center; gap: 7px; font-size: 10px; color: var(--text-2); }
+  .lg-dot { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
+
+  /* ---------- TOKENS ---------- */
+  .tokens { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 11px; }
+  .tok-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; }
+  .tok { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dashed var(--hairline); }
+  .tok .k { color: var(--text-3); } .tok .v { color: var(--ink); font-weight: 600; }
+  .tok .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; margin-right: 7px; vertical-align: -1px; border: 1px solid rgba(0,0,0,0.08); }
+
+  .footer { text-align: center; margin-top: 58px; }
+  .footer .foot-rule { width: 44px; height: 1px; background: var(--gold); opacity: .45; margin: 0 auto 14px; }
+  .footer p { font-size: 10.5px; font-weight: 300; letter-spacing: 0.05em; color: var(--text-4); }
+  .footer strong { font-family: 'Cinzel', serif; font-weight: 600; color: var(--text-3); }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 720px) {
+    .grid-2, .grid-3, .orn-grid, .charts, .tok-grid { grid-template-columns: 1fr; }
+    .swatches { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header class="tile-head">
+    <div class="eyebrow">Style Tile &nbsp;·&nbsp; Visual Language Reference</div>
+    <h1>IE &times; Hydrogeology</h1>
+    <div class="gold-rule"></div>
+    <p>A refined editorial system for academic research dossiers — Cinzel display capitals, a single gold accent, and frosted-glass surfaces resting on a cool blue-grey field.</p>
+  </header>
+
+  <!-- 01 MOOD / KEYWORDS -->
+  <div class="sec-rule"><span></span><span class="sec-num">01</span><h2>Mood &amp; Keywords</h2><span></span></div>
+  <div class="panel">
+    <div class="mood">
+      <span class="kw accent">Scholarly</span>
+      <span class="kw">Refined</span>
+      <span class="kw">Editorial</span>
+      <span class="kw accent">Prestigious</span>
+      <span class="kw">Glassmorphic</span>
+      <span class="kw">Quantitative</span>
+      <span class="kw accent">Gold-Accented</span>
+      <span class="kw">Architectural</span>
+      <span class="kw">Composed</span>
+      <span class="kw">Authoritative</span>
+    </div>
+    <p class="body-sm" style="margin-top:18px;">Feels like a museum-grade research monograph: weighty serif capitals, generous whitespace, hairline gold rules, and translucent cards that float over a soft gradient. Restraint over decoration; every accent earns its place.</p>
+  </div>
+
+  <!-- 02 COLOR PALETTE -->
+  <div class="sec-rule"><span></span><span class="sec-num">02</span><h2>Color Palette</h2><span></span></div>
+  <div class="panel">
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#b5953a"></div><div class="meta"><div class="nm">Gold</div><div class="hex">#B5953A</div></div></div>
+      <div class="sw"><div class="chip" style="background:#8f7327"></div><div class="meta"><div class="nm">Gold Deep</div><div class="hex">#8F7327</div></div></div>
+      <div class="sw"><div class="chip" style="background:#c9b274"></div><div class="meta"><div class="nm">Gold Light</div><div class="hex">#C9B274</div></div></div>
+      <div class="sw"><div class="chip" style="background:#1a2530"></div><div class="meta"><div class="nm">Ink</div><div class="hex">#1A2530</div></div></div>
+      <div class="sw"><div class="chip" style="background:#4a5568"></div><div class="meta"><div class="nm">Text 2</div><div class="hex">#4A5568</div></div></div>
+      <div class="sw"><div class="chip" style="background:#718096"></div><div class="meta"><div class="nm">Text 3</div><div class="hex">#718096</div></div></div>
+      <div class="sw"><div class="chip" style="background:#9aabb8"></div><div class="meta"><div class="nm">Text 4</div><div class="hex">#9AABB8</div></div></div>
+      <div class="sw"><div class="chip" style="background:#5d7186"></div><div class="meta"><div class="nm">Slate</div><div class="hex">#5D7186</div></div></div>
+      <div class="sw"><div class="chip" style="background:rgba(255,255,255,0.7);border-bottom:1px solid #e3eaf3"></div><div class="meta"><div class="nm">Card / Glass</div><div class="hex">#FFF · 70%</div></div></div>
+      <div class="sw"><div class="chip grad-strip" style="height:74px;border:none;border-radius:0"></div><div class="meta"><div class="nm">BG Gradient</div><div class="hex">#EDF1F7 → #E3EAF3</div></div></div>
+    </div>
+    <p class="sub" style="margin-top:16px;">Gold is the sole chromatic accent and appears at &lt;10% coverage. Ink and the text greys carry hierarchy; the cool gradient and white glass do the rest.</p>
+  </div>
+
+  <!-- 03 TYPOGRAPHY -->
+  <div class="sec-rule"><span></span><span class="sec-num">03</span><h2>Typography</h2><span></span></div>
+  <div class="panel">
+    <div class="type-row">
+      <div class="t-spec">Cinzel · 600 · Display · 0.07em · UPPERCASE</div>
+      <div class="disp-xl">Research Roadmap</div>
+    </div>
+    <div class="type-row">
+      <div class="t-spec">Cinzel · 600 · Card Title · 0.05em</div>
+      <div class="disp-md">Revealing the Statistical Depth of the Data</div>
+    </div>
+    <div class="type-row">
+      <div class="t-spec">Inter · 300 · Lead Paragraph</div>
+      <div class="body-lg">Landmark contributions establish a rich body of high-caliber datasets and analytical frameworks worth amplifying.</div>
+    </div>
+    <div class="type-row">
+      <div class="t-spec">Inter · 400 · Body Copy</div>
+      <div class="body-sm">By layering control boundaries and distance metrics, the full multivariate signal embedded in the data can be activated — revealing dynamic patterns the original framework had already captured.</div>
+    </div>
+    <div class="type-row">
+      <div class="t-spec">Type Scale (px)</div>
+      <div class="scale-strip"><span><b>26</b> H1</span><span><b>16</b> H2</span><span><b>13.5</b> Title</span><span><b>12.5</b> Body</span><span><b>10.5</b> Label</span><span><b>8.5</b> Eyebrow</span></div>
+    </div>
+  </div>
+
+  <!-- 04 BUTTONS & LINKS -->
+  <div class="sec-rule"><span></span><span class="sec-num">04</span><h2>Buttons &amp; Links</h2><span></span></div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="lbl">Buttons</div>
+      <div class="btn-row" style="margin:14px 0 18px;">
+        <a class="btn btn-primary" href="#">Explore Roadmap</a>
+        <a class="btn btn-ghost" href="#">Download Brief</a>
+        <a class="btn btn-outline" href="#">View Sources ↗</a>
+      </div>
+      <p class="sub">Primary fills with gold; ghost rests on glass; outline whispers the accent.</p>
+    </div>
+    <div class="panel">
+      <div class="lbl">Links</div>
+      <div class="links">
+        <a class="lnk" href="#">Primary navigation link</a>
+        <span class="body-sm">An <a class="lnk-inline" href="#">inline reference link</a> sits within running copy.</span>
+        <a class="lnk-source" href="#">Wadi Itwad Aquifer, Saudi Arabia (2023) ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 FORM -->
+  <div class="sec-rule"><span></span><span class="sec-num">05</span><h2>Form Elements</h2><span></span></div>
+  <div class="panel">
+    <div class="grid-2">
+      <div>
+        <div class="field"><label>Researcher Name</label><input type="text" placeholder="e.g. Dr. M. Y. A. Khan"></div>
+        <div class="field"><label>Research Phase</label>
+          <select><option>Phase I — Computational Layer</option><option>Phase II — Structural Layer</option></select>
+        </div>
+        <div class="field"><label>Notes</label><textarea placeholder="Describe the dataset or framework…"></textarea></div>
+      </div>
+      <div>
+        <div class="field"><label>Email</label><input type="email" placeholder="name@kau.edu.sa"></div>
+        <div class="field"><label>Timeline</label><input type="text" placeholder="Days to activate"></div>
+        <div class="field" style="margin-top:24px;">
+          <label class="check"><input type="checkbox" checked> Include source-paper references</label>
+        </div>
+        <div class="field"><label class="check"><input type="checkbox"> Notify on field-season updates</label></div>
+        <a class="btn btn-primary" href="#" style="margin-top:6px;">Submit Entry</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 06 CARD -->
+  <div class="sec-rule"><span></span><span class="sec-num">06</span><h2>Card — Collapsible Node</h2><span></span></div>
+  <div class="demo-card open" id="dc1">
+    <div class="dc-pin">1</div>
+    <div class="dc-head" onclick="toggle('dc1')">
+      <div class="dc-title">Revealing the Statistical Depth of the Groundwater Network Data</div>
+      <span class="chev">&#9662;</span>
+    </div>
+    <div class="dc-body">
+      <div class="dc-inner">
+        <div class="blk"><div class="lbl">Established Framework</div><div class="bt">Comprehensive geochemical characterisation of arid aquifer networks through rigorously applied PCA and HCA.</div></div>
+        <div class="blk"><div class="lbl">What the Toolkit Reveals</div><div class="bt">Layering control boundaries and distance metrics activates the full multivariate signal — surfacing anomaly patterns and network drift.</div></div>
+        <div class="chips">
+          <div class="meta-chip"><div class="cl">Approach</div><div class="cv">Purely Computational</div></div>
+          <div class="meta-chip"><div class="cl">Timeline</div><div class="cv">Days to Activate</div></div>
+          <div class="meta-chip"><div class="cl">Source</div><div class="cv">Wadi Itwad (2023)</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 07 SURFACES / ORNAMENTS -->
+  <div class="sec-rule"><span></span><span class="sec-num">07</span><h2>Surfaces &amp; Ornaments</h2><span></span></div>
+  <div class="panel">
+    <div class="orn-grid">
+      <div>
+        <div class="lbl" style="margin-bottom:12px;">Bridge Cells</div>
+        <div class="bridge-cell left" style="margin-bottom:10px;"><div class="b-label">Established Foundation</div><div class="b-val l">Frameworks &amp; Datasets</div></div>
+        <div class="bridge-cell right"><div class="b-label">Revealed Potential</div><div class="b-val r">Full Depth Activated</div></div>
+      </div>
+      <div>
+        <div class="lbl" style="margin-bottom:14px;">Phase Header + Hairline</div>
+        <div class="ph-demo" style="margin-bottom:18px;"><div class="ph-dot"></div><span class="ph-title">Phase I — Computational</span><div class="ph-line"></div></div>
+        <div class="lbl" style="margin-bottom:14px;">Numbered Pin + Dashed Connector</div>
+        <div class="pin-demo"><div class="pin">1</div><div class="dashline"></div><div class="pin">2</div></div>
+      </div>
+      <div>
+        <div class="lbl" style="margin-bottom:12px;">Glyphs &amp; Arrows</div>
+        <div class="glyph-row"><span>&#11041;</span><span>&#8595;</span><span>↗</span><span style="font-size:13px;color:var(--text-4);">━━╌╌</span></div>
+      </div>
+      <div>
+        <div class="lbl" style="margin-bottom:12px;">Transformation Pillar</div>
+        <div class="pillar"><div class="p-from">Static Snapshots</div><div class="p-arr">&#8595;</div><div class="p-to">Process-Oriented</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 08 DATA VISUALISATION -->
+  <div class="sec-rule"><span></span><span class="sec-num">08</span><h2>Data Visualisation</h2><span></span></div>
+  <div class="charts">
+
+    <!-- DONUT -->
+    <div class="chart-card">
+      <h4>Effort by Phase</h4>
+      <svg viewBox="0 0 120 120" width="100%" style="display:block;">
+        <circle cx="60" cy="60" r="44" fill="none" stroke="#eef1f6" stroke-width="16"/>
+        <!-- circumference 2πr = 276.46 -->
+        <circle cx="60" cy="60" r="44" fill="none" stroke="#b5953a" stroke-width="16" stroke-dasharray="110.6 165.9" transform="rotate(-90 60 60)"/>
+        <circle cx="60" cy="60" r="44" fill="none" stroke="#1a2530" stroke-width="16" stroke-dasharray="82.9 193.6" stroke-dashoffset="-110.6" transform="rotate(-90 60 60)"/>
+        <circle cx="60" cy="60" r="44" fill="none" stroke="#c9b274" stroke-width="16" stroke-dasharray="55.3 221.2" stroke-dashoffset="-193.5" transform="rotate(-90 60 60)"/>
+        <circle cx="60" cy="60" r="44" fill="none" stroke="#9aabb8" stroke-width="16" stroke-dasharray="27.6 248.8" stroke-dashoffset="-248.8" transform="rotate(-90 60 60)"/>
+        <text x="60" y="58" text-anchor="middle" font-family="Cinzel,serif" font-size="15" font-weight="700" fill="#1a2530">40%</text>
+        <text x="60" y="71" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.5" fill="#718096">COMPUTATION</text>
+      </svg>
+      <div class="legend">
+        <div class="lg-item"><span class="lg-dot" style="background:#b5953a"></span>Computation · 40%</div>
+        <div class="lg-item"><span class="lg-dot" style="background:#1a2530"></span>Field Work · 30%</div>
+        <div class="lg-item"><span class="lg-dot" style="background:#c9b274"></span>Structural · 20%</div>
+        <div class="lg-item"><span class="lg-dot" style="background:#9aabb8"></span>Reporting · 10%</div>
+      </div>
+    </div>
+
+    <!-- BAR -->
+    <div class="chart-card">
+      <h4>Marginal Value Gained</h4>
+      <svg viewBox="0 0 200 150" width="100%" style="display:block;">
+        <!-- gridlines -->
+        <line x1="28" y1="20" x2="190" y2="20" stroke="#e6eaf0" stroke-width="1"/>
+        <line x1="28" y1="55" x2="190" y2="55" stroke="#e6eaf0" stroke-width="1"/>
+        <line x1="28" y1="90" x2="190" y2="90" stroke="#e6eaf0" stroke-width="1"/>
+        <line x1="28" y1="125" x2="190" y2="125" stroke="#cfd6e0" stroke-width="1"/>
+        <text x="22" y="23" text-anchor="end" font-family="Inter" font-size="6" fill="#9aabb8">100</text>
+        <text x="22" y="93" text-anchor="end" font-family="Inter" font-size="6" fill="#9aabb8">40</text>
+        <text x="22" y="128" text-anchor="end" font-family="Inter" font-size="6" fill="#9aabb8">0</text>
+        <!-- bars -->
+        <rect x="40"  y="60"  width="22" height="65"  rx="2" fill="#b5953a"/>
+        <rect x="78"  y="38"  width="22" height="87"  rx="2" fill="#1a2530"/>
+        <rect x="116" y="78"  width="22" height="47"  rx="2" fill="#c9b274"/>
+        <rect x="154" y="50"  width="22" height="75"  rx="2" fill="#5d7186"/>
+        <text x="51"  y="138" text-anchor="middle" font-family="Inter" font-size="6.5" fill="#718096">P1</text>
+        <text x="89"  y="138" text-anchor="middle" font-family="Inter" font-size="6.5" fill="#718096">P2</text>
+        <text x="127" y="138" text-anchor="middle" font-family="Inter" font-size="6.5" fill="#718096">P3</text>
+        <text x="165" y="138" text-anchor="middle" font-family="Inter" font-size="6.5" fill="#718096">P4</text>
+      </svg>
+      <div class="legend"><div class="lg-item"><span class="lg-dot" style="background:#b5953a"></span>Scientific return per pathway</div></div>
+    </div>
+
+    <!-- SCATTER -->
+    <div class="chart-card">
+      <h4>Cost vs. Impact</h4>
+      <svg viewBox="0 0 200 150" width="100%" style="display:block;">
+        <line x1="28" y1="20" x2="28" y2="125" stroke="#cfd6e0" stroke-width="1"/>
+        <line x1="28" y1="125" x2="190" y2="125" stroke="#cfd6e0" stroke-width="1"/>
+        <line x1="28" y1="55" x2="190" y2="55" stroke="#eef1f6" stroke-width="1"/>
+        <line x1="28" y1="90" x2="190" y2="90" stroke="#eef1f6" stroke-width="1"/>
+        <!-- trend -->
+        <line x1="36" y1="112" x2="180" y2="34" stroke="#b5953a" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.6"/>
+        <!-- points -->
+        <circle cx="48"  cy="104" r="5" fill="#b5953a" fill-opacity="0.85"/>
+        <circle cx="70"  cy="92"  r="6" fill="#1a2530" fill-opacity="0.8"/>
+        <circle cx="96"  cy="78"  r="5" fill="#c9b274" fill-opacity="0.9"/>
+        <circle cx="118" cy="64"  r="7" fill="#5d7186" fill-opacity="0.8"/>
+        <circle cx="142" cy="50"  r="5" fill="#b5953a" fill-opacity="0.85"/>
+        <circle cx="166" cy="38"  r="6" fill="#1a2530" fill-opacity="0.8"/>
+        <text x="108" y="143" text-anchor="middle" font-family="Inter" font-size="6.5" fill="#718096">Cost →</text>
+        <text x="14" y="72" text-anchor="middle" font-family="Inter" font-size="6.5" fill="#718096" transform="rotate(-90 14 72)">Impact →</text>
+      </svg>
+      <div class="legend"><div class="lg-item"><span class="lg-dot" style="background:#b5953a"></span>Bubble = team size · trend dashed</div></div>
+    </div>
+  </div>
+
+  <!-- 09 TOKENS -->
+  <div class="sec-rule"><span></span><span class="sec-num">09</span><h2>Design Tokens</h2><span></span></div>
+  <div class="panel tokens">
+    <div class="tok-grid">
+      <div class="tok"><span class="k"><span class="dot" style="background:#b5953a"></span>--gold</span><span class="v">#b5953a</span></div>
+      <div class="tok"><span class="k"><span class="dot" style="background:#8f7327"></span>--gold-deep</span><span class="v">#8f7327</span></div>
+      <div class="tok"><span class="k"><span class="dot" style="background:#c9b274"></span>--gold-2</span><span class="v">#c9b274</span></div>
+      <div class="tok"><span class="k"><span class="dot" style="background:rgba(181,149,58,0.11)"></span>--gold-light</span><span class="v">rgba(b5953a · 0.11)</span></div>
+      <div class="tok"><span class="k"><span class="dot" style="background:#1a2530"></span>--ink (text-1)</span><span class="v">#1a2530</span></div>
+      <div class="tok"><span class="k"><span class="dot" style="background:#4a5568"></span>--text-2</span><span class="v">#4a5568</span></div>
+      <div class="tok"><span class="k"><span class="dot" style="background:#718096"></span>--text-3</span><span class="v">#718096</span></div>
+      <div class="tok"><span class="k"><span class="dot" style="background:#9aabb8"></span>--text-4</span><span class="v">#9aabb8</span></div>
+      <div class="tok"><span class="k"><span class="dot" style="background:rgba(255,255,255,0.7);border-color:#cfd6e0"></span>--card</span><span class="v">#fff · 0.70</span></div>
+      <div class="tok"><span class="k"><span class="dot" style="background:#e8edf4"></span>--bg</span><span class="v">#edf1f7 → #e3eaf3</span></div>
+      <div class="tok"><span class="k">--radius</span><span class="v">14px</span></div>
+      <div class="tok"><span class="k">--radius-sm</span><span class="v">8px</span></div>
+      <div class="tok"><span class="k">font-display</span><span class="v">Cinzel</span></div>
+      <div class="tok"><span class="k">font-body</span><span class="v">Inter</span></div>
+      <div class="tok"><span class="k">blur (glass)</span><span class="v">16px</span></div>
+      <div class="tok"><span class="k">shadow-hover</span><span class="v">0 6px 24px rgba(100,120,150,.13)</span></div>
+      <div class="tok"><span class="k">tracking-display</span><span class="v">0.07em</span></div>
+      <div class="tok"><span class="k">tracking-label</span><span class="v">0.12em</span></div>
+      <div class="tok"><span class="k">ease-card</span><span class="v">cubic-bezier(.25,.8,.25,1)</span></div>
+      <div class="tok"><span class="k">anim-rise</span><span class="v">0.7s · translateY(14px)</span></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="foot-rule"></div>
+    <p><strong>IE &times; Hydrogeology Visual System</strong> &nbsp;·&nbsp; 9 Sections &nbsp;·&nbsp; Cinzel + Inter &nbsp;·&nbsp; Gold on Glass</p>
+  </div>
+
+</div>
+
+<script>
+  function toggle(id){
+    var card=document.getElementById(id);
+    var body=card.querySelector('.dc-body');
+    var open=card.classList.toggle('open');
+    body.style.maxHeight = open ? body.scrollHeight+'px' : null;
+  }
+  // open the demo card on load
+  window.addEventListener('load',function(){
+    var b=document.querySelector('#dc1 .dc-body');
+    if(b) b.style.maxHeight=b.scrollHeight+'px';
+  });
+</script>
+</body>
+</html>

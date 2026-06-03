@@ -1,0 +1,27 @@
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">A vertical brass rail navigation with five letter-spaced links and a sliding navy active marker.</h2>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Playfair+Display:wght@600;500&display=swap');
+.bs-stage{min-height:420px;background:radial-gradient(circle at 60% 40%,#fcf9f1,#f0e8d5);border:1px solid #e3d6b8;border-radius:14px;display:flex;padding:0;overflow:hidden}
+.bs-rail{width:172px;flex:none;background:linear-gradient(100deg,#c8aa6e,#b89764 30%,#9a7d4a 70%,#b89764);box-shadow:inset -2px 0 5px rgba(80,60,25,.5),inset 2px 0 4px rgba(255,255,255,.4),3px 0 12px rgba(40,30,10,.25);border-right:1px solid #8a6a3a;display:flex;flex-direction:column;padding:22px 0;position:relative}
+.bs-brand{text-align:center;font-family:'Playfair Display',serif;font-weight:600;font-size:26px;color:#2a2412;line-height:1;padding:4px 0 6px;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.bs-brand small{display:block;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:10px;letter-spacing:4px;color:#5e4d2a;margin-top:6px}
+.bs-rule{height:1px;margin:14px 22px;background:linear-gradient(90deg,transparent,#6e5728,transparent)}
+.bs-link{display:flex;align-items:center;gap:12px;padding:13px 22px;text-decoration:none;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:#3a2f17;border-left:3px solid transparent;transition:all .2s}
+.bs-link i{font-size:18px;color:#6e5728}
+.bs-link:hover{color:#15223a;background:rgba(255,255,255,.22)}
+.bs-link.active{color:#15223a;background:linear-gradient(90deg,rgba(29,44,74,.16),transparent);border-left:3px solid #1d2c4a}
+.bs-link.active i{color:#1d2c4a}
+.bs-body{flex:1;background:radial-gradient(circle at 50% 30%,#fdfbf5,#f3ecdb);display:flex;align-items:center;justify-content:center;color:#b6a986;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;letter-spacing:1px}
+</style>
+<div class="bs-stage">
+  <nav class="bs-rail">
+    <div class="bs-brand">S<small>Vault</small></div>
+    <div class="bs-rule"></div>
+    <a class="bs-link" href="index.html"><i class="ti ti-home" aria-hidden="true"></i>Home</a>
+    <a class="bs-link" href="najd-roadmap.html"><i class="ti ti-route" aria-hidden="true"></i>Roadmap</a>
+    <a class="bs-link active" href="phase-1-papers.html"><i class="ti ti-files" aria-hidden="true"></i>Papers</a>
+    <a class="bs-link" href="research-ideas.html"><i class="ti ti-bulb" aria-hidden="true"></i>Ideas</a>
+    <a class="bs-link" href="Sabtan Knowledge Base/index.html"><i class="ti ti-books" aria-hidden="true"></i>Hub</a>
+  </nav>
+  <div class="bs-body">page content sits here</div>
+</div>

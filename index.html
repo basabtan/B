@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Vault</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,500&family=Newsreader:ital,wght@0,400;1,400&family=Cormorant+Garamond:wght@600&family=Cinzel:wght@600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#f7f5f1;--card:#fff;--ink:#1c1917;--muted:#78716c;--soft:#a8a29e;--line:#e7e2d9;--gold:#c7a76a}
+  html,body{height:100%}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+
+  header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:14px 24px;
+    background:rgba(247,245,241,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header.bare{background:transparent;border-bottom:0}
+  .logo{display:flex;align-items:center;gap:10px;cursor:pointer;flex:none}
+  .logo .d{width:26px;height:26px;border-radius:6px;background:var(--ink);display:grid;place-items:center}
+  .logo .d span{width:9px;height:9px;border:1.5px solid var(--bg);transform:rotate(45deg)}
+  .logo b{font-weight:600;letter-spacing:.14em;font-size:13px}
+  .logo.hidden{visibility:hidden}
+  .search{flex:1;max-width:440px;margin:0 auto;display:flex;align-items:center;gap:8px;background:#fff;
+    border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+  .search.hidden{visibility:hidden}
+  .search input{border:0;outline:0;width:100%;font:inherit;font-size:14px;background:transparent;color:var(--ink)}
+  .search svg{flex:none;color:var(--soft)}
+
+  main{max-width:1180px;margin:0 auto;padding:26px 24px 80px}
+  h1{font-size:25px;font-weight:600;letter-spacing:-.01em}
+  .lead{color:var(--muted);font-size:14px;margin:4px 0 18px}
+
+  /* ---------- LANDING ---------- */
+  .landing{display:none}
+  .landing.show{display:flex;align-items:center;justify-content:center;
+    min-height:calc(100vh - 56px);
+    background:
+      radial-gradient(120% 90% at 12% 0%, rgba(205,176,118,.16), transparent 46%),
+      radial-gradient(120% 90% at 100% 100%, rgba(120,113,108,.07), transparent 50%);
+    margin:-26px -24px -80px;padding:24px}
+  .splash{text-align:center;display:flex;flex-direction:column;align-items:center}
+  .enter{position:relative;width:126px;height:126px;border-radius:32px;border:0;cursor:pointer;margin:0 0 6px;overflow:hidden;
+    background:linear-gradient(150deg,#fcfbf8 0%,#f0efe9 26%,#dad8d1 60%,#e7e5df 82%,#d0cec7 100%);
+    box-shadow:0 28px 52px -18px rgba(40,34,24,.42),0 4px 12px rgba(40,34,24,.14),inset 0 1px 0 rgba(255,255,255,.95);
+    display:grid;place-items:center;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+  .enter::before{content:"";position:absolute;top:0;left:7%;right:7%;height:50%;border-radius:0 0 60% 60%;z-index:1;
+    background:radial-gradient(ellipse 100% 100% at 50% -8%,rgba(255,255,255,.95),transparent 70%)}
+  .enter::after{content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(122deg,rgba(255,255,255,.6) 0,transparent 24%,transparent 64%,rgba(255,255,255,.4) 100%)}
+  .enter:hover{transform:translateY(-4px);
+    box-shadow:0 36px 62px -18px rgba(40,34,24,.46),0 6px 14px rgba(40,34,24,.16),inset 0 1px 0 rgba(255,255,255,.95)}
+  .enter .b{position:relative;z-index:3;font-family:'Playfair Display',serif;font-weight:600;font-size:58px;color:#241a0f;line-height:1}
+
+  /* ---------- LIBRARY ---------- */
+  .home{display:none}.home.show{display:block}
+  .banner{display:flex;gap:10px;align-items:flex-start;background:#fffdf7;border:1px solid #ece3cf;border-radius:12px;
+    padding:11px 14px;font-size:12px;color:#8a7f6f;line-height:1.5;margin-bottom:22px}
+  .banner b{color:#5a4d38}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+  .chip{font-size:13px;padding:8px 16px;border-radius:999px;background:#fff;color:#57534e;border:1px solid var(--line);cursor:pointer}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .chip .n{opacity:.6;margin-left:6px;font-size:11px}
+
+  .group{margin-bottom:30px}
+  .grp-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+  .grp-head h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .grp-head .rule{flex:1;height:1px;background:var(--line)}
+
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .18s,box-shadow .18s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(60,50,30,.10)}
+  .thumb{height:178px;border-bottom:1px solid #f0ece4;background:#faf8f3;position:relative;overflow:hidden}
+  .thumb iframe{position:absolute;top:0;left:0;width:200%;height:356px;border:0;transform:scale(.5);transform-origin:top left;pointer-events:none}
+  .card .bd{padding:13px 16px}
+  .card .lab{font-size:15px;font-weight:600;line-height:1.2}
+  .card .sub{font-size:11px;color:var(--soft);margin-top:3px;letter-spacing:.02em}
+
+  /* ---------- ITEM VIEW ---------- */
+  .item{display:none}.item.show{display:block}
+  .itembar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+  .back{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);background:0;border:0;cursor:pointer}
+  .nav-arrows{display:flex;gap:8px}
+  .ititle{margin-bottom:14px}
+  .ititle .l{font-size:26px;font-weight:600;line-height:1.05}
+  .ititle .s{font-size:12px;color:var(--soft);margin-top:5px;letter-spacing:.02em}
+  .stage{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .stage-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid #f0ece4}
+  .stage-bar .fn{font-size:11px;color:var(--soft)}
+  .btn{font:inherit;font-size:12px;display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);
+    border-radius:8px;padding:7px 12px;cursor:pointer;color:#44403c;text-decoration:none}
+  .btn:hover{border-color:var(--soft)}
+  iframe.view{width:100%;border:0;display:block;background:#fff;height:680px}
+
+  @media(max-width:760px){.ititle .l{font-size:21px}iframe.view{height:500px}}
+</style>
+</head>
+<body>
+<header id="topbar" class="bare">
+  <div class="logo hidden" id="logoBtn" onclick="showLanding()"><div class="d"><span></span></div><b>DESIGN&nbsp;VAULT</b></div>
+  <div class="search hidden" id="searchBox">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <input id="q" placeholder="Search pieces…" oninput="render()">
+  </div>
+</header>
+
+<main>
+  <!-- LANDING -->
+  <section class="landing show" id="landing">
+    <div class="splash">
+      <button class="enter" onclick="enterVault()" aria-label="Enter the vault"><span class="b">B</span></button>
+    </div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section class="home" id="home">
+    <div class="banner"><span>📁</span><div>Every piece loads live from its file in this site. To add one: upload the file and append a line to the <b>FILES</b> list in this <b>index.html</b>.</div></div>
+    <h1 id="lib-title">Style Tiles</h1>
+    <p class="lead" id="lib-lead"></p>
+    <div class="chips" id="chips"></div>
+    <div id="groups"></div>
+  </section>
+
+  <!-- ITEM -->
+  <section class="item" id="item">
+    <div class="itembar">
+      <button class="back" onclick="backToLib()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+        <span id="back-label">Style Tiles</span>
+      </button>
+      <div class="nav-arrows">
+        <button class="btn" onclick="step(-1)">← Prev</button>
+        <button class="btn" onclick="step(1)">Next →</button>
+      </div>
+    </div>
+    <div class="ititle"><div class="l" id="i-label"></div><div class="s" id="i-sub"></div></div>
+    <div class="stage">
+      <div class="stage-bar"><div class="fn" id="i-file"></div><a class="btn" id="i-open" target="_blank">↗ Open full screen</a></div>
+      <iframe class="view" id="view" title="preview"></iframe>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ============================================================
+   FILES — web-safe names (see rename map). To add: append a line.
+   ============================================================ */
+const FILES = [
+  {label:"Analytica — Style Tile", design:"Analytica", kind:"Style Tile", file:"casual-style-tile.html"},
+  {label:"Editor 001 — Hub", design:"Najd Fault System", kind:"Style Tile", file:"editor-001-hub-index.html"},
+  {label:"GeoIntelligence — Style Tile", design:"GeoIntelligence", kind:"Style Tile", file:"geointelligence-style-tile.html"},
+  {label:"GeoStrength — Style Tile", design:"GeoStrength", kind:"Style Tile", file:"geostrength-style-tile.html"},
+  {label:"IE × Hydrogeology — Style Tile", design:"IE × Hydrogeology", kind:"Style Tile", file:"hydrogeology-style-tile.html"},
+  {label:"Lustre — Style Tile", design:"Lustre", kind:"Style Tile", file:"lustre-style-tile.html"},
+  {label:"Pearl Lustre — Style Tile (filled + charts)", design:"Lustre", kind:"Style Tile", file:"pearl-lustre-style-tile-filled.html"},
+  {label:"Maison Aurèle — Style Tile", design:"Maison Aurèle", kind:"Style Tile", file:"maison-aurele-style-tile.html"},
+  {label:"Najd — Style Tile", design:"Najd Fault System", kind:"Style Tile", file:"najd-style-tile.html"},
+  {label:"Sabtan — Style Tile", design:"Sabtan", kind:"Style Tile", file:"sabtan-style-tile.html"},
+  {label:"Strata — Style Tile", design:"Strata", kind:"Style Tile", file:"strata-style-tile.html"},
+  {label:"Brass Rail — full page", design:"Najd Fault System", kind:"Page", file:"najd-brass-rail.html"},
+  {label:"Vertical brass rail", design:"Najd Fault System", kind:"Navigation", file:"brass_spine_vertical_rail_nav_alone.html"},
+  {label:"Radial dial — brass", design:"Najd Fault System", kind:"Navigation", file:"radial_dial_nav_tool_alone-1.html"},
+  {label:"Radial dial — pewter", design:"Najd Fault System", kind:"Navigation", file:"radial_dial_pearlescent_pewter_theme.html"},
+  {label:"Radial — rotating bezel", design:"Najd Fault System", kind:"Navigation", file:"radial_dial_rotating_bezel_fixed_center.html"},
+  {label:"Corner quarter-fan", design:"Najd Fault System", kind:"Navigation", file:"dial_bottom_left_corner_quarter_fan.html"},
+  {label:"Edge half-fan tab", design:"Najd Fault System", kind:"Navigation", file:"dial_left_edge_half_fan_tab.html"},
+  {label:"Faceted diamond button", design:"Najd Fault System", kind:"Button", file:"center_button_faceted_diamond.html"},
+  {label:"Hexagonal seal button", design:"Najd Fault System", kind:"Button", file:"center_button_hexagonal_seal.html"},
+  {label:"Logo mixes — Set I", design:"Najd Fault System", kind:"Logo", file:"najd-logo-mixes.html"},
+  {label:"Logo mixes — Set II", design:"Najd Fault System", kind:"Logo", file:"najd-logo-mixes-2.html"},
+  {label:"Two logos · light & dark", design:"Najd Fault System", kind:"Logo", file:"najd-two-logos-light-dark.html"},
+  {label:"NJ diamonds & S marks", design:"Lustre", kind:"Logo", file:"lustre-marks-set2.html"},
+  {label:"3D button collection", design:"Lustre", kind:"Button", file:"pearl-buttons.html"},
+];
+
+const CATS = [
+  {key:"Style Tile", plural:"Style Tiles", lead:"Each provided style tile, shown exactly as built."},
+  {key:"Navigation", plural:"Navigation", lead:"Navigation tools as provided — dials, rails, fans. Click to interact."},
+  {key:"Button",     plural:"Buttons",    lead:"Button treatments and shapes, as built."},
+  {key:"Logo",       plural:"Logos",      lead:"Logo lockups, marks and seals."},
+  {key:"Page",       plural:"Pages",      lead:"Full assembled pages."},
+];
+
+let curCat="Style Tile", curList=[], curIdx=0;
+const el=id=>document.getElementById(id);
+const catOf=k=>CATS.find(c=>c.key===k);
+const count=k=>FILES.filter(f=>f.kind===k).length;
+
+function enterVault(){ openCat("Style Tile"); }
+function openCat(k){ curCat=k; render(); show("home"); }
+
+function render(){
+  const c=catOf(curCat);
+  el("lib-title").textContent=c.plural;
+  el("lib-lead").textContent=c.lead;
+  el("chips").innerHTML=CATS.filter(x=>count(x.key)).map(x=>
+    `<button class="chip ${x.key===curCat?'on':''}" onclick="openCat('${x.key}')">${x.plural}<span class="n">${count(x.key)}</span></button>`).join("");
+
+  const q=el("q").value.trim().toLowerCase();
+  const items=FILES.filter(f=>f.kind===curCat && (!q || (f.label+f.design).toLowerCase().includes(q)));
+  const byDesign={};
+  items.forEach(f=>{ (byDesign[f.design]=byDesign[f.design]||[]).push(f); });
+  let html="";
+  Object.keys(byDesign).forEach(dn=>{
+    html+=`<div class="group"><div class="grp-head"><h2>${dn}</h2><div class="rule"></div></div><div class="grid">`;
+    byDesign[dn].forEach(f=>{
+      const gi=FILES.indexOf(f);
+      html+=`<div class="card" onclick="openItem(${gi})">
+        <div class="thumb"><iframe data-src="${encodeURI(f.file)}" scrolling="no" tabindex="-1"></iframe></div>
+        <div class="bd"><div class="lab">${f.label}</div><div class="sub">${f.kind} · ${f.file}</div></div>
+      </div>`;
+    });
+    html+=`</div></div>`;
+  });
+  el("groups").innerHTML=html||`<p class="lead">Nothing here yet.</p>`;
+  el("groups").querySelectorAll("iframe[data-src]").forEach(f=>{ f.src=f.dataset.src; });
+}
+
+function openItem(globalIdx){
+  const f=FILES[globalIdx];
+  curCat=f.kind;
+  curList=FILES.filter(x=>x.kind===curCat);
+  curIdx=curList.indexOf(f);
+  paint();
+  show("item");
+}
+function paint(){
+  const f=curList[curIdx];
+  el("back-label").textContent=catOf(curCat).plural;
+  el("i-label").textContent=f.label;
+  el("i-sub").textContent=`${f.design} · ${f.kind}  ·  ${curIdx+1} of ${curList.length}`;
+  el("i-file").textContent=f.file;
+  const url=encodeURI(f.file);
+  el("view").src=url; el("i-open").href=url;
+}
+function step(d){ curIdx=(curIdx+d+curList.length)%curList.length; paint(); window.scrollTo(0,0); }
+function backToLib(){ render(); show("home"); }
+
+function show(which){
+  ["landing","home","item"].forEach(s=>el(s).classList.toggle("show",s===which));
+  const bare = which==="landing";
+  el("topbar").classList.toggle("bare", bare);
+  el("logoBtn").classList.toggle("hidden", bare);
+  el("searchBox").classList.toggle("hidden", which!=="home");
+  window.scrollTo(0,0);
+}
+function showLanding(){ show("landing"); }
+
+show("landing");
+</script>
+</body>
+</html>

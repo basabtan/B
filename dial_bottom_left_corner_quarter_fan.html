@@ -1,0 +1,42 @@
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">A corner navigation: a pearlescent quarter-disc wedge in the bottom-left that fans five discs through a 90-degree arc.</h2>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Playfair+Display:ital,wght@0,600;1,500&display=swap');
+.cn-pg{position:relative;min-height:400px;background:#faf7f0;border:1px solid #ece5d6;border-radius:18px;overflow:hidden;font-family:'Cormorant Garamond',serif}
+.cn-pg .ph{position:absolute;top:30px;right:34px;left:150px;text-align:right;color:#cdbfa6}
+.cn-pg .ph h3{font-family:'Playfair Display',serif;font-weight:600;font-size:22px;color:#d8cab0;margin:0}
+.cn-pg .ph p{font-style:italic;font-size:14px;margin:6px 0 0}
+.cn-anchor{position:absolute;bottom:22px;left:22px;width:240px;height:240px;pointer-events:none}
+.cn-core{position:absolute;bottom:0;left:0;width:88px;height:88px;border:none;background:transparent;padding:0;cursor:pointer;z-index:5;pointer-events:auto}
+.cn-shape{position:absolute;inset:0;border-radius:0 88px 0 0;background:radial-gradient(circle at 30% 70%,#fefefe,#efece6 34%,#dbd6cd 68%,#c4bfb5);box-shadow:0 8px 18px rgba(120,110,95,.3),inset 0 2px 3px rgba(255,255,255,.9),inset 0 -5px 10px rgba(150,143,130,.45),0 0 0 1px rgba(168,106,68,.4)}
+.cn-shape::after{content:"";position:absolute;inset:0;border-radius:0 88px 0 0;background:linear-gradient(45deg,rgba(255,255,255,.55),rgba(255,255,255,0) 46%);pointer-events:none}
+.cn-ico{position:absolute;left:0;bottom:0;width:54px;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#a86a44;z-index:1;transition:opacity .3s}
+.cn-ico i{font-size:19px}
+.cn-ico b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-top:1px}
+.cn-close{opacity:0}
+.cn-pg.open .cn-open{opacity:0}
+.cn-pg.open .cn-close{opacity:1}
+.cn-item{position:absolute;bottom:13px;left:13px;width:58px;height:58px;border-radius:50%;text-decoration:none;display:flex;align-items:center;justify-content:center;transform:translate(0,0) scale(.3);opacity:0;transition:transform .5s cubic-bezier(.34,1.4,.5,1),opacity .3s,color .2s;background:radial-gradient(circle at 36% 28%,#fefefe,#efece6 34%,#dad5cc 66%,#c3beb4);box-shadow:0 6px 14px rgba(120,110,95,.28),inset 0 2px 3px rgba(255,255,255,.9),inset 0 -5px 9px rgba(150,143,130,.45);color:#3a342a;font-size:21px;pointer-events:auto}
+.cn-item::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,0) 46%);pointer-events:none}
+.cn-item i{position:relative;z-index:1}
+.cn-pg.open .cn-item{opacity:1;transform:translate(var(--x),var(--y)) scale(1)}
+.cn-item:hover{color:#a86a44}
+.cn-item .lbl{position:absolute;left:66px;top:50%;transform:translateY(-50%);font-family:'Cormorant Garamond',serif;font-weight:600;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#a86a44;white-space:nowrap;z-index:1}
+</style>
+<div class="cn-pg" id="cnPg">
+  <div class="ph"><h3>Research Ideas</h3><p>candidate threads for phases II–III</p></div>
+  <div class="cn-anchor">
+    <a class="cn-item" style="--x:0px;--y:-170px" href="index.html"><i class="ti ti-home" aria-hidden="true"></i><span class="lbl">Home</span></a>
+    <a class="cn-item" style="--x:65px;--y:-157px" href="najd-roadmap.html"><i class="ti ti-route" aria-hidden="true"></i><span class="lbl">Roadmap</span></a>
+    <a class="cn-item" style="--x:120px;--y:-120px" href="phase-1-papers.html"><i class="ti ti-files" aria-hidden="true"></i><span class="lbl">Papers</span></a>
+    <a class="cn-item" style="--x:157px;--y:-65px" href="research-ideas.html"><i class="ti ti-bulb" aria-hidden="true"></i><span class="lbl">Ideas</span></a>
+    <a class="cn-item" style="--x:170px;--y:0px" href="Sabtan Knowledge Base/index.html"><i class="ti ti-books" aria-hidden="true"></i><span class="lbl">Hub</span></a>
+    <button class="cn-core" id="cnCore" aria-label="Toggle navigation">
+      <div class="cn-shape"></div>
+      <span class="cn-ico cn-open"><i class="ti ti-compass" aria-hidden="true"></i><b>Menu</b></span>
+      <span class="cn-ico cn-close"><i class="ti ti-x" aria-hidden="true"></i><b>Close</b></span>
+    </button>
+  </div>
+</div>
+<script>
+(function(){var p=document.getElementById('cnPg'),c=document.getElementById('cnCore');c.addEventListener('click',function(){p.classList.toggle('open');});})();
+</script>

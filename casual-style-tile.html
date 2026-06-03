@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Analytica — Style Tile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* ===== TOKENS — exact hexes read from the source palette ===== */
+  :root{
+    --blue:#3882F6; --green:#22C55E; --amber:#D97706; --purple:#8B5CF6;
+    --red:#EF4444; --gray:#6B7280; --light:#F7F5F2;
+    --bg:#FAFAF9; --surface:#FFFFFF;
+    --ink:#1A1A1A; --muted:#6B7280; --soft:#9CA3AF; --line:#EAEAE8;
+    --radius:12px; --radius-sm:8px;
+    --shadow:0 1px 2px rgba(0,0,0,.04), 0 1px 3px rgba(0,0,0,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+    -webkit-font-smoothing:antialiased;padding:48px 24px 80px;line-height:1.5}
+  .sheet{max-width:1060px;margin:0 auto}
+
+  .block{margin-bottom:46px}
+  .label{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--soft);margin-bottom:18px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+
+  /* header */
+  .head{margin-bottom:42px}
+  .head .project{font-size:32px;font-weight:600;letter-spacing:-0.5px}
+  .head .desc{color:var(--muted);font-size:14px;margin-top:4px}
+  .head .meta{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--soft);margin-top:14px}
+
+  /* mood */
+  .keywords{display:flex;flex-wrap:wrap;gap:8px}
+  .kw{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12px;color:var(--muted);background:var(--surface)}
+
+  /* palette */
+  .swatches{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+  .sw{border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;background:var(--surface)}
+  .sw .chip{height:56px}
+  .sw .info{padding:8px 10px}
+  .sw .role{font-size:11px;font-weight:600;color:var(--ink)}
+  .sw .hex{font-size:10px;color:var(--soft);margin-top:2px;font-variant-numeric:tabular-nums}
+
+  /* type scale */
+  .type table{width:100%;border-collapse:collapse}
+  .type td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+  .type td:last-child{text-align:right;font-size:11px;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .t-h1{font-size:32px;font-weight:600;letter-spacing:-0.5px}
+  .t-h2{font-size:20px;font-weight:600;letter-spacing:-0.3px}
+  .t-h3{font-size:16px;font-weight:600}
+  .t-bl{font-size:14px;font-weight:400}
+  .t-b{font-size:13px;font-weight:400}
+  .t-cap{font-size:11px;font-weight:400}
+  .t-capu{font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase}
+
+  /* buttons & badges */
+  .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{font-family:inherit;font-size:13px;font-weight:600;padding:10px 18px;border-radius:var(--radius-sm);cursor:pointer;border:1px solid transparent;transition:.15s}
+  .btn-primary{background:var(--blue);color:#fff}
+  .btn-primary:hover{background:#2f73e0}
+  .btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--line)}
+  .btn-secondary:hover{border-color:var(--soft)}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .badge{font-size:12px;font-weight:500;padding:4px 12px;border-radius:999px}
+  .b-neutral{background:#F3F4F6;color:#374151}
+  .b-info{background:#E8F0FE;color:#1d5fd1}
+  .b-success{background:#E7F7EC;color:#16833f}
+  .b-warning{background:#FCF1E2;color:#9a5a08}
+  .b-danger{background:#FDECEC;color:#cf3636}
+
+  /* card */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:22px 24px;max-width:340px}
+  .card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .card-top h4{font-size:16px;font-weight:600}
+  .card-top .dots{color:var(--soft);font-size:18px;line-height:1}
+  .card p{font-size:13px;color:var(--muted);line-height:1.6}
+
+  /* progress */
+  .bars{display:flex;flex-direction:column;gap:14px;max-width:520px}
+  .bar-row{display:flex;align-items:center;gap:14px}
+  .track{flex:1;height:8px;border-radius:999px;background:#EDEDEA;overflow:hidden}
+  .fill{height:100%;border-radius:999px}
+  .bar-row .pct{font-size:12px;font-weight:600;color:var(--ink);width:38px;text-align:right;font-variant-numeric:tabular-nums}
+
+  /* icons */
+  .icons{display:flex;gap:22px;align-items:center;color:var(--ink)}
+  .icons svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  /* metric pattern */
+  .metric{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;max-width:320px}
+  .metric .mi{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    background:#E8F0FE;color:var(--blue);font-weight:700;font-size:14px}
+  .metric .ml{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+  .metric .mv{font-size:22px;font-weight:700;letter-spacing:-0.3px}
+  .metric .delta{font-size:12px;font-weight:600;color:var(--green);margin-left:auto}
+
+  /* tokens */
+  .tokens{width:100%;border-collapse:collapse;font-size:14px}
+  .tokens td{padding:11px 12px;border-bottom:1px solid var(--line)}
+  .tokens td:first-child{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);width:30%}
+  .tokens code{font-size:13px;color:var(--ink);font-family:ui-monospace,monospace}
+
+  @media(max-width:820px){.swatches{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="head">
+    <div class="project">Analytica</div>
+    <div class="desc">Editorial Analytical Dashboard — Design System</div>
+    <div class="meta">Style Tile · v1.0 · 2026</div>
+  </header>
+
+  <section class="block">
+    <div class="label">Mood &amp; Keywords</div>
+    <div class="keywords">
+      <span class="kw">Clean &amp; analytical</span>
+      <span class="kw">Editorial</span>
+      <span class="kw">Data-dense</span>
+      <span class="kw">Neutral + categorical accents</span>
+      <span class="kw">Airy / light</span>
+      <span class="kw">Precise</span>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="label">Color Palette</div>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:var(--blue)"></div><div class="info"><div class="role">Blue</div><div class="hex">#3882F6</div></div></div>
+      <div class="sw"><div class="chip" style="background:var(--green)"></div><div class="info"><div class="role">Green</div><div class="hex">#22C55E</div></div></div>
+      <div class="sw"><div class="chip" style="background:var(--amber)"></div><div class="info"><div class="role">Amber</div><div class="hex">#D97706</div></div></div>
+      <div class="sw"><div class="chip" style="background:var(--purple)"></div><div class="info"><div class="role">Purple</div><div class="hex">#8B5CF6</div></div></div>
+      <div class="sw"><div class="chip" style="background:var(--red)"></div><div class="info"><div class="role">Red</div><div class="hex">#EF4444</div></div></div>
+      <div class="sw"><div class="chip" style="background:var(--gray)"></div><div class="info"><div class="role">Gray</div><div class="hex">#6B7280</div></div></div>
+      <div class="sw"><div class="chip" style="background:var(--light);border-bottom:1px solid var(--line)"></div><div class="info"><div class="role">Light</div><div class="hex">#F7F5F2</div></div></div>
+    </div>
+  </section>
+
+  <section class="block type">
+    <div class="label">Typography — Inter</div>
+    <table>
+      <tr><td class="t-h1">Heading 1</td><td>32px · 600 · -0.5px</td></tr>
+      <tr><td class="t-h2">Heading 2</td><td>20px · 600 · -0.3px</td></tr>
+      <tr><td class="t-h3">Heading 3</td><td>16px · 600 · 0px</td></tr>
+      <tr><td class="t-bl">Body Large — the quick brown fox</td><td>14px · 400 · 0px</td></tr>
+      <tr><td class="t-b">Body — the quick brown fox jumps over the lazy dog</td><td>13px · 400 · 0px</td></tr>
+      <tr><td class="t-cap">Small / Caption</td><td>11px · 400 · 0px</td></tr>
+      <tr><td class="t-capu">Caption Uppercase</td><td>11px · 600 · 1.2px</td></tr>
+    </table>
+  </section>
+
+  <section class="block">
+    <div class="label">Buttons &amp; Badges</div>
+    <div class="controls">
+      <button class="btn btn-primary">Primary Button</button>
+      <button class="btn btn-secondary">Secondary Button</button>
+    </div>
+    <div class="badges">
+      <span class="badge b-neutral">Neutral</span>
+      <span class="badge b-info">Info</span>
+      <span class="badge b-success">Success</span>
+      <span class="badge b-warning">Warning</span>
+      <span class="badge b-danger">Danger</span>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="label">Card &amp; Metric</div>
+    <div style="display:flex;gap:18px;flex-wrap:wrap">
+      <div class="card">
+        <div class="card-top"><h4>Card Title</h4><span class="dots">···</span></div>
+        <p>This is an example of a card container. Cards have rounded corners, subtle borders, and generous padding.</p>
+      </div>
+      <div class="metric">
+        <div class="mi">Aa</div>
+        <div><div class="ml">Total Posts</div><div class="mv">24,842</div></div>
+        <div class="delta">+12.4%</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="label">Progress Bars</div>
+    <div class="bars">
+      <div class="bar-row"><div class="track"><div class="fill" style="width:72%;background:var(--blue)"></div></div><span class="pct">72%</span></div>
+      <div class="bar-row"><div class="track"><div class="fill" style="width:58%;background:var(--green)"></div></div><span class="pct">58%</span></div>
+      <div class="bar-row"><div class="track"><div class="fill" style="width:41%;background:var(--amber)"></div></div><span class="pct">41%</span></div>
+      <div class="bar-row"><div class="track"><div class="fill" style="width:67%;background:var(--purple)"></div></div><span class="pct">67%</span></div>
+      <div class="bar-row"><div class="track"><div class="fill" style="width:23%;background:var(--red)"></div></div><span class="pct">23%</span></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="label">Icon Style — Outline</div>
+    <div class="icons">
+      <svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 6-7"/><path d="M3 21h18"/></svg>
+      <svg viewBox="0 0 24 24"><rect x="4" y="10" width="3" height="9"/><rect x="10" y="5" width="3" height="14"/><rect x="16" y="13" width="3" height="6"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M12 3v9"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1L16.5 3h-4l-.3 2.4a7 7 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.3 2.4h4l.3-2.4a7 7 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6c.07-.33.1-.66.1-1z"/></svg>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="label">Tokens</div>
+    <table class="tokens">
+      <tr><td>Corner radius</td><td><code>12px</code> cards · <code>8px</code> buttons · <code>999px</code> pills</td></tr>
+      <tr><td>Shadow</td><td><code>0 1px 3px rgba(0,0,0,.06)</code> — subtle</td></tr>
+      <tr><td>Body size / line-height</td><td><code>13px / 1.5</code></td></tr>
+      <tr><td>Surface / background</td><td><code>#FFFFFF</code> cards on <code>#FAFAF9</code></td></tr>
+      <tr><td>Accent usage</td><td>categorical only — one hue per data series</td></tr>
+    </table>
+  </section>
+
+  <section class="block">
+    <div class="label">What Should Stay Consistent</div>
+    <div class="card" style="max-width:760px;background:#FBFBFA">
+      <p style="color:var(--ink)"><strong>House rules.</strong> Inter throughout at the fixed scale above; tight negative tracking on H1/H2. Neutral surfaces (white on off-white) carry the layout — color is reserved for <strong>data and status only</strong>, never decoration. The seven-hue palette maps one-to-one to data series; badges use soft tinted fills (not solid) with their hue's dark text. Everything is a 12px card with the single subtle shadow; icons stay outline/1.8px stroke. Keep it airy — generous padding, lots of whitespace.</p>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

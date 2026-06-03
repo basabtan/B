@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Najd Fault System — Style Tile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+<style>
+  /* ===== TOKENS LIFTED FROM complete-index.html ===== */
+  :root{
+    --ivory:#fbf7ef; --paper:#fffdf8; --paper2:#f5efe3;
+    --graphite:#232421; --muted:#4a453c; --soft:#bdb3a0; --line:#ded4c1;
+    --blue:#2f5367; --blue-dk:#1e3a4a;
+    --copper:#a5643a; --copper-dk:#7d4a28;
+    --gold:#b89344; --green:#496f61;
+    /* author identity */
+    --teal-bg:#E1F5EE; --teal-ink:#085041; --teal-line:#0F6E56;
+    --amber-bg:#FAEEDA; --amber-ink:#633806; --amber-line:#854F0B;
+    --shadow:0 18px 45px rgba(55,45,30,0.11);
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    color:var(--graphite);font-family:'Lora',serif;min-height:100vh;
+    background:
+      radial-gradient(circle at top left, rgba(199,167,106,0.22), transparent 32%),
+      linear-gradient(135deg, #fffaf0 0%, var(--ivory) 46%, #f1eadb 100%);
+    padding:56px 24px 96px;
+  }
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.13;
+    mix-blend-mode:multiply;
+    background-image:
+      repeating-linear-gradient(145deg, transparent 0 18px, rgba(47,83,103,0.10) 19px, transparent 20px),
+      radial-gradient(circle at 78% 12%, rgba(165,100,58,0.18), transparent 24%);}
+
+  .sheet{max-width:1060px;margin:0 auto;position:relative;z-index:1}
+
+  .block{margin-bottom:52px}
+  .label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--copper);
+    font-weight:600;margin-bottom:20px;display:flex;align-items:center;gap:14px}
+  .label::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  /* header */
+  .head{margin-bottom:48px}
+  .head .kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--copper);
+    font-weight:600;margin-bottom:14px}
+  .head .project{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(34px,5vw,56px);
+    line-height:1.04;color:#1a1c19}
+  .head .sub{font-family:'Playfair Display',serif;font-style:italic;font-size:21px;color:var(--muted);
+    margin-top:6px}
+  .head .divider{width:64px;height:2px;border-radius:2px;margin-top:22px;
+    background:linear-gradient(90deg,var(--copper),var(--gold))}
+  .head .meta{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);
+    font-style:italic;margin-top:16px}
+
+  /* mood */
+  .keywords{display:flex;flex-wrap:wrap;gap:10px}
+  .kw{border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:12px;
+    font-style:italic;color:var(--muted);background:rgba(255,253,248,0.7)}
+
+  /* palette */
+  .pal-group{margin-bottom:16px}
+  .pal-group .gname{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);
+    margin-bottom:10px;font-weight:600}
+  .swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .sw{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(255,253,248,0.7);
+    box-shadow:0 4px 14px rgba(55,45,30,0.06)}
+  .sw .chip{height:62px;border-bottom:1px solid var(--line)}
+  .sw .info{padding:9px 12px}
+  .sw .role{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+  .sw .hex{font-size:12px;color:var(--graphite);margin-top:3px}
+
+  /* type */
+  .type-row{padding:20px 0;border-bottom:1px solid var(--line)}
+  .type-row:last-child{border-bottom:0}
+  .type-row .name{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);
+    margin-bottom:10px;font-weight:600}
+  .disp{font-family:'Playfair Display',serif;font-weight:700;font-size:44px;line-height:1.05;color:#1a1c19}
+  .disp em{font-style:italic;font-weight:400;color:var(--muted)}
+  .bodytext{font-size:16px;line-height:1.85;color:var(--muted);max-width:62ch}
+  .bodytext strong{color:var(--graphite);font-weight:600}
+  .ui-italic{font-family:'Lora',serif;font-style:italic;font-size:15px;color:var(--muted)}
+
+  /* controls */
+  .controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .nav-btn{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-style:italic;
+    font-family:'Lora',serif;padding:8px 20px;border-radius:999px;cursor:pointer;border:none;transition:all .2s}
+  .nav-btn.back{background:var(--blue);color:#fffaf0}
+  .nav-btn.back:hover{background:var(--blue-dk)}
+  .nav-btn.forward{background:var(--copper);color:#fffaf0}
+  .nav-btn.forward:hover{background:var(--copper-dk)}
+  .nav-btn.ghost{background:transparent;color:var(--muted);border:1.5px solid var(--line)}
+  .nav-btn.ghost:hover{border-color:var(--muted);color:var(--graphite)}
+  .cta{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-style:italic;
+    font-family:'Lora',serif;padding:14px 32px;border-radius:999px;cursor:pointer;border:none;
+    background:var(--blue);color:#fffaf0;box-shadow:0 6px 24px rgba(47,83,103,0.28);transition:all .25s}
+  .cta:hover{background:var(--blue-dk);transform:translateY(-1px);box-shadow:0 10px 32px rgba(47,83,103,0.32)}
+  .cta .arrow{font-style:normal;transition:transform .2s}
+  .cta:hover .arrow{transform:translateX(4px)}
+
+  /* tags & badges */
+  .pill-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .tag{font-size:11px;padding:3px 11px;border-radius:999px;font-style:italic;color:var(--muted);
+    background:rgba(255,255,255,0.55);border:1px solid var(--line)}
+  .time-badge{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:rgba(255,255,255,0.5)}
+  .dtag{font-size:11px;padding:3px 11px;border-radius:999px;font-style:italic;display:inline-flex;
+    align-items:center;gap:6px}
+  .dtag-teal{background:var(--teal-bg);color:var(--teal-ink);border:1px solid var(--teal-line)}
+  .dtag-amber{background:var(--amber-bg);color:var(--amber-ink);border:1px solid var(--amber-line)}
+  .dtag-ini{width:15px;height:15px;border-radius:50%;display:inline-flex;align-items:center;
+    justify-content:center;font-size:7px;font-weight:700}
+  .ini-t{background:var(--teal-line);color:#fff}
+  .ini-a{background:var(--amber-line);color:#fff}
+
+  /* author identity chips */
+  .team{display:flex;gap:26px;flex-wrap:wrap}
+  .person{display:flex;align-items:center;gap:12px}
+  .avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:12px;font-weight:700}
+  .av-teal{background:var(--teal-bg);color:var(--teal-ink);border:2px solid var(--teal-line)}
+  .av-amber{background:var(--amber-bg);color:var(--amber-ink);border:2px solid var(--amber-line)}
+  .p-name{font-size:14px;font-weight:600;color:var(--graphite)}
+  .p-role{font-size:11px;color:var(--muted);font-style:italic;margin-top:1px}
+
+  /* surfaces */
+  .surf-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .phase-mini{position:relative;border-radius:var(--radius);overflow:hidden;
+    background:rgba(255,253,248,0.84);border:1px solid var(--line);box-shadow:var(--shadow);
+    padding:22px 26px;color:var(--blue)}
+  .phase-mini::before{content:"";position:absolute;inset:0;opacity:.09;pointer-events:none;
+    background:
+      linear-gradient(115deg, transparent 0 50%, currentColor 50.3% 51%, transparent 51.3%),
+      repeating-linear-gradient(8deg, transparent 0 30px, currentColor 31px, transparent 32px)}
+  .phase-mini.copper{color:var(--copper)}
+  .phase-mini .pno{font-family:'Playfair Display',serif;font-size:40px;line-height:1;opacity:.9;position:relative}
+  .phase-mini .pt{font-family:'Playfair Display',serif;font-size:19px;color:var(--graphite);
+    margin:4px 0 6px;position:relative}
+  .phase-mini .pd{font-size:12px;font-style:italic;color:var(--muted);position:relative;line-height:1.6}
+  .paper-card{background:rgba(255,253,248,0.80);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);border-left:5px solid var(--blue);padding:20px 24px}
+  .paper-card .num{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--blue)}
+  .paper-card h4{font-family:'Playfair Display',serif;font-size:17px;color:var(--graphite);margin:6px 0 10px;line-height:1.35}
+  .stat-box{background:rgba(255,253,248,0.7);border:1px solid var(--line);border-radius:14px;
+    padding:16px 14px;text-align:center;box-shadow:0 4px 14px rgba(55,45,30,0.06)}
+  .stat-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--blue);line-height:1}
+  .stat-lbl{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--soft);margin-top:5px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px;max-width:560px}
+
+  /* special blocks */
+  .outcome{padding:24px 28px;border-radius:var(--radius);color:#fffaf0;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#2f5367,#283a43);box-shadow:var(--shadow)}
+  .outcome::after{content:"";position:absolute;right:-60px;top:-70px;width:210px;height:210px;
+    border:1px solid rgba(255,255,255,0.18);border-radius:50%;
+    box-shadow:0 0 0 18px rgba(255,255,255,0.03),0 0 0 42px rgba(255,255,255,0.02)}
+  .outcome .ol{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#d9c490;margin-bottom:10px}
+  .outcome .ot{font-family:'Playfair Display',serif;font-size:20px;line-height:1.4;max-width:680px}
+  .note{background:rgba(255,253,248,0.7);border:1px solid var(--line);border-left:4px solid var(--copper);
+    border-radius:0 14px 14px 0;padding:18px 22px;margin-top:18px;max-width:680px;
+    box-shadow:0 4px 14px rgba(55,45,30,0.06)}
+  .note .nl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--copper);
+    margin-bottom:8px;font-weight:600}
+  .note .nt{font-size:14px;line-height:1.75;color:var(--muted);font-style:italic}
+
+  /* ornaments */
+  .orn-row{display:flex;flex-wrap:wrap;gap:34px;align-items:center}
+  .orn{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+  .orn .cap{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+  .grad-div{width:120px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--copper),var(--gold))}
+  .flow{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;background:rgba(255,253,248,0.55);
+    border:1px solid var(--line);border-radius:999px;padding:7px;box-shadow:var(--shadow);min-width:560px}
+  .flow span{text-align:center;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
+    border-radius:999px;padding:8px 4px;background:rgba(255,255,255,0.5);border:1px solid rgba(222,212,193,0.6)}
+
+  /* tokens */
+  .tokens{width:100%;border-collapse:collapse;font-size:15px}
+  .tokens td{padding:12px 14px;border-bottom:1px solid var(--line)}
+  .tokens td:first-child{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);
+    width:30%;font-weight:600}
+  .tokens code{font-size:13px;color:var(--graphite)}
+
+  @media(max-width:760px){
+    .swatches{grid-template-columns:repeat(2,1fr)}
+    .surf-row{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .flow{min-width:0;grid-template-columns:repeat(3,1fr)}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- ============ HEADER ============ -->
+  <header class="head">
+    <div class="kicker">Sabtan Research Programme · Engineering Geology</div>
+    <div class="project">Najd Fault System</div>
+    <div class="sub">Research Programme — Style Tile</div>
+    <div class="divider"></div>
+    <div class="meta">Design signature sheet · v1.0 · 2026</div>
+  </header>
+
+  <!-- ============ MOOD ============ -->
+  <section class="block">
+    <div class="label">Mood &amp; Keywords</div>
+    <div class="keywords">
+      <span class="kw">Editorial / journal</span>
+      <span class="kw">Warm &amp; scholarly</span>
+      <span class="kw">Quietly elegant</span>
+      <span class="kw">Italic-led</span>
+      <span class="kw">Soft-paper</span>
+      <span class="kw">Color-coded</span>
+    </div>
+  </section>
+
+  <!-- ============ PALETTE ============ -->
+  <section class="block">
+    <div class="label">Color Palette</div>
+
+    <div class="pal-group">
+      <div class="gname">Neutrals — paper &amp; ink</div>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:var(--ivory)"></div><div class="info"><div class="role">Ivory / BG</div><div class="hex">#FBF7EF</div></div></div>
+        <div class="sw"><div class="chip" style="background:var(--paper)"></div><div class="info"><div class="role">Paper</div><div class="hex">#FFFDF8</div></div></div>
+        <div class="sw"><div class="chip" style="background:var(--graphite)"></div><div class="info"><div class="role">Graphite / Text</div><div class="hex">#232421</div></div></div>
+        <div class="sw"><div class="chip" style="background:var(--muted)"></div><div class="info"><div class="role">Muted</div><div class="hex">#4A453C</div></div></div>
+        <div class="sw"><div class="chip" style="background:var(--line)"></div><div class="info"><div class="role">Line / Border</div><div class="hex">#DED4C1</div></div></div>
+      </div>
+    </div>
+
+    <div class="pal-group">
+      <div class="gname">Phase identity — the three-color spine</div>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:var(--blue)"></div><div class="info"><div class="role">Blue · Phase I / Primary</div><div class="hex">#2F5367</div></div></div>
+        <div class="sw"><div class="chip" style="background:var(--copper)"></div><div class="info"><div class="role">Copper · Phase II / Accent</div><div class="hex">#A5643A</div></div></div>
+        <div class="sw"><div class="chip" style="background:var(--gold)"></div><div class="info"><div class="role">Gold · Phase III</div><div class="hex">#B89344</div></div></div>
+        <div class="sw"><div class="chip" style="background:var(--green)"></div><div class="info"><div class="role">Green · support</div><div class="hex">#496F61</div></div></div>
+        <div class="sw"><div class="chip" style="background:var(--blue-dk)"></div><div class="info"><div class="role">Blue Deep · hover</div><div class="hex">#1E3A4A</div></div></div>
+      </div>
+    </div>
+
+    <div class="pal-group">
+      <div class="gname">Author coding — fixed per person</div>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:var(--teal-bg)"></div><div class="info"><div class="role">Teal fill · AS</div><div class="hex">#E1F5EE</div></div></div>
+        <div class="sw"><div class="chip" style="background:var(--teal-line)"></div><div class="info"><div class="role">Teal line · AS</div><div class="hex">#0F6E56</div></div></div>
+        <div class="sw"><div class="chip" style="background:var(--amber-bg)"></div><div class="info"><div class="role">Amber fill · BS</div><div class="hex">#FAEEDA</div></div></div>
+        <div class="sw"><div class="chip" style="background:var(--amber-line)"></div><div class="info"><div class="role">Amber line · BS</div><div class="hex">#854F0B</div></div></div>
+        <div class="sw"><div class="chip" style="background:var(--soft)"></div><div class="info"><div class="role">Soft · disabled</div><div class="hex">#BDB3A0</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TYPOGRAPHY ============ -->
+  <section class="block">
+    <div class="label">Typography</div>
+    <div class="type-row">
+      <div class="name">Display — Playfair Display (700 / italic 400)</div>
+      <div class="disp">Bimodal joint <em>characterisation</em></div>
+    </div>
+    <div class="type-row">
+      <div class="name">Body — Lora (400 / 600)</div>
+      <div class="bodytext">A multi-phase research programme to build a unified framework for
+        characterising, zonating, and mitigating the effects of the <strong>Najd Fault System</strong>
+        on infrastructure across western Saudi Arabia.</div>
+    </div>
+    <div class="type-row">
+      <div class="name">UI voice — Lora italic (buttons, captions, hints)</div>
+      <div class="ui-italic">Explore Phase I → &nbsp;·&nbsp; ~12–18 months &nbsp;·&nbsp; Field + Lab focus</div>
+    </div>
+  </section>
+
+  <!-- ============ BUTTONS ============ -->
+  <section class="block">
+    <div class="label">Buttons</div>
+    <div class="controls">
+      <button class="cta">Enter the Programme <span class="arrow">→</span></button>
+      <button class="nav-btn back">← Back</button>
+      <button class="nav-btn forward">Forward →</button>
+      <button class="nav-btn ghost">Checklist</button>
+    </div>
+  </section>
+
+  <!-- ============ TAGS & BADGES ============ -->
+  <section class="block">
+    <div class="label">Tags &amp; Badges</div>
+    <div class="pill-row">
+      <span class="tag">Circular statistics</span>
+      <span class="tag">Rayleigh test</span>
+      <span class="time-badge">~12–18 months</span>
+      <span class="dtag dtag-teal"><span class="dtag-ini ini-t">AS</span> Lead</span>
+      <span class="dtag dtag-amber"><span class="dtag-ini ini-a">BS</span> Co-author</span>
+    </div>
+  </section>
+
+  <!-- ============ AUTHOR IDENTITY ============ -->
+  <section class="block">
+    <div class="label">Author Identity</div>
+    <div class="team">
+      <div class="person"><div class="avatar av-teal">AS</div>
+        <div><div class="p-name">Dr. Ahmad Sabtan</div><div class="p-role">Lead Author · teal</div></div></div>
+      <div class="person"><div class="avatar av-amber">BS</div>
+        <div><div class="p-name">Dr. Bilal Sabtan</div><div class="p-role">Co-Author · amber</div></div></div>
+    </div>
+  </section>
+
+  <!-- ============ SURFACES ============ -->
+  <section class="block">
+    <div class="label">Cards &amp; Surfaces</div>
+    <div class="surf-row">
+      <div class="phase-mini">
+        <div class="pno">I</div>
+        <div class="pt">Foundational Studies</div>
+        <div class="pd">Field characterisation, mapping, and laboratory studies. Color-coded by phase via <code>currentColor</code>.</div>
+      </div>
+      <div class="paper-card">
+        <div class="num">Phase I · Paper 1</div>
+        <h4>Bimodal Joint Population Characterisation at Najd-affected Road Cuts</h4>
+        <div class="pill-row">
+          <span class="tag">Stereonets</span><span class="tag">von Mises</span><span class="tag">5 sites</span>
+        </div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat-box"><div class="stat-num">5</div><div class="stat-lbl">Phases</div></div>
+      <div class="stat-box"><div class="stat-num">10</div><div class="stat-lbl">Papers</div></div>
+      <div class="stat-box"><div class="stat-num">5+</div><div class="stat-lbl">Years</div></div>
+      <div class="stat-box"><div class="stat-num">330</div><div class="stat-lbl">Joints</div></div>
+    </div>
+  </section>
+
+  <!-- ============ SPECIAL BLOCKS ============ -->
+  <section class="block">
+    <div class="label">Feature Blocks</div>
+    <div class="outcome">
+      <div class="ol">Programme Outcome</div>
+      <div class="ot">A unified framework linking fault architecture to rock-mass quality, slope
+        stability, and resilient road design in Najd-affected terrain.</div>
+    </div>
+    <div class="note">
+      <div class="nl">Vision Note</div>
+      <div class="nt">Building the scientific and technical foundations to support safer, smarter,
+        and more resilient infrastructure in Najd-affected regions.</div>
+    </div>
+  </section>
+
+  <!-- ============ ORNAMENTS ============ -->
+  <section class="block">
+    <div class="label">Dividers &amp; Ornaments</div>
+    <div class="orn-row">
+      <div class="orn"><div class="grad-div"></div><span class="cap">Copper→Gold rule</span></div>
+      <div class="orn">
+        <div class="flow"><span>Landing</span><span>Overview</span><span>Phase I</span><span>Paper</span><span>Guide</span><span>Checklist</span></div>
+        <span class="cap">Flow strip (pill nav)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TOKENS ============ -->
+  <section class="block">
+    <div class="label">Tokens</div>
+    <table class="tokens">
+      <tr><td>Radius — large</td><td><code>22px</code> cards · <code>14px</code> small · <code>999px</code> pills</td></tr>
+      <tr><td>Shadow</td><td><code>0 18px 45px rgba(55,45,30,.11)</code></td></tr>
+      <tr><td>Body size / line-height</td><td><code>16px / 1.85</code></td></tr>
+      <tr><td>Surface fill</td><td><code>rgba(255,253,248,0.7–0.84)</code> on warm gradient</td></tr>
+      <tr><td>Texture</td><td><code>diagonal hatch + radial copper bloom, opacity .13, multiply</code></td></tr>
+    </table>
+  </section>
+
+  <!-- ============ CONSISTENCY RULES (my editorial call) ============ -->
+  <section class="block">
+    <div class="label">What Should Stay Consistent</div>
+    <div class="note" style="border-left-color:var(--blue);max-width:760px">
+      <div class="nl" style="color:var(--blue)">House Rules</div>
+      <div class="nt" style="font-style:normal">
+        These are the pieces worth locking down across every page (the rest can flex):<br><br>
+        <strong>1. Type roles.</strong> Playfair Display for all titles/numerals; Lora for body; Lora <em>italic</em> for every interactive label, caption, and hint. The italic UI voice is the signature — keep it everywhere.<br>
+        <strong>2. The three-color spine.</strong> Blue = Phase I &amp; primary actions, Copper = Phase II &amp; accents/kickers, Gold = Phase III. Don't reassign these.<br>
+        <strong>3. Author coding is fixed.</strong> AS is always teal, BS always amber — same fill/ink/border triplet wherever a person appears.<br>
+        <strong>4. Everything interactive is a pill</strong> (<code>border-radius:999px</code>); every container is a soft <code>22px</code> card on translucent paper with the one shared shadow.<br>
+        <strong>5. Kickers</strong> are 10–11px, copper, uppercase, <code>.12–.2em</code> tracking — the standard section opener.<br><br>
+        <span style="color:var(--soft);font-style:italic">Note: the live page varies card padding, font sizes, and tag styles between layers. I normalised those here — treat this tile as the target, not a transcript.</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

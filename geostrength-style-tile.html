@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Style Tile — GeoStrength</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* =========================================================================
+     STYLE TILE  ·  GeoStrength — "Najd × Lustre"
+     Tokens extracted verbatim from geostrength.html (scholar theme).
+     ========================================================================= */
+  :root{
+    /* paper & ink */
+    --bg:        #FBFAF5;   /* vellum — page base        */
+    --surface:   #FCFBF7;   /* paper — card / panel       */
+    --ink:       #23211b;   /* primary text               */
+    --ink-soft:  #5a4c3b;   /* secondary text             */
+    --ink-faint: #8a7d6c;   /* muted text                 */
+    --line:      rgba(34,22,8,.13);   /* borders / dividers */
+    --line-soft: rgba(34,22,8,.07);
+
+    /* spine / accents */
+    --slate:   #2f5367;  --slate-dk:#1e3a4a;   /* structural blue */
+    --clay:    #a5643a;  --clay-dk: #7d4a28;   /* primary accent  */
+    --gold:    #b89344;                         /* gilt accent     */
+    --green:   #4f7163;  --green-dk:#3a584c;    /* good / safe     */
+    --red:     #b5544a;                         /* poor / unsafe   */
+    --amber:   #b07d2e;                         /* fair / marginal */
+
+    /* the two semantic aliases the template expects */
+    --primary: var(--clay);
+    --accent:  var(--gold);
+
+    /* surfaces */
+    --pearl: linear-gradient(145deg,#fbfaf6 0%,#f2f0e9 44%,#e8e5dc 100%);
+    --pearl-radial: radial-gradient(circle at 37% 30%,#fdfcf9 0%,#f1efe8 46%,#e4e0d6 100%);
+    --shadow-lift: 0 22px 48px -18px rgba(40,28,12,.22), 0 4px 12px -4px rgba(40,28,12,.10), inset 0 1px 0 rgba(255,255,255,.92);
+    --shadow-soft: 0 16px 36px -18px rgba(40,28,12,.18), 0 2px 6px rgba(40,28,12,.05);
+
+    /* type */
+    --font-display: 'Newsreader', Georgia, serif;
+    --font-body:    'Hanken Grotesk', system-ui, sans-serif;
+    --font-accent:  'Hanken Grotesk', system-ui, sans-serif;
+
+    --radius: 22px;
+    --shadow: var(--shadow-soft);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:var(--font-body);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    padding:48px 24px 80px;
+    position:relative;
+    overflow-x:hidden;
+    background:
+      radial-gradient(circle at 82% 4%, rgba(165,100,58,.13), transparent 30%),
+      radial-gradient(ellipse 80% 44% at 50% -6%, rgba(205,162,120,.12), transparent 70%),
+      linear-gradient(140deg,#fffaf0 0%, var(--bg) 48%, #efe9dc 100%);
+  }
+  /* grain overlay (from source) */
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.045;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+  /* diagonal hatch (from source) */
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;mix-blend-mode:multiply;
+    background-image:repeating-linear-gradient(146deg, transparent 0 22px, rgba(47,83,103,.10) 23px, transparent 24px);}
+  ::selection{background:rgba(165,100,58,.22)}
+
+  .sheet{max-width:1080px;margin:0 auto;position:relative;z-index:1}
+
+  /* section scaffolding */
+  .block{margin-bottom:46px}
+  .label{
+    font-family:var(--font-accent);font-size:11px;font-weight:600;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--clay);margin-bottom:18px;
+    padding-bottom:9px;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:11px;
+  }
+  .label .mk{font-family:var(--font-display);font-style:italic;font-size:22px;color:var(--gold);
+    text-transform:none;letter-spacing:0;line-height:1}
+  .hint{font-family:var(--font-display);font-style:italic;font-size:13px;color:var(--ink-faint);margin-top:10px}
+
+  /* ---------------- header ---------------- */
+  .head{margin-bottom:44px;display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:18px}
+  .brand-emblem{width:58px;height:58px;border-radius:16px;background:var(--pearl);
+    box-shadow:var(--shadow-lift);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .brand-emblem svg{width:36px;height:36px}
+  .emblem-ring{stroke:var(--clay);opacity:.5;fill:none}
+  .emblem-line{stroke:var(--slate);fill:none}
+  .emblem-line-faint{stroke:var(--ink-faint);opacity:.4}
+  .brand-overline{font-family:var(--font-accent);font-size:11px;font-weight:600;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--clay);margin-bottom:6px}
+  .head .project{font-family:var(--font-display);font-weight:400;font-size:48px;line-height:.95;
+    letter-spacing:-.02em;color:var(--ink)}
+  .head .desc{font-family:var(--font-display);font-style:italic;color:var(--ink-soft);margin-top:10px;font-size:16px}
+  .head .meta{font-family:var(--font-accent);font-size:11px;font-weight:600;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--ink-faint);margin-top:14px}
+  .head-right{text-align:right}
+  .head-rule{height:2px;width:72px;border-radius:2px;margin:14px 0 0auto;margin-left:auto;
+    background:linear-gradient(90deg,var(--clay),var(--gold))}
+
+  /* ---------------- mood / keywords ---------------- */
+  .keywords{display:flex;flex-wrap:wrap;gap:10px}
+  .kw{background:var(--surface);border:none;border-radius:999px;padding:9px 18px;
+    font-family:var(--font-accent);font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--ink-soft);
+    box-shadow:inset 0 0 0 1px var(--line-soft), 0 2px 8px rgba(40,28,12,.04)}
+
+  /* ---------------- palette ---------------- */
+  .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .sw{border:none;border-radius:14px;overflow:hidden;background:var(--surface);
+    box-shadow:var(--shadow-soft),inset 0 0 0 1px var(--line-soft)}
+  .sw .chip{height:72px}
+  .sw .info{padding:11px 13px;font-family:var(--font-accent);font-size:11px}
+  .sw .role{font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+  .sw .hex{color:var(--ink);font-size:12px;margin-top:3px;font-variant-numeric:tabular-nums}
+  .chip-pearl{background:var(--pearl)}
+  .chip-pearl-r{background:var(--pearl-radial)}
+
+  /* ---------------- type ---------------- */
+  .type-row{padding:20px 0;border-bottom:1px solid var(--line-soft)}
+  .type-row:last-child{border-bottom:0}
+  .type-row .name{font-family:var(--font-accent);font-size:11px;font-weight:600;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--ink-faint);margin-bottom:10px}
+  .display-sample{font-family:var(--font-display);font-weight:400;font-size:44px;line-height:1.05;
+    letter-spacing:-.02em;color:var(--ink)}
+  .display-italic{font-family:var(--font-display);font-style:italic;font-size:22px;color:var(--ink-soft);margin-top:8px}
+  .body-sample{font-family:var(--font-body);font-weight:300;font-size:16px;max-width:60ch;color:var(--ink-soft);line-height:1.7}
+  .accent-sample{font-family:var(--font-accent);font-size:12px;font-weight:600;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--ink-soft)}
+  .num-sample{font-family:var(--font-display);font-weight:300;font-size:52px;color:var(--slate);
+    font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+
+  /* ---------------- buttons & links ---------------- */
+  .controls{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+  .btn-primary{
+    font-family:var(--font-accent);font-size:13px;font-weight:600;letter-spacing:.04em;
+    padding:13px 28px;border-radius:100px;border:none;cursor:pointer;color:#fdf6ef;
+    background:linear-gradient(135deg,#b27551,var(--clay-dk));
+    box-shadow:0 8px 18px -8px rgba(125,74,40,.55);transition:transform .2s}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-pill{
+    font-family:var(--font-accent);font-size:13px;font-weight:600;letter-spacing:.02em;cursor:pointer;
+    color:var(--clay);background:rgba(165,100,58,.10);border:none;border-radius:100px;padding:12px 24px;
+    box-shadow:inset 0 0 0 1px rgba(165,100,58,.3);transition:transform .2s,background .2s}
+  .btn-pill:hover{transform:translateY(-1px);background:rgba(165,100,58,.16)}
+  .link-text{font-family:var(--font-accent);font-size:13px;font-weight:500;color:var(--clay);
+    text-decoration:none;border-bottom:1px solid rgba(165,100,58,.45);padding-bottom:2px}
+  /* mode toggle (signature switch) */
+  .mode-toggle{width:54px;height:30px;border-radius:100px;border:none;cursor:pointer;position:relative;
+    background:linear-gradient(135deg,#b27551,var(--clay-dk));box-shadow:0 8px 18px -8px rgba(125,74,40,.55)}
+  .mode-toggle .thumb{position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;
+    background:#fdf6ef;box-shadow:0 2px 6px rgba(40,28,12,.32);transform:translateX(24px)}
+  .ctrl-cap{font-family:var(--font-accent);font-size:11px;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--ink-faint)}
+
+  /* ---------------- form ---------------- */
+  .field-label{font-family:var(--font-accent);font-size:12px;font-weight:600;letter-spacing:.02em;
+    color:var(--ink-soft);display:block;margin-bottom:9px}
+  .field-input{font-family:var(--font-body);font-size:15px;font-weight:500;color:var(--ink);
+    background:var(--bg);border:none;border-radius:13px;padding:13px 15px;width:100%;max-width:420px;
+    box-shadow:inset 0 0 0 1px var(--line);outline:none;transition:box-shadow .25s;font-variant-numeric:tabular-nums}
+  .field-input:focus{box-shadow:inset 0 0 0 1.6px var(--clay), 0 0 0 4px rgba(165,100,58,.10)}
+  .field-input::placeholder{color:var(--ink-faint);font-weight:400}
+
+  /* ---------------- card ---------------- */
+  .cards-row{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+  /* result card — pearl radial, lift shadow, top accent bar */
+  .result-card{position:relative;background:var(--pearl-radial);border-radius:var(--radius);
+    padding:28px 28px 26px;box-shadow:var(--shadow-lift);overflow:hidden}
+  .result-accent{position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--clay),var(--gold))}
+  .result-label{font-family:var(--font-accent);font-size:11px;font-weight:600;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--clay)}
+  .result-value{font-family:var(--font-display);font-weight:300;font-size:58px;line-height:1;color:var(--slate);
+    letter-spacing:-.02em;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+  .result-quality{font-family:var(--font-display);font-style:italic;font-size:18px;color:var(--ink-soft);margin-bottom:18px}
+  .result-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+    padding:11px 0;border-bottom:1px solid var(--line-soft)}
+  .result-row:last-of-type{border-bottom:none}
+  .result-row dt{font-family:var(--font-accent);font-size:12.5px;font-weight:500;color:var(--ink-soft)}
+  .result-row dd{font-family:var(--font-display);font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+  /* input-group card — paper, soft shadow, inset hairline */
+  .panel-card{background:var(--surface);border:none;border-radius:var(--radius);padding:26px 28px;
+    box-shadow:var(--shadow-soft),inset 0 0 0 1px var(--line-soft)}
+  .panel-card .kicker{font-family:var(--font-display);font-size:20px;color:var(--ink);letter-spacing:-.01em;
+    display:flex;align-items:center;gap:11px;margin-bottom:6px}
+  .legend-num{font-family:var(--font-accent);font-size:12px;font-weight:700;color:var(--clay);
+    width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:rgba(165,100,58,.12);box-shadow:inset 0 0 0 1px rgba(165,100,58,.3);flex-shrink:0}
+  .panel-card .pc-hint{font-family:var(--font-display);font-style:italic;font-size:13.5px;color:var(--ink-faint);margin:4px 0 16px}
+  .panel-card .equation{font-family:var(--font-display);font-style:italic;font-size:15px;color:var(--ink);
+    background:var(--bg);border-radius:12px;padding:13px 18px;box-shadow:inset 0 0 0 1px var(--line-soft)}
+
+  /* ---------------- dividers & ornaments ---------------- */
+  .orn-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .orn-card{background:var(--surface);border-radius:16px;padding:22px;
+    box-shadow:var(--shadow-soft),inset 0 0 0 1px var(--line-soft)}
+  .orn-card .cap{font-family:var(--font-accent);font-size:10px;font-weight:600;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--ink-faint);margin-bottom:16px}
+  .rule-gradient{height:2px;width:120px;border-radius:2px;background:linear-gradient(90deg,var(--clay),var(--gold))}
+  /* info-bar pill */
+  .info-bar{background:var(--surface);border-radius:999px;padding:12px 22px;
+    font-family:var(--font-display);font-style:italic;font-size:14.5px;color:var(--ink-soft);
+    display:flex;align-items:center;gap:11px;
+    box-shadow:inset 0 0 0 1px var(--line), 0 2px 8px rgba(40,28,12,.04)}
+  .info-bar svg{width:17px;height:17px;flex-shrink:0;color:var(--clay)}
+  .info-bar em{font-style:italic;color:var(--clay);font-weight:500}
+  /* quality bar — RAG gradient */
+  .quality-bar{height:8px;border-radius:100px;background:var(--bg);overflow:hidden;
+    box-shadow:inset 0 0 0 1px var(--line-soft)}
+  .quality-fill{height:100%;border-radius:100px;width:68%;
+    background:linear-gradient(90deg,var(--red),var(--amber) 45%,var(--gold) 65%,var(--green))}
+  .quality-scale{display:flex;justify-content:space-between;margin-top:9px}
+  .quality-scale span{font-family:var(--font-accent);font-size:10px;font-weight:500;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--ink-faint)}
+  /* RAG legend dots */
+  .rag{display:flex;flex-direction:column;gap:11px}
+  .rag-item{display:flex;gap:11px;align-items:center;font-family:var(--font-body);font-size:13px;color:var(--ink-soft)}
+  .rag-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+  .compass-wrap{display:flex;justify-content:center;align-items:center}
+
+  /* ---------------- data viz ---------------- */
+  .viz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .viz-card{background:var(--surface);border-radius:16px;padding:22px 22px 18px;
+    box-shadow:var(--shadow-soft),inset 0 0 0 1px var(--line-soft)}
+  .viz-card .vtitle{font-family:var(--font-display);font-size:18px;color:var(--ink);margin-bottom:3px}
+  .viz-card .vsub{font-family:var(--font-display);font-style:italic;font-size:12.5px;color:var(--ink-faint);margin-bottom:16px}
+  .viz-card svg{width:100%;height:auto;display:block}
+  .axis{stroke:var(--line);stroke-width:1}
+  .axis-faint{stroke:var(--line-soft);stroke-width:1}
+  .axis-label{font-family:var(--font-accent);font-size:9px;font-weight:500;letter-spacing:.06em;
+    text-transform:uppercase;fill:var(--ink-faint)}
+  .donut-num{font-family:var(--font-display);font-weight:300;font-size:26px;fill:var(--slate);font-variant-numeric:tabular-nums}
+  .donut-cap{font-family:var(--font-accent);font-size:8px;font-weight:600;letter-spacing:.16em;fill:var(--ink-faint);text-transform:uppercase}
+  .viz-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px}
+  .viz-legend span{font-family:var(--font-accent);font-size:10.5px;font-weight:500;color:var(--ink-soft);
+    display:flex;align-items:center;gap:6px}
+  .viz-legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
+
+  /* ---------------- tokens table ---------------- */
+  .tokens{width:100%;border-collapse:collapse;font-size:14px}
+  .tokens td{padding:12px 14px;border-bottom:1px solid var(--line-soft)}
+  .tokens tr:last-child td{border-bottom:none}
+  .tokens td:first-child{font-family:var(--font-accent);font-size:11px;font-weight:600;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--ink-faint);width:32%;vertical-align:top}
+  .tokens td:last-child{font-family:var(--font-body);color:var(--ink);font-variant-numeric:tabular-nums}
+  .tokens code{font-family:var(--font-body);font-size:12.5px;background:var(--bg);padding:2px 7px;border-radius:5px;
+    box-shadow:inset 0 0 0 1px var(--line-soft)}
+
+  @media(max-width:760px){
+    .swatches{grid-template-columns:repeat(2,1fr)}
+    .cards-row,.orn-grid{grid-template-columns:1fr}
+    .viz-grid{grid-template-columns:1fr}
+    .head .project{font-size:38px}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- ============ HEADER ============ -->
+  <header class="head">
+    <div class="brand">
+      <div class="brand-emblem" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <circle class="emblem-ring" cx="24" cy="24" r="22" stroke-width="0.75"/>
+          <path class="emblem-line emblem-line-faint" d="M8 38 L40 38" stroke-width="0.75"/>
+          <path class="emblem-line" d="M8 38 L18 26 L26 30 L34 16 L40 20" stroke-width="1" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-overline">Sabtan Research Programme · Geotechnics</div>
+        <div class="project">GeoStrength</div>
+        <div class="desc">Rock mass classification &amp; slope stability — GSI, LEM, Hoek–Brown &amp; Najd Δθ.</div>
+      </div>
+    </div>
+    <div class="head-right">
+      <div class="meta">Style Tile · v1.0 · June 2026</div>
+      <div class="head-rule"></div>
+    </div>
+  </header>
+
+  <!-- ============ MOOD / KEYWORDS ============ -->
+  <section class="block">
+    <div class="label"><span class="mk">I</span>Mood &amp; Keywords</div>
+    <div class="keywords">
+      <span class="kw">Warm editorial</span>
+      <span class="kw">Pearlescent</span>
+      <span class="kw">Scholarly</span>
+      <span class="kw">Tactile</span>
+      <span class="kw">Precise</span>
+      <span class="kw">Calm</span>
+    </div>
+  </section>
+
+  <!-- ============ COLOR PALETTE ============ -->
+  <section class="block">
+    <div class="label"><span class="mk">II</span>Color Palette</div>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:var(--bg)"></div>
+        <div class="info"><div class="role">Vellum · BG</div><div class="hex">#FBFAF5</div></div></div>
+      <div class="sw"><div class="chip" style="background:var(--surface)"></div>
+        <div class="info"><div class="role">Paper · Surface</div><div class="hex">#FCFBF7</div></div></div>
+      <div class="sw"><div class="chip" style="background:var(--ink)"></div>
+        <div class="info"><div class="role">Ink · Text</div><div class="hex">#23211B</div></div></div>
+      <div class="sw"><div class="chip" style="background:var(--ink-soft)"></div>
+        <div class="info"><div class="role">Ink Soft</div><div class="hex">#5A4C3B</div></div></div>
+      <div class="sw"><div class="chip" style="background:var(--ink-faint)"></div>
+        <div class="info"><div class="role">Ink Faint</div><div class="hex">#8A7D6C</div></div></div>
+      <div class="sw"><div class="chip" style="background:var(--clay)"></div>
+        <div class="info"><div class="role">Clay · Primary</div><div class="hex">#A5643A</div></div></div>
+      <div class="sw"><div class="chip" style="background:var(--gold)"></div>
+        <div class="info"><div class="role">Gold · Accent</div><div class="hex">#B89344</div></div></div>
+      <div class="sw"><div class="chip" style="background:var(--slate)"></div>
+        <div class="info"><div class="role">Slate · Spine</div><div class="hex">#2F5367</div></div></div>
+      <div class="sw"><div class="chip" style="background:var(--green)"></div>
+        <div class="info"><div class="role">Green · Good</div><div class="hex">#4F7163</div></div></div>
+      <div class="sw"><div class="chip" style="background:var(--amber)"></div>
+        <div class="info"><div class="role">Amber · Fair</div><div class="hex">#B07D2E</div></div></div>
+      <div class="sw"><div class="chip" style="background:var(--red)"></div>
+        <div class="info"><div class="role">Red · Poor</div><div class="hex">#B5544A</div></div></div>
+      <div class="sw"><div class="chip chip-pearl-r"></div>
+        <div class="info"><div class="role">Pearl Radial</div><div class="hex">gradient</div></div></div>
+    </div>
+    <div class="hint">Clay + gold drive accents; slate carries structural values; red / amber / green encode the RAG quality &amp; factor-of-safety scales. Pearl gradients surface the live result card.</div>
+  </section>
+
+  <!-- ============ TYPOGRAPHY ============ -->
+  <section class="block">
+    <div class="label"><span class="mk">III</span>Typography</div>
+    <div class="type-row">
+      <div class="name">Display — Newsreader (serif, 300–600 + italic)</div>
+      <div class="display-sample">Geological Strength Index</div>
+      <div class="display-italic">Evaluate rock mass quality from structure and surface condition.</div>
+    </div>
+    <div class="type-row">
+      <div class="name">Body — Hanken Grotesk (sans, 300–700)</div>
+      <div class="body-sample">Inputs on the left update the result card live. Rate each discontinuity factor from one (poorest) to six (best); the running body copy reads at its intended weight, size, and line-height.</div>
+    </div>
+    <div class="type-row">
+      <div class="name">Accent / Label — Hanken Grotesk (600, tracked caps)</div>
+      <div class="accent-sample">Overline · Module · Navigation</div>
+    </div>
+    <div class="type-row">
+      <div class="name">Numeric — Newsreader 300, tabular-nums</div>
+      <div class="num-sample">62.4</div>
+    </div>
+  </section>
+
+  <!-- ============ BUTTONS & LINKS ============ -->
+  <section class="block">
+    <div class="label"><span class="mk">IV</span>Buttons &amp; Links</div>
+    <div class="controls">
+      <button class="btn-primary">Primary action</button>
+      <button class="btn-pill">+ Add slope</button>
+      <a href="#" class="link-text">Text link →</a>
+      <span class="ctrl-cap">Advanced</span>
+      <button class="mode-toggle" aria-label="toggle"><span class="thumb"></span></button>
+    </div>
+    <div class="hint">Primary = clay gradient pill with warm drop-shadow. Secondary = clay-tinted ghost pill with inset hairline. The signature switch uses the same clay gradient when active.</div>
+  </section>
+
+  <!-- ============ FORM ELEMENTS ============ -->
+  <section class="block">
+    <div class="label"><span class="mk">V</span>Form Elements</div>
+    <label class="field-label">Slope dip angle <span style="color:var(--ink-faint);font-weight:500">(°)</span></label>
+    <input class="field-input" type="text" placeholder="e.g. 58" />
+    <div class="hint">Borderless vellum fill, 13px radius, inset hairline. Focus lifts to a 1.6px clay ring with a soft clay glow. Numerals are tabular.</div>
+  </section>
+
+  <!-- ============ CARD / SURFACE ============ -->
+  <section class="block">
+    <div class="label"><span class="mk">VI</span>Card / Surface</div>
+    <div class="cards-row">
+      <div class="result-card">
+        <div class="result-accent"></div>
+        <div class="result-label">Geological Strength Index</div>
+        <div class="result-value">62</div>
+        <div class="result-quality">Good rock mass</div>
+        <div class="result-row"><dt>Structure</dt><dd>Blocky</dd></div>
+        <div class="result-row"><dt>Surface condition</dt><dd>Fair–Good</dd></div>
+        <div class="result-row"><dt>Estimated RMR₈₉</dt><dd>67</dd></div>
+      </div>
+      <div class="panel-card">
+        <div class="kicker"><span class="legend-num">1</span> Rock mass structure</div>
+        <div class="pc-hint">Select one structure type · five-point scale</div>
+        <div class="equation">GSI ≈ 1.5 · RMR₈₉ − 65 &nbsp;(disturbance-adjusted)</div>
+      </div>
+    </div>
+    <div class="hint">Two surface tiers: the live <em>result card</em> sits on a pearl-radial gradient with the lift shadow and a clay→gold accent bar; <em>panel cards</em> use flat paper with the soft shadow + inset hairline.</div>
+  </section>
+
+  <!-- ============ DIVIDERS & ORNAMENTS ============ -->
+  <section class="block">
+    <div class="label"><span class="mk">VII</span>Dividers &amp; Ornaments</div>
+    <div class="orn-grid">
+      <div class="orn-card">
+        <div class="cap">Gradient rule</div>
+        <div class="rule-gradient"></div>
+        <div style="height:18px"></div>
+        <div class="cap">Info bar pill</div>
+        <div class="info-bar">
+          <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="4.6" r="0.95" fill="currentColor"/><rect x="7.1" y="6.6" width="1.8" height="5.2" rx="0.9" fill="currentColor"/></svg>
+          Toggle <em>Advanced</em> for Hoek–Brown, Wedge &amp; Najd&nbsp;Δθ.
+        </div>
+      </div>
+      <div class="orn-card">
+        <div class="cap">Quality bar — RAG gradient</div>
+        <div class="quality-bar"><div class="quality-fill"></div></div>
+        <div class="quality-scale"><span>Poor</span><span>Fair</span><span>Good</span><span>V. Good</span></div>
+        <div style="height:18px"></div>
+        <div class="cap">Δθ zonation legend</div>
+        <div class="rag">
+          <div class="rag-item"><span class="rag-dot" style="background:var(--red)"></span> <strong>Red</strong>&nbsp;— adverse, daylighting</div>
+          <div class="rag-item"><span class="rag-dot" style="background:var(--amber)"></span> <strong>Amber</strong>&nbsp;— oblique, monitor</div>
+          <div class="rag-item"><span class="rag-dot" style="background:var(--green)"></span> <strong>Green</strong>&nbsp;— favourable</div>
+        </div>
+      </div>
+      <div class="orn-card">
+        <div class="cap">Brand emblem</div>
+        <div class="compass-wrap" style="justify-content:flex-start">
+          <div class="brand-emblem" style="width:48px;height:48px">
+            <svg viewBox="0 0 48 48" fill="none" style="width:30px;height:30px">
+              <circle class="emblem-ring" cx="24" cy="24" r="22" stroke-width="0.75"/>
+              <path class="emblem-line emblem-line-faint" d="M8 38 L40 38" stroke-width="0.75"/>
+              <path class="emblem-line" d="M8 38 L18 26 L26 30 L34 16 L40 20" stroke-width="1" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="orn-card">
+        <div class="cap">Compass motif (Najd Δθ)</div>
+        <div class="compass-wrap">
+          <svg viewBox="0 0 120 120" style="width:120px;height:120px">
+            <circle cx="60" cy="60" r="52" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+            <circle cx="60" cy="60" r="36" fill="none" stroke="var(--line-soft)" stroke-width="1"/>
+            <line x1="60" y1="12" x2="60" y2="108" stroke="var(--line-soft)"/>
+            <line x1="12" y1="60" x2="108" y2="60" stroke="var(--line-soft)"/>
+            <path d="M60 60 L92 28" stroke="var(--clay)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M60 60 L34 86" stroke="var(--slate)" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="60" cy="60" r="4" fill="var(--clay)"/>
+            <text x="60" y="9" text-anchor="middle" font-family="Newsreader,serif" font-style="italic" font-size="9" fill="var(--ink-faint)">N</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="hint">Textures throughout: a fixed fractal-noise grain (≈4.5% opacity) plus a faint 146° slate hatch over a warm vellum gradient.</div>
+  </section>
+
+  <!-- ============ DATA VISUALIZATION ============ -->
+  <section class="block">
+    <div class="label"><span class="mk">VIII</span>Data Visualization</div>
+    <div class="viz-grid">
+
+      <!-- DONUT -->
+      <div class="viz-card">
+        <div class="vtitle">Joint families</div>
+        <div class="vsub">Δθ zonation share</div>
+        <svg viewBox="0 0 160 160">
+          <circle cx="80" cy="80" r="58" fill="none" stroke="var(--line-soft)" stroke-width="22"/>
+          <!-- segments: green 46%, amber 31%, red 23% (circumf = 2πr ≈ 364.4) -->
+          <circle cx="80" cy="80" r="58" fill="none" stroke="var(--green)" stroke-width="22"
+            stroke-dasharray="167.6 364.4" transform="rotate(-90 80 80)" stroke-linecap="butt"/>
+          <circle cx="80" cy="80" r="58" fill="none" stroke="var(--amber)" stroke-width="22"
+            stroke-dasharray="112.9 364.4" stroke-dashoffset="-167.6" transform="rotate(-90 80 80)"/>
+          <circle cx="80" cy="80" r="58" fill="none" stroke="var(--red)" stroke-width="22"
+            stroke-dasharray="83.8 364.4" stroke-dashoffset="-280.5" transform="rotate(-90 80 80)"/>
+          <text class="donut-num" x="80" y="78" text-anchor="middle">46%</text>
+          <text class="donut-cap" x="80" y="96" text-anchor="middle">Favourable</text>
+        </svg>
+        <div class="viz-legend">
+          <span><i style="background:var(--green)"></i>Green</span>
+          <span><i style="background:var(--amber)"></i>Amber</span>
+          <span><i style="background:var(--red)"></i>Red</span>
+        </div>
+      </div>
+
+      <!-- BAR -->
+      <div class="viz-card">
+        <div class="vtitle">GSI by site</div>
+        <div class="vsub">Geological Strength Index</div>
+        <svg viewBox="0 0 200 150">
+          <line class="axis" x1="26" y1="120" x2="190" y2="120"/>
+          <line class="axis-faint" x1="26" y1="84" x2="190" y2="84"/>
+          <line class="axis-faint" x1="26" y1="48" x2="190" y2="48"/>
+          <!-- bars -->
+          <rect x="40"  y="58" width="26" height="62" rx="4" fill="var(--clay)"/>
+          <rect x="80"  y="40" width="26" height="80" rx="4" fill="var(--slate)"/>
+          <rect x="120" y="74" width="26" height="46" rx="4" fill="var(--gold)"/>
+          <rect x="160" y="52" width="26" height="68" rx="4" fill="var(--green)"/>
+          <text class="axis-label" x="53"  y="134" text-anchor="middle">S1</text>
+          <text class="axis-label" x="93"  y="134" text-anchor="middle">S2</text>
+          <text class="axis-label" x="133" y="134" text-anchor="middle">S3</text>
+          <text class="axis-label" x="173" y="134" text-anchor="middle">S5</text>
+          <text class="axis-label" x="20" y="123" text-anchor="end">20</text>
+          <text class="axis-label" x="20" y="87"  text-anchor="end">50</text>
+          <text class="axis-label" x="20" y="51"  text-anchor="end">80</text>
+        </svg>
+        <div class="viz-legend">
+          <span><i style="background:var(--clay)"></i>S1</span>
+          <span><i style="background:var(--slate)"></i>S2</span>
+          <span><i style="background:var(--gold)"></i>S3</span>
+          <span><i style="background:var(--green)"></i>S5</span>
+        </div>
+      </div>
+
+      <!-- SCATTER -->
+      <div class="viz-card">
+        <div class="vtitle">FoS vs dip</div>
+        <div class="vsub">Factor of safety</div>
+        <svg viewBox="0 0 200 150">
+          <line class="axis" x1="30" y1="120" x2="190" y2="120"/>
+          <line class="axis" x1="30" y1="20"  x2="30"  y2="120"/>
+          <!-- FoS = 1.0 marginal threshold line -->
+          <line x1="30" y1="70" x2="190" y2="70" stroke="var(--amber)" stroke-width="1" stroke-dasharray="3 3"/>
+          <text class="axis-label" x="186" y="66" text-anchor="end" fill="var(--amber)">FoS 1.0</text>
+          <!-- safe (green) -->
+          <circle cx="58"  cy="42" r="5" fill="var(--green)" opacity=".85"/>
+          <circle cx="74"  cy="50" r="5" fill="var(--green)" opacity=".85"/>
+          <circle cx="92"  cy="58" r="5" fill="var(--green)" opacity=".85"/>
+          <!-- marginal (amber) -->
+          <circle cx="112" cy="68" r="5" fill="var(--amber)" opacity=".85"/>
+          <circle cx="128" cy="74" r="5" fill="var(--amber)" opacity=".85"/>
+          <!-- unsafe (red) -->
+          <circle cx="150" cy="92"  r="5" fill="var(--red)" opacity=".85"/>
+          <circle cx="168" cy="104" r="5" fill="var(--red)" opacity=".85"/>
+          <text class="axis-label" x="110" y="138" text-anchor="middle">Slope dip →</text>
+        </svg>
+        <div class="viz-legend">
+          <span><i style="background:var(--green)"></i>Safe</span>
+          <span><i style="background:var(--amber)"></i>Marginal</span>
+          <span><i style="background:var(--red)"></i>Unsafe</span>
+        </div>
+      </div>
+    </div>
+    <div class="hint">Charts are generated from GeoStrength's own palette — the source ships no charts, so these reuse the clay/gold/slate series colors and the red→amber→green RAG semantics already defined in its tokens.</div>
+  </section>
+
+  <!-- ============ TOKENS ============ -->
+  <section class="block">
+    <div class="label"><span class="mk">IX</span>Tokens</div>
+    <table class="tokens">
+      <tr><td>Corner radius</td><td><code>--radius: 22px</code> · inputs 13px · pills 100px · tabs 16px</td></tr>
+      <tr><td>Shadow — lift</td><td><code>0 22px 48px -18px rgba(40,28,12,.22), 0 4px 12px -4px rgba(40,28,12,.10), inset 0 1px 0 rgba(255,255,255,.92)</code></td></tr>
+      <tr><td>Shadow — soft</td><td><code>0 16px 36px -18px rgba(40,28,12,.18), 0 2px 6px rgba(40,28,12,.05)</code></td></tr>
+      <tr><td>Body size / line-height</td><td>16px / 1.6 &nbsp;·&nbsp; body weight 300, labels 600</td></tr>
+      <tr><td>Surfaces</td><td>Pearl <code>linear-gradient(145deg,#fbfaf6,#f2f0e9,#e8e5dc)</code> · Pearl-radial <code>radial-gradient(circle at 37% 30%,#fdfcf9,#f1efe8,#e4e0d6)</code></td></tr>
+      <tr><td>Texture / background</td><td>Warm vellum gradient + fixed fractal-noise grain (≈4.5%) + 146° slate hatch (5%)</td></tr>
+      <tr><td>Accent bar</td><td><code>linear-gradient(90deg, var(--clay), var(--gold))</code></td></tr>
+      <tr><td>Focus ring</td><td><code>inset 0 0 0 1.6px var(--clay), 0 0 0 4px rgba(165,100,58,.10)</code></td></tr>
+      <tr><td>Type families</td><td>Newsreader (display/serif) · Hanken Grotesk (body/sans) · tabular-nums on all figures</td></tr>
+    </table>
+  </section>
+
+</div>
+</body>
+</html>

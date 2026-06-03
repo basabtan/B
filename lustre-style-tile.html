@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lustre — Style Tile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --vellum:#FBFAF5;
+    --paper:#FCFBF7;
+    --pearl-hi:#F4F3F0;
+    --pearl-mid:#DAD9D4;
+    --pearl-lo:#C2C1BC;
+    --ink:#221608;
+    --ink-soft:#5a4c3b;
+    --ink-faint:#8a7d6c;
+    --clay:#A3684A;
+    --clay-deep:#85513a;
+    --sand:#CDA278;
+    --line:rgba(34,22,8,.10);
+    --line-soft:rgba(34,22,8,.06);
+
+    --serif:'Newsreader', Georgia, serif;
+    --sans:'Hanken Grotesk', system-ui, sans-serif;
+
+    /* signature pearlescent surface */
+    --pearl:linear-gradient(140deg,#f7f6f3 0%,#ecebe6 30%,#d4d3ce 58%,#dedcd7 78%,#c6c5bf 100%);
+    --pearl-radial:radial-gradient(circle at 37% 29%,#f8f7f4 0%,#e6e5e0 42%,#cfcec8 74%,#c2c1bc 100%);
+
+    --shadow-lift:0 22px 48px -16px rgba(34,22,8,.22), 0 4px 12px -4px rgba(34,22,8,.10), inset 0 1px 0 rgba(255,255,255,.95);
+    --shadow-soft:0 14px 30px -14px rgba(34,22,8,.16), 0 2px 6px rgba(34,22,8,.05);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--vellum);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    position:relative;
+    overflow-x:hidden;
+  }
+  /* grain + warmth */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+    background:radial-gradient(ellipse 80% 50% at 50% -10%, rgba(205,162,120,.10), transparent 70%);
+  }
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 40px}
+
+  /* ── MASTHEAD ── */
+  header{padding:96px 0 64px;position:relative}
+  .kicker{
+    font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--clay);
+    display:flex;align-items:center;gap:14px;margin-bottom:30px;
+  }
+  .kicker::after{content:"";flex:1;height:1px;background:var(--line);max-width:200px}
+  h1.title{
+    font-family:var(--serif);font-weight:300;font-size:clamp(64px,12vw,140px);
+    line-height:.92;letter-spacing:-.02em;
+    background:linear-gradient(135deg,var(--ink) 0%, #4a3a26 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  h1.title em{font-style:italic;color:var(--clay);-webkit-text-fill-color:var(--clay)}
+  .lede{
+    max-width:520px;margin-top:28px;font-size:18px;line-height:1.55;
+    color:var(--ink-soft);font-weight:300;
+  }
+  .mood{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+  .mood span{
+    font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+    padding:8px 16px;border-radius:100px;color:var(--ink-soft);
+    background:var(--paper);box-shadow:0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px var(--line);
+  }
+
+  /* ── SECTION SCAFFOLD ── */
+  section{padding:54px 0;border-top:1px solid var(--line-soft)}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:38px}
+  .sec-num{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--sand)}
+  .sec-title{font-family:var(--serif);font-weight:400;font-size:30px;letter-spacing:-.01em}
+
+  /* ── PALETTE ── */
+  .swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+  .sw{border-radius:18px;overflow:hidden;box-shadow:var(--shadow-soft);background:var(--paper)}
+  .sw .chip{height:96px}
+  .sw .meta{padding:14px 16px 16px}
+  .sw .name{font-size:13px;font-weight:600;color:var(--ink)}
+  .sw .hex{font-size:11px;letter-spacing:.04em;color:var(--ink-faint);margin-top:3px;font-variant-numeric:tabular-nums}
+  .chip.vellum{background:var(--vellum);box-shadow:inset 0 0 0 1px var(--line)}
+  .chip.paper{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+  .chip.pearl{background:var(--pearl)}
+  .chip.ink{background:linear-gradient(135deg,#2a1c0c,#221608)}
+  .chip.clay{background:linear-gradient(135deg,#b27551,var(--clay))}
+  .chip.sand{background:linear-gradient(135deg,#d8b491,var(--sand))}
+
+  /* ── TYPOGRAPHY ── */
+  .type-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center}
+  .type-hero{
+    background:var(--paper);border-radius:24px;padding:40px;box-shadow:var(--shadow-soft);
+    text-align:center;position:relative;overflow:hidden;
+  }
+  .type-hero .glyph{
+    font-family:var(--serif);font-weight:300;font-size:clamp(120px,18vw,200px);line-height:1;
+    color:var(--ink);
+  }
+  .type-hero .glyph em{font-style:italic;color:var(--clay)}
+  .type-hero .face{margin-top:8px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);font-weight:600}
+  .type-hero .pair{margin-top:4px;font-size:12px;color:var(--ink-faint)}
+
+  .scale > div{padding:10px 0;border-bottom:1px solid var(--line-soft);display:flex;align-items:baseline;gap:18px}
+  .scale > div:last-child{border:none}
+  .scale .lbl{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);width:62px;flex:none}
+  .scale .d1{font-family:var(--serif);font-weight:300;font-size:42px;line-height:1}
+  .scale .d2{font-family:var(--serif);font-weight:400;font-size:28px}
+  .scale .d3{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--clay-deep)}
+  .scale .micro{font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--clay)}
+  .scale .body{font-family:var(--sans);font-weight:300;font-size:15px;color:var(--ink-soft);line-height:1.55}
+
+  /* ── SURFACES ── */
+  .surfaces{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .stage{
+    background:var(--paper);border-radius:24px;padding:44px 28px 30px;
+    box-shadow:var(--shadow-soft);display:flex;flex-direction:column;align-items:center;
+    gap:30px;min-height:280px;justify-content:center;
+  }
+  .obj-label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint);font-weight:500}
+  .pearl-core{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative}
+  .pearl-core .tag{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--clay);font-weight:700}
+  .pearl-core .word{font-family:var(--serif);font-size:26px;font-weight:400;color:var(--ink)}
+
+  .circle{
+    width:150px;height:150px;border-radius:50%;background:var(--pearl-radial);
+    box-shadow:var(--shadow-lift);position:relative;
+  }
+  .circle::after{content:"";position:absolute;inset:8px;border-radius:50%;
+    background:radial-gradient(circle at 36% 28%, rgba(255,255,255,.55), transparent 55%)}
+
+  .softrect{
+    width:200px;height:120px;border-radius:60px;background:var(--pearl);
+    box-shadow:var(--shadow-lift);position:relative;overflow:hidden;
+  }
+  .softrect::before{content:"";position:absolute;top:0;left:0;right:0;height:48%;
+    background:linear-gradient(180deg, rgba(255,255,255,.7), transparent);border-radius:60px 60px 50% 50%}
+
+  .sq{
+    width:140px;height:140px;border-radius:34px;background:var(--pearl);
+    box-shadow:var(--shadow-lift);position:relative;overflow:hidden;
+  }
+  .sq::before{content:"";position:absolute;top:-30%;left:-10%;width:80%;height:110%;
+    transform:rotate(18deg);background:linear-gradient(120deg, rgba(255,255,255,.65), transparent 60%)}
+  .pearl-core{z-index:2}
+
+  /* ── COMPONENTS ── */
+  .comps{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+  .panel{background:var(--paper);border-radius:24px;padding:34px;box-shadow:var(--shadow-soft)}
+  .panel h4{font-family:var(--sans);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;margin-bottom:24px}
+
+  .btn-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .btn{font-family:var(--sans);font-weight:600;font-size:14px;letter-spacing:.02em;
+    padding:14px 28px;border-radius:100px;border:none;cursor:pointer;transition:transform .25s ease, box-shadow .25s ease}
+  .btn-primary{background:linear-gradient(135deg,#b27551,var(--clay-deep));color:#fdf4ec;
+    box-shadow:0 10px 22px -8px rgba(133,81,58,.55), inset 0 1px 0 rgba(255,255,255,.25)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 30px -8px rgba(133,81,58,.6), inset 0 1px 0 rgba(255,255,255,.25)}
+  .btn-pearl{background:var(--pearl);color:var(--ink);box-shadow:var(--shadow-lift)}
+  .btn-pearl:hover{transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+  .btn-ghost:hover{box-shadow:inset 0 0 0 1px var(--clay);color:var(--clay-deep)}
+
+  .field{margin-top:24px}
+  .field input{width:100%;font-family:var(--sans);font-size:15px;color:var(--ink);
+    background:var(--vellum);border:none;border-radius:14px;padding:15px 18px;
+    box-shadow:inset 0 0 0 1px var(--line);outline:none;transition:box-shadow .25s}
+  .field input::placeholder{color:var(--ink-faint)}
+  .field input:focus{box-shadow:inset 0 0 0 1.5px var(--clay)}
+
+  .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .tag{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);
+    padding:7px 14px;border-radius:100px;background:rgba(205,162,120,.14);box-shadow:inset 0 0 0 1px rgba(163,104,74,.2)}
+
+  .mini{background:var(--paper);border-radius:20px;padding:24px;box-shadow:var(--shadow-soft);position:relative}
+  .mini .ml{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--clay);font-weight:700}
+  .mini .mt{font-family:var(--serif);font-size:24px;margin:6px 0 8px}
+  .mini .mb{font-size:14px;color:var(--ink-soft);font-weight:300;line-height:1.5}
+  .mini .bar{height:6px;border-radius:100px;background:var(--vellum);box-shadow:inset 0 0 0 1px var(--line);margin-top:18px;overflow:hidden}
+  .mini .bar i{display:block;height:100%;width:68%;border-radius:100px;background:linear-gradient(90deg,var(--sand),var(--clay))}
+  .toggle{display:flex;align-items:center;justify-content:space-between;margin-top:20px}
+  .toggle span{font-size:13px;color:var(--ink-soft)}
+  .sw-knob{width:46px;height:26px;border-radius:100px;background:var(--clay);position:relative;box-shadow:inset 0 1px 3px rgba(0,0,0,.2)}
+  .sw-knob::after{content:"";position:absolute;top:3px;left:23px;width:20px;height:20px;border-radius:50%;background:#fdf6ef;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+
+  /* ── FOOTER ── */
+  footer{padding:50px 0 80px;border-top:1px solid var(--line-soft);
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+  .sig{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--ink)}
+  .sig em{color:var(--clay);font-style:italic}
+  .legend{display:flex;gap:20px;flex-wrap:wrap}
+  .legend span{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--ink-faint);letter-spacing:.04em}
+  .dot{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line)}
+
+  /* ── ENTRANCE ── */
+  .reveal{opacity:0;transform:translateY(22px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  header .reveal:nth-child(1){animation-delay:.05s}
+  .r1{animation-delay:.1s}.r2{animation-delay:.2s}.r3{animation-delay:.3s}
+  .r4{animation-delay:.15s}.r5{animation-delay:.25s}.r6{animation-delay:.35s}
+
+  @media(max-width:860px){
+    .wrap{padding:0 24px}
+    .swatches{grid-template-columns:repeat(3,1fr)}
+    .type-grid,.comps{grid-template-columns:1fr;gap:28px}
+    .surfaces{grid-template-columns:1fr}
+    header{padding:64px 0 48px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- MASTHEAD -->
+  <header>
+    <div class="kicker reveal">Style Tile · v1.0 · Material Theme</div>
+    <h1 class="title reveal r1">Lustre<em>.</em></h1>
+    <p class="lede reveal r2">A warm, tactile system built around pearlescent metal, clay accents and an editorial serif voice. Refined surfaces over a vellum base — quiet, premium, and unmistakably crafted.</p>
+    <div class="mood reveal r3">
+      <span>Refined</span><span>Tactile</span><span>Warm</span><span>Editorial</span><span>Pearlescent</span>
+    </div>
+  </header>
+
+  <!-- PALETTE -->
+  <section>
+    <div class="sec-head reveal"><span class="sec-num">01</span><h2 class="sec-title">Palette</h2></div>
+    <div class="swatches">
+      <div class="sw reveal r1"><div class="chip vellum"></div><div class="meta"><div class="name">Vellum</div><div class="hex">#FBFAF5</div></div></div>
+      <div class="sw reveal r1"><div class="chip paper"></div><div class="meta"><div class="name">Paper</div><div class="hex">#FCFBF7</div></div></div>
+      <div class="sw reveal r2"><div class="chip pearl"></div><div class="meta"><div class="name">Pearl</div><div class="hex">F4F3F0–C2C1BC</div></div></div>
+      <div class="sw reveal r2"><div class="chip ink"></div><div class="meta"><div class="name">Ink</div><div class="hex">#221608</div></div></div>
+      <div class="sw reveal r3"><div class="chip clay"></div><div class="meta"><div class="name">Clay</div><div class="hex">#A3684A</div></div></div>
+      <div class="sw reveal r3"><div class="chip sand"></div><div class="meta"><div class="name">Sand</div><div class="hex">#CDA278</div></div></div>
+    </div>
+  </section>
+
+  <!-- TYPOGRAPHY -->
+  <section>
+    <div class="sec-head reveal"><span class="sec-num">02</span><h2 class="sec-title">Typography</h2></div>
+    <div class="type-grid">
+      <div class="type-hero reveal r1">
+        <div class="glyph">A<em>a</em></div>
+        <div class="face">Newsreader · Display</div>
+        <div class="pair">paired with Hanken Grotesk</div>
+      </div>
+      <div class="scale reveal r2">
+        <div><span class="lbl">Display</span><span class="d1">Signal &amp; Node</span></div>
+        <div><span class="lbl">Heading</span><span class="d2">Analysis Card</span></div>
+        <div><span class="lbl">Accent</span><span class="d3">a quieter italic voice</span></div>
+        <div><span class="lbl">Micro</span><span class="micro">Category Label</span></div>
+        <div><span class="lbl">Body</span><span class="body">Surfaces carry a soft pearlescent sheen — light pooling at the top edge, settling into a cool platinum shadow below.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SURFACES & TEXTURE -->
+  <section>
+    <div class="sec-head reveal"><span class="sec-num">03</span><h2 class="sec-title">Surfaces &amp; Texture</h2></div>
+    <div class="surfaces">
+      <div class="stage reveal r1">
+        <div class="circle"></div>
+        <div class="pearl-core"><span class="tag">Circle</span><span class="word">Signal</span></div>
+        <div class="obj-label">Radial Pearl</div>
+      </div>
+      <div class="stage reveal r2">
+        <div class="softrect"></div>
+        <div class="pearl-core"><span class="tag">Panel</span><span class="word">Analysis</span></div>
+        <div class="obj-label">Soft Capsule</div>
+      </div>
+      <div class="stage reveal r3">
+        <div class="sq"></div>
+        <div class="pearl-core"><span class="tag">Square</span><span class="word">Node</span></div>
+        <div class="obj-label">Brushed Tile</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPONENTS -->
+  <section>
+    <div class="sec-head reveal"><span class="sec-num">04</span><h2 class="sec-title">Components</h2></div>
+    <div class="comps">
+      <div class="panel reveal r1">
+        <h4>Buttons &amp; Input</h4>
+        <div class="btn-row">
+          <button class="btn btn-primary">Primary Action</button>
+          <button class="btn btn-pearl">Pearl</button>
+          <button class="btn btn-ghost">Ghost</button>
+        </div>
+        <div class="field"><input type="text" placeholder="Search the system…"></div>
+        <div class="tags">
+          <span class="tag">Granodiorite</span><span class="tag">Joint Set</span><span class="tag">Site 02</span><span class="tag">Active</span>
+        </div>
+      </div>
+      <div class="mini reveal r2">
+        <div class="ml">Panel</div>
+        <div class="mt">Rock Mass Quality</div>
+        <div class="mb">A compact card surface using the pearl gradient as a quiet backdrop for content.</div>
+        <div class="bar"><i></i></div>
+        <div class="toggle"><span>Overlay zonation</span><span class="sw-knob"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="sig reveal">Lustre — <em>pearl, clay &amp; ink.</em></div>
+    <div class="legend reveal r1">
+      <span><span class="dot" style="background:var(--vellum)"></span>Vellum</span>
+      <span><span class="dot" style="background:var(--pearl-mid)"></span>Pearl</span>
+      <span><span class="dot" style="background:var(--clay)"></span>Clay</span>
+      <span><span class="dot" style="background:var(--ink)"></span>Ink</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

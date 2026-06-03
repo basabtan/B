@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Najd Fault System — Logo Mixes II</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiNGQkY3RUYiLz48cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHJ4PSIxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjREVENEMxIiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIxNiIgeT0iMTYiIHdpZHRoPSI4IiBoZWlnaHQ9IjMyIiByeD0iMyIgZmlsbD0iIzJGNTM2NyIvPjxyZWN0IHg9IjI4IiB5PSIxNiIgd2lkdGg9IjgiIGhlaWdodD0iMzIiIHJ4PSIzIiBmaWxsPSIjQTU2NDNBIi8+PHJlY3QgeD0iNDAiIHk9IjE2IiB3aWR0aD0iOCIgaGVpZ2h0PSIzMiIgcng9IjMiIGZpbGw9IiNCODkzNDQiLz48cGF0aCBkPSJNMTAgMjIgTDU0IDQyIiBzdHJva2U9IiNBNTY0M0EiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjU1Ii8+PC9zdmc+Cg==" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ivory:#fbf7ef; --paper:#fffdf8; --ink:#232421; --muted:#4a453c; --soft:#bdb3a0; --line:#ded4c1;
+    --blue:#2f5367; --blue-dk:#1e3a4a; --copper:#a5643a; --copper-dk:#7d4a28; --gold:#b89344; --cream:#fbf6ec;
+    --radius:20px; --shadow:0 18px 45px rgba(55,45,30,0.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Lora',serif;color:var(--ink);line-height:1.6;padding:56px 24px 90px;
+    background:radial-gradient(circle at top left,rgba(199,167,106,0.22),transparent 32%),
+      linear-gradient(135deg,#fffaf0 0%,var(--ivory) 46%,#f1eadb 100%);}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.13;mix-blend-mode:multiply;
+    background-image:repeating-linear-gradient(145deg,transparent 0 18px,rgba(47,83,103,.10) 19px,transparent 20px),
+      radial-gradient(circle at 78% 12%,rgba(165,100,58,.18),transparent 24%);}
+  .sheet{max-width:1040px;margin:0 auto;position:relative;z-index:1}
+
+  .head{text-align:center;margin-bottom:46px}
+  .head .kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--copper);font-weight:600;margin-bottom:12px}
+  .head h1{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(28px,4.2vw,42px)}
+  .head .meta{font-size:12px;font-style:italic;color:var(--muted);margin-top:8px}
+
+  .row{display:grid;gap:22px;margin-bottom:22px}
+  .two{grid-template-columns:1fr 1fr}
+  .cap{font-size:10px;letter-spacing:.18em;text-transform:uppercase;margin-top:auto}
+  .cap-dark{color:var(--soft)}
+
+  .card{border-radius:var(--radius);box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .g-paper{background:var(--paper);border:1px solid var(--line)}
+  .mark line{stroke-linecap:round}
+
+  /* ---------- E · app/site header ---------- */
+  .hdr{padding:0;overflow:hidden}
+  .hdr-bar{display:flex;align-items:center;justify-content:space-between;padding:16px 26px;
+    background:rgba(255,253,248,0.96);border-bottom:1px solid var(--line)}
+  .hdr-brand{display:flex;align-items:center;gap:14px}
+  .hdr-wm{line-height:1}
+  .hdr-wm .t{font-family:'Playfair Display',serif;font-weight:700;font-size:22px;letter-spacing:.01em}
+  .hdr-wm .s{font-family:'Lora',serif;font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:var(--blue);margin-top:3px}
+  .hdr-nav{display:flex;align-items:center;gap:22px}
+  .hdr-nav a{font-family:'Lora',serif;font-style:italic;font-size:13px;color:var(--muted);text-decoration:none}
+  .hdr-nav a:hover{color:var(--ink)}
+  .hdr-pill{font-family:'Lora',serif;font-style:italic;font-size:12px;padding:7px 16px;border-radius:999px;background:var(--copper);color:#fffaf0}
+  .hdr-cap{padding:14px 26px}
+
+  /* ---------- F · business card ---------- */
+  .bizwrap{padding:40px;display:flex;justify-content:center}
+  .biz{width:420px;max-width:100%;aspect-ratio:1.75/1;background:var(--paper);border:1px solid var(--line);
+    border-radius:14px;box-shadow:0 12px 30px rgba(55,45,30,.14);position:relative;
+    padding:26px 28px;display:flex;flex-direction:column}
+  .biz::before{content:"";position:absolute;inset:9px;border:1px solid var(--gold);opacity:.55;border-radius:9px;pointer-events:none}
+  .biz-top{display:flex;align-items:center;gap:14px}
+  .biz-wm .t{font-family:'Playfair Display',serif;font-weight:700;font-size:26px;line-height:.95}
+  .biz-wm .s{font-family:'Lora',serif;font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:var(--blue);margin-top:4px}
+  .biz-foot{margin-top:auto}
+  .biz-rule{height:1px;background:linear-gradient(90deg,var(--copper),var(--gold),transparent);margin-bottom:10px}
+  .biz-meta{font-family:'Lora',serif;font-style:italic;font-size:11.5px;color:var(--muted)}
+
+  /* ---------- G · app-icon set ---------- */
+  .iconset{padding:40px;display:flex;flex-direction:column;align-items:center;gap:20px}
+  .icons{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}
+  .appicon{width:96px;height:96px;border-radius:22px;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 20px rgba(55,45,30,.16)}
+  .ai-blue{background:linear-gradient(135deg,#2f5367,#1e3a4a)}
+  .ai-paper{background:var(--paper);border:1px solid var(--line)}
+  .ai-copper{background:linear-gradient(135deg,#b06b3e,#8a4f2a)}
+  .appicon svg{width:64px;height:64px}
+
+  /* ---------- H · academic seal ---------- */
+  .sealwrap{padding:44px;display:flex;flex-direction:column;align-items:center;gap:22px}
+
+  @media(max-width:760px){
+    .two{grid-template-columns:1fr}
+    .hdr-nav{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="head">
+    <div class="kicker">Najd Fault System</div>
+    <h1>Logo Mixes — Set II</h1>
+    <div class="meta">New formats: header · card · app-icons · seal</div>
+  </header>
+
+  <!-- shared symbols -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="markFull" viewBox="0 0 240 240">
+      <clipPath id="cF"><circle cx="120" cy="120" r="99"/></clipPath>
+      <circle cx="120" cy="120" r="112" fill="none" stroke="#a5643a" stroke-width="3"/>
+      <circle cx="120" cy="120" r="103" fill="none" stroke="#b89344" stroke-width="1.2" opacity="0.7"/>
+      <g clip-path="url(#cF)">
+        <line x1="38" y1="96" x2="116" y2="96" stroke="#b89344" stroke-width="7"/>
+        <line x1="124" y1="114" x2="202" y2="114" stroke="#b89344" stroke-width="7"/>
+        <g stroke="#2f5367" stroke-width="7"><line x1="38" y1="120" x2="112" y2="120"/><line x1="38" y1="144" x2="108" y2="144"/><line x1="128" y1="138" x2="202" y2="138"/><line x1="132" y1="162" x2="202" y2="162"/></g>
+        <line x1="138" y1="40" x2="102" y2="200" stroke="#a5643a" stroke-width="6"/>
+      </g>
+    </symbol>
+    <symbol id="markMono" viewBox="0 0 240 240">
+      <clipPath id="cM"><circle cx="120" cy="120" r="99"/></clipPath>
+      <circle cx="120" cy="120" r="112" fill="none" stroke="currentColor" stroke-width="3"/>
+      <circle cx="120" cy="120" r="103" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.45"/>
+      <g clip-path="url(#cM)" stroke="currentColor" stroke-width="7">
+        <line x1="38" y1="96" x2="116" y2="96"/><line x1="124" y1="114" x2="202" y2="114"/>
+        <line x1="38" y1="120" x2="112" y2="120"/><line x1="38" y1="144" x2="108" y2="144"/>
+        <line x1="128" y1="138" x2="202" y2="138"/><line x1="132" y1="162" x2="202" y2="162"/>
+        <line x1="138" y1="40" x2="102" y2="200" stroke-width="6"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- E -->
+  <div class="row">
+    <div class="card g-paper hdr">
+      <div class="hdr-bar">
+        <div class="hdr-brand">
+          <svg class="mark" style="width:42px;height:42px" viewBox="0 0 240 240"><use href="#markFull"/></svg>
+          <div class="hdr-wm"><div class="t">Najd</div><div class="s">Fault System</div></div>
+        </div>
+        <nav class="hdr-nav">
+          <a href="#">Overview</a><a href="#">Phases</a><a href="#">Papers</a>
+          <span class="hdr-pill">Checklist</span>
+        </nav>
+      </div>
+      <div class="hdr-cap"><span class="cap cap-dark">E · App / site header bar</span></div>
+    </div>
+  </div>
+
+  <div class="row two">
+    <!-- F -->
+    <div class="card g-paper">
+      <div class="bizwrap">
+        <div class="biz">
+          <div class="biz-top">
+            <svg class="mark" style="width:54px;height:54px" viewBox="0 0 240 240"><use href="#markFull"/></svg>
+            <div class="biz-wm"><div class="t">Najd</div><div class="s">Fault System</div></div>
+          </div>
+          <div class="biz-foot">
+            <div class="biz-rule"></div>
+            <div class="biz-meta">Engineering Geology · Western Saudi Arabia</div>
+          </div>
+        </div>
+      </div>
+      <div style="padding:0 0 26px;text-align:center"><span class="cap cap-dark">F · Business card</span></div>
+    </div>
+
+    <!-- G -->
+    <div class="card g-paper">
+      <div class="iconset">
+        <div class="icons">
+          <div class="appicon ai-blue"><svg style="color:#cda568" viewBox="0 0 240 240"><use href="#markMono"/></svg></div>
+          <div class="appicon ai-paper"><svg viewBox="0 0 240 240"><use href="#markFull"/></svg></div>
+          <div class="appicon ai-copper"><svg style="color:#fdf6ec" viewBox="0 0 240 240"><use href="#markMono"/></svg></div>
+        </div>
+        <span class="cap cap-dark">G · App-icon / avatar set</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- H -->
+  <div class="row">
+    <div class="card g-paper">
+      <div class="sealwrap">
+        <svg width="230" height="230" viewBox="0 0 300 300" aria-label="Najd Fault System seal">
+          <defs>
+            <path id="arcTop" d="M 32,150 A 118,118 0 0 1 268,150" fill="none"/>
+            <path id="arcBot" d="M 36,150 A 114,114 0 0 0 264,150" fill="none"/>
+          </defs>
+          <circle cx="150" cy="150" r="134" fill="none" stroke="#a5643a" stroke-width="2.5"/>
+          <circle cx="150" cy="150" r="100" fill="none" stroke="#b89344" stroke-width="1" opacity="0.7"/>
+          <text font-family="'Lora',serif" font-weight="600" font-size="15" letter-spacing="4" fill="#2f5367">
+            <textPath href="#arcTop" startOffset="50%" text-anchor="middle">NAJD FAULT SYSTEM</textPath>
+          </text>
+          <text font-family="'Lora',serif" font-weight="600" font-size="13" letter-spacing="4" fill="#a5643a">
+            <textPath href="#arcBot" startOffset="50%" text-anchor="middle">RESEARCH PROGRAMME</textPath>
+          </text>
+          <!-- side diamonds -->
+          <rect x="22" y="146" width="8" height="8" transform="rotate(45 26 150)" fill="#b89344"/>
+          <rect x="270" y="146" width="8" height="8" transform="rotate(45 274 150)" fill="#b89344"/>
+          <!-- mark, scaled into centre -->
+          <use href="#markFull" x="62" y="62" width="176" height="176"/>
+        </svg>
+        <span class="cap cap-dark">H · Academic seal · curved lockup</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

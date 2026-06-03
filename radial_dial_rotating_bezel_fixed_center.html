@@ -1,0 +1,43 @@
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">A radial dial whose outer brass bezel rotates while the center disc with icon and label stays stationary.</h2>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Playfair+Display:wght@600&display=swap');
+.rb-stage{min-height:440px;background:radial-gradient(circle at 50% 40%,#fcf9f1,#f0e8d5);border:1px solid #e3d6b8;border-radius:14px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.rb-stage::before{content:"";position:absolute;top:24px;left:50%;transform:translateX(-50%);width:140px;height:1px;background:linear-gradient(90deg,transparent,#c5a35a,transparent)}
+.rb-cap{position:absolute;top:30px;left:50%;transform:translateX(-50%);font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:5px;text-transform:uppercase;color:#9a824f}
+.rb-wrap{position:relative;width:300px;height:300px}
+.rb-core{position:absolute;top:50%;left:50%;width:90px;height:90px;margin:-45px;cursor:pointer;border:none;background:transparent;padding:0;z-index:5}
+.rb-bezel{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fcf2d7,#e7ce98 24%,#caa960 50%,#a9863f 78%,#c3a569);box-shadow:0 0 0 1px #8a6a3a,0 7px 16px rgba(20,20,30,.4),inset 0 2px 3px rgba(255,255,255,.6),inset 0 -3px 6px rgba(120,90,40,.55);transition:transform .5s cubic-bezier(.34,1.1,.5,1)}
+.rb-bezel::before{content:"";position:absolute;top:5px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:9px solid #5a4424}
+.rb-wrap.open .rb-bezel{transform:rotate(160deg)}
+.rb-face{position:absolute;inset:11px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#3a4f78,#1d2c4a 58%,#15223a);box-shadow:inset 0 2px 4px rgba(255,255,255,.18),inset 0 -3px 6px rgba(0,0,0,.5),0 0 0 1px #8a6a3a;display:flex;align-items:center;justify-content:center}
+.rb-ico{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e7d3a1;transition:opacity .3s}
+.rb-ico i{font-size:21px}
+.rb-ico b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-top:2px}
+.rb-close{opacity:0}
+.rb-wrap.open .rb-open{opacity:0}
+.rb-wrap.open .rb-close{opacity:1}
+.rb-item{position:absolute;top:50%;left:50%;width:58px;height:58px;margin:-29px;border-radius:50%;text-decoration:none;display:flex;align-items:center;justify-content:center;transform:translate(0,0) scale(.3);opacity:0;transition:transform .5s cubic-bezier(.34,1.4,.5,1),opacity .3s,color .2s;background:radial-gradient(circle at 32% 26%,#fcf2d7,#e7ce98 26%,#caa960 52%,#a9863f 80%,#c3a569);box-shadow:0 0 0 2px #8a6a3a,0 4px 10px rgba(40,30,10,.32),inset 0 2px 3px rgba(255,255,255,.65),inset 0 -3px 5px rgba(120,90,40,.5);color:#3a2c12;font-size:22px}
+.rb-wrap.open .rb-item{opacity:1;transform:translate(var(--x),var(--y)) scale(1)}
+.rb-item:hover{color:#1d2c4a}
+.rb-item .lbl{position:absolute;top:62px;left:50%;transform:translateX(-50%);font-family:'Cormorant Garamond',serif;font-weight:600;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#5a4a2a;white-space:nowrap}
+</style>
+<div class="rb-stage">
+  <span class="rb-cap">Navigate</span>
+  <div class="rb-wrap" id="rbWrap">
+    <button class="rb-core" id="rbCore" aria-label="Toggle navigation">
+      <div class="rb-bezel"></div>
+      <div class="rb-face">
+        <span class="rb-ico rb-open"><i class="ti ti-compass" aria-hidden="true"></i><b>Menu</b></span>
+        <span class="rb-ico rb-close"><i class="ti ti-x" aria-hidden="true"></i><b>Close</b></span>
+      </div>
+    </button>
+    <a class="rb-item" style="--x:0px;--y:-118px" href="index.html"><i class="ti ti-home" aria-hidden="true"></i><span class="lbl">Home</span></a>
+    <a class="rb-item" style="--x:112px;--y:-37px" href="najd-roadmap.html"><i class="ti ti-route" aria-hidden="true"></i><span class="lbl">Roadmap</span></a>
+    <a class="rb-item" style="--x:69px;--y:96px" href="phase-1-papers.html"><i class="ti ti-files" aria-hidden="true"></i><span class="lbl">Papers</span></a>
+    <a class="rb-item" style="--x:-69px;--y:96px" href="research-ideas.html"><i class="ti ti-bulb" aria-hidden="true"></i><span class="lbl">Ideas</span></a>
+    <a class="rb-item" style="--x:-112px;--y:-37px" href="Sabtan Knowledge Base/index.html"><i class="ti ti-books" aria-hidden="true"></i><span class="lbl">Hub</span></a>
+  </div>
+</div>
+<script>
+(function(){var w=document.getElementById('rbWrap'),c=document.getElementById('rbCore');c.addEventListener('click',function(){w.classList.toggle('open');});})();
+</script>
