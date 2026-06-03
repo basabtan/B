@@ -109,23 +109,29 @@
   #get-toast.show{opacity:1;transform:translateY(0)}
 
   /* ---------- STYLE TILES GRID ---------- */
-  .tile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .tile-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
   .tile-panel{position:relative;border:1px solid var(--line);background:#faf8f3;border-radius:0;overflow:hidden}
-  .tile-frame{position:relative;height:248px;overflow:hidden;cursor:pointer;border-radius:0}
-  .tile-frame iframe{position:absolute;top:0;left:0;width:200%;height:496px;border:0;transform:scale(.5);transform-origin:top left;pointer-events:none}
-  .tile-side{position:absolute;top:0;right:0;bottom:0;z-index:6;display:flex;transform:translateX(calc(100% - 12px));transition:transform .22s ease}
-  .tile-panel.is-open .tile-side{transform:translateX(0)}
-  .tile-side-tab{width:12px;border:0;background:var(--gold);cursor:pointer;flex-shrink:0;padding:0}
-  .tile-side-tab:hover{background:#b89344}
-  .tile-side-body{width:172px;padding:14px 12px;background:var(--ink);color:#fff;font-size:12px;line-height:1.45;display:flex;flex-direction:column;gap:8px;border-radius:0}
+  .tile-frame{position:relative;height:280px;overflow:hidden;cursor:pointer;border-radius:0}
+  .tile-frame iframe{position:absolute;top:0;left:0;width:200%;height:560px;border:0;transform:scale(.5);transform-origin:top left;pointer-events:none}
+  .tile-side{position:absolute;top:0;bottom:0;z-index:6;display:flex;transition:transform .22s ease}
+  .tile-panel--tag-right .tile-side{right:0;flex-direction:row;transform:translateX(calc(100% - 12px))}
+  .tile-panel--tag-right.is-open .tile-side{transform:translateX(0)}
+  .tile-panel--tag-left .tile-side{left:0;flex-direction:row-reverse;transform:translateX(calc(-100% + 12px))}
+  .tile-panel--tag-left.is-open .tile-side{transform:translateX(0)}
+  .tile-side-tab{width:12px;border:0;cursor:pointer;flex-shrink:0;padding:0;
+    background:linear-gradient(180deg,#fdfbf7 0%,#f0ebe3 55%,#e8e2d8 100%);border:1px solid var(--line)}
+  .tile-side-tab:hover{background:linear-gradient(180deg,#fff 0%,#f5f0e8 100%)}
+  .tile-side-body{width:188px;padding:14px 12px;font-size:12px;line-height:1.45;display:flex;flex-direction:column;gap:8px;border-radius:0;
+    background:linear-gradient(148deg,#fffdf8 0%,#f7f4ee 38%,#efe9df 100%);color:var(--ink);border:1px solid var(--line)}
+  .tile-panel--tag-right .tile-side-body{border-right:0}
+  .tile-panel--tag-left .tile-side-body{border-left:0}
   .tile-side-title{font-weight:600;font-size:13px;line-height:1.3}
-  .tile-side-meta{font-size:10px;color:#d6d3d1;letter-spacing:.02em}
+  .tile-side-meta{font-size:10px;color:var(--muted);letter-spacing:.02em}
   .tile-side-actions{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
-  .tile-side-actions .btn{border-radius:0;font-size:11px;padding:6px 10px}
-  .tile-side-actions .btn-get{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+  .tile-side-actions .btn{border-radius:0;font-size:11px;padding:6px 10px;background:#fff}
+  .tile-side-actions .btn-get{background:var(--ink);color:#fff;border-color:var(--ink)}
 
-  @media(max-width:960px){.tile-grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:560px){.tile-grid{grid-template-columns:1fr}}
+  @media(max-width:560px){.tile-grid{grid-template-columns:1fr}.tile-panel--tag-right .tile-side{right:0}}
   @media(max-width:760px){.ititle .l{font-size:21px}iframe.view{height:500px}iframe.nav-live{min-height:360px;height:60vh}}
 </style>
 </head>
@@ -208,7 +214,7 @@ const FILES = [
 ];
 
 const CATS = [
-  {key:"Style Tile", plural:"Style Tiles", lead:"Three per row — click the edge tag for details, or the preview to open full size."},
+  {key:"Style Tile", plural:"Style Tiles", lead:"Two per row — tag opens on the open side; click the preview for full size."},
   {key:"Navigation", plural:"Navigation", lead:"Compare tools live on this page — interact in each preview, then Get the file you want."},
   {key:"Button",     plural:"Buttons",    lead:"Button treatments and shapes, as built."},
   {key:"Logo",       plural:"Logos",      lead:"Logo lockups, marks and seals."},
@@ -234,10 +240,11 @@ function toggleTileTag(e, btn){
 function renderStyleTiles(items){
   if(!items.length){ el("groups").innerHTML=`<p class="lead">Nothing here yet.</p>`; return; }
   let html='<div class="tile-grid">';
-  items.forEach(f=>{
+  items.forEach((f,i)=>{
     const gi=FILES.indexOf(f);
     const url=encodeURI(f.file);
-    html+=`<article class="tile-panel">
+    const tagSide=i%2===0?'tile-panel--tag-left':'tile-panel--tag-right';
+    html+=`<article class="tile-panel ${tagSide}">
       <div class="tile-frame" onclick="openItem(${gi})">
         <iframe data-src="${url}" scrolling="no" tabindex="-1" title="${f.label}"></iframe>
       </div>
